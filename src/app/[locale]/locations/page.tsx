@@ -3,21 +3,45 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
 import { spaces } from "@/lib/content/editorial";
-import Link from "next/link";
+import { Discovery } from "@/features/locations/discovery";
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/locations">) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "sections" });
+  return { title: `${t("locations")} · %M%` };
+}
 export default async function Page({
   params,
 }: PageProps<"/[locale]/locations">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: "sections" });
+  const loc = await getTranslations({ locale, namespace: "location" });
   return (
     <EditorialPage locale={locale} path={"/locations"} title={t("locations")}>
-      <p>{t("demo")}</p>
-      {spaces.map((item) => (
-        <Link key={item.slug} href={`/${locale}/locations/${item.slug}`}>
-          {item.title[locale]}
-        </Link>
-      ))}
+      <Discovery
+        branches={spaces}
+        locale={locale}
+        labels={{
+          mapStrings: {
+            "Map.Title": loc("map"),
+            "NavigationControl.ZoomIn": loc("zoomIn"),
+            "NavigationControl.ZoomOut": loc("zoomOut"),
+            "AttributionControl.ToggleAttribution": loc("credit"),
+          },
+          partial: loc("partial"),
+          search: loc("search"),
+          open: loc("open"),
+          close: loc("close"),
+          failure: loc("failure"),
+          empty: loc("empty"),
+          map: loc("map"),
+          show: loc("show"),
+          demo: loc("demo"),
+          noPins: loc("noPins"),
+        }}
+      />
     </EditorialPage>
   );
 }

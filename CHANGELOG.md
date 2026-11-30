@@ -27,3 +27,7 @@ Completed the seven-section homepage, including a filterable signature collectio
 ## Phase 06
 
 Extended the About story and added localized catalog detail disclosures, category transitions, featured items, and verified-price formatting.
+
+## Phase 07
+
+Added location search, optional OpenFreeMap/MapLibre rendering, card and marker selection, branch details and conditional directions.

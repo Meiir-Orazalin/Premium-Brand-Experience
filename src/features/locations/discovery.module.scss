@@ -1,0 +1,61 @@
+.toolbar {
+  display: flex;
+  gap: 1.5rem;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+  label {
+    display: grid;
+    gap: 0.5rem;
+  }
+  input {
+    min-height: 2.9rem;
+    border: var(--border);
+    padding: 0.5rem 1rem;
+    width: min(25rem, 80vw);
+  }
+}
+.discovery button:not([class*="maplibre"]) {
+  border: var(--border);
+  border-radius: 3rem;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+.columns {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  li {
+    border-top: var(--border);
+    padding-top: 1rem;
+    display: grid;
+    gap: 1rem;
+  }
+  li[data-selected="true"] {
+    border-color: var(--focus);
+  }
+  li img {
+    width: 100%;
+    max-height: 25rem;
+    object-fit: cover;
+  }
+  li p {
+    max-width: var(--measure);
+    margin: 0.8rem 0;
+  }
+  aside > p {
+    margin-bottom: 0.75rem;
+  }
+  .map {
+    min-height: 26rem;
+    color: #18130f;
+  }
+}
+.marker {
+  background: var(--espresso);
+  color: var(--cream);
+}
+.marker[aria-pressed="true"] {
+  background: var(--cream);
+  color: var(--espresso);
+}

@@ -9,7 +9,7 @@ Extend the Phase 05 product preview and localized story into catalog and About j
 - [x] Extend About with a second editorial spread and links to menu and spaces.
 - [x] Provide category transitions, featured products, accessible disclosures, localized verified price and availability, and empty state.
 - [x] Verify category logic, keyboard operation, three languages, desktop/mobile visuals and production build.
-- [ ] Publish checkpoint and verify exact-SHA CI.
+- [x] Publish checkpoint and verify exact-SHA CI.
 
 ## Validation and recovery
 
@@ -18,3 +18,5 @@ Run pnpm verify, pnpm build and pnpm test:e2e. Inspect the About and menu routes
 ## Outcome
 
 Chrome desktop and mobile captures of About and Menu are in docs/qa/phase-06-*.webp. Independent review found a missing menu page title. Added localized metadata and a browser assertion. Prices and availability remain empty for demo products.
+
+Phase 06 verified at `85c8fca3c2a01b6699d91a0c64fdb4c866a382f4` on development/m-coffee. [Passing CI](https://github.com/Meiir-Orazalin/Premium-Brand-Experience/actions/runs/46395567757).

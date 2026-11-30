@@ -7,8 +7,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/prepare-map.mjs && next dev",
+    "build": "node scripts/prepare-map.mjs && next build",
     "start": "next start",
     "format": "prettier --check .",
     "lint": "eslint . --max-warnings 0",
@@ -21,6 +21,7 @@
     "@gsap/react": "^2.1.2",
     "@sanity/client": "^8.17.0",
     "gsap": "^3.15.1",
+    "maplibre-gl": "^6.20.0",
     "next": "16.4.6",
     "next-intl": "4.16.2",
     "react": "19.3.1",

@@ -1,4 +1,21 @@
 {
+  "location": {
+    "search": "Find a space",
+    "open": "Open map",
+    "close": "Close map",
+    "failure": "The map could not load. Browse the spaces in the list.",
+    "empty": "No matching spaces.",
+    "map": "Location map",
+    "show": "Show on map",
+    "demo": "Illustrative space",
+    "noPins": "Verified branch pins will appear here when available.",
+    "hours": "Opening hours",
+    "directions": "Directions",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "credit": "Map attribution",
+    "partial": "Some map data could not load."
+  },
   "home": {
     "title": "More than coffee.",
     "label": "Language",

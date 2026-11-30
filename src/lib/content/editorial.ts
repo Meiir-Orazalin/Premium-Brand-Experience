@@ -1,3 +1,4 @@
+import type { Branch } from "@/features/locations/model";
 import type { Locale } from "@/i18n/locales";
 export type Copy = Record<Locale, string>;
 const copy = (ru: string, kk: string, en: string): Copy => ({ ru, kk, en });
@@ -38,9 +39,10 @@ export const products: Product[] = [
     image: "/media/coffee.webp",
   },
 ];
-export const spaces: Feature[] = [
+export const spaces: Branch[] = [
   {
     slug: "window-room",
+    demo: true,
     title: copy("Зал у окна", "Терезе жанындағы зал", "The window room"),
     body: copy(
       "Этюд о свете, дереве и столике у окна. Концепция демонстрационного пространства.",
