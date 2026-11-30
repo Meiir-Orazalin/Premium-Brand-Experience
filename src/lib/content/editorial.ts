@@ -8,6 +8,7 @@ export interface Feature {
   image: string;
 }
 export interface Product extends Feature {
+  featured?: boolean;
   category: "black" | "milk";
   priceKzt?: number;
   available?: boolean;
@@ -15,6 +16,7 @@ export interface Product extends Feature {
 export const products: Product[] = [
   {
     slug: "espresso",
+    featured: true,
     category: "black",
     title: copy("Эспрессо", "Эспрессо", "Espresso"),
     body: copy(

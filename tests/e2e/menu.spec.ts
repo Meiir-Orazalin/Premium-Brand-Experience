@@ -1,0 +1,26 @@
+import { test, expect } from "@playwright/test";
+test("catalog selection and details work with keyboard in every locale", async ({
+  page,
+}) => {
+  for (const [locale, milk, product] of [
+    ["ru", "С молоком", "Капучино"],
+    ["kk", "Сүтті кофе", "Капучино"],
+    ["en", "Milk coffee", "Cappuccino"],
+  ]) {
+    await page.goto("/" + locale + "/menu");
+    await expect(page).toHaveTitle(/.+ · %M%/);
+    const filter = page.getByRole("button", { name: milk, exact: true });
+    await filter.focus();
+    await page.keyboard.press("Enter");
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
+    const item = page.getByRole("article");
+    await expect(item).toHaveCount(1);
+    await expect(item.getByRole("heading")).toHaveText(product);
+    const summary = item.locator("summary");
+    await summary.focus();
+    await page.keyboard.press("Space");
+    await expect(item.locator("details")).toHaveAttribute("open", "");
+    await page.keyboard.press("Space");
+    await expect(item.locator("details")).not.toHaveAttribute("open", "");
+  }
+});

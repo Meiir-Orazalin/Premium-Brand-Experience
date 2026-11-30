@@ -4,7 +4,12 @@ import { useState } from "react";
 import type { Product } from "@/lib/content/editorial";
 import type { Locale } from "@/i18n/locales";
 import styles from "./collection.module.scss";
+import { filterProducts, priceLabel, type Category } from "./catalog";
 interface Labels {
+  available: string;
+  unavailable: string;
+  emptyMenu: string;
+  featured: string;
   all: string;
   black: string;
   milk: string;
@@ -15,18 +20,20 @@ export function Collection({
   items,
   locale,
   labels,
+  catalog = false,
 }: {
   items: Product[];
   locale: Locale;
   labels: Labels;
+  catalog?: boolean;
 }) {
-  const [category, setCategory] = useState("all");
-  const shown = items.filter(
-    (p) => category === "all" || p.category === category,
-  );
+  const [category, setCategory] = useState<Category>("all");
+  const shown = filterProducts(items, category);
+  const Heading = catalog ? "h2" : "h3";
   return (
     <div>
       <div
+        data-catalog={catalog || undefined}
         className={styles.filters}
         role="group"
         aria-label={labels.categories}
@@ -42,7 +49,8 @@ export function Collection({
           </button>
         ))}
       </div>
-      <div className={styles.grid}>
+      {shown.length === 0 && <p role="status">{labels.emptyMenu}</p>}
+      <div className={styles.grid} key={category}>
         {shown.map((p) => (
           <article key={p.slug}>
             <Image
@@ -52,10 +60,19 @@ export function Collection({
               height={467}
               sizes="(max-width:640px) 92vw, 43vw"
             />
-            <h3>{p.title[locale]}</h3>
+            {catalog && p.featured && <small>{labels.featured}</small>}
+            <Heading>{p.title[locale]}</Heading>
+            {p.priceKzt !== undefined && (
+              <p>{priceLabel(p.priceKzt, locale)}</p>
+            )}
             <details>
-              <summary>{labels.details}</summary>
+              <summary aria-label={`${labels.details} · ${p.title[locale]}`}>
+                {labels.details}
+              </summary>
               <p>{p.body[locale]}</p>
+              {p.available !== undefined && (
+                <p>{p.available ? labels.available : labels.unavailable}</p>
+              )}
             </details>
           </article>
         ))}

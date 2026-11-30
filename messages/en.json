@@ -50,6 +50,12 @@
     "serveCopy": "Set the saucer down and take a moment.",
     "exploreSpace": "Explore the space",
     "allStories": "All stories",
-    "contactEmpty": "Verified contact details will appear here once supplied."
+    "contactEmpty": "Verified contact details will appear here once supplied.",
+    "available": "Available",
+    "unavailable": "Currently unavailable",
+    "emptyMenu": "No items in this category yet.",
+    "featured": "Collection highlight",
+    "aboutSpace": "Between cup and city",
+    "aboutCopy": "At the window, the light shifts faster than the coffee cools. This visual study follows that small pause in the day."
   }
 }

@@ -34,3 +34,30 @@
     }
   }
 }
+.space {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gutter);
+  padding-block: var(--section);
+  border-top: var(--border);
+  h2 {
+    font: 500 clamp(3rem, 6vw, 7rem)/1 var(--display);
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 1.22;
+    object-fit: cover;
+  }
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 2rem;
+}
+@media (max-width: 720px) {
+  .space {
+    grid-template-columns: 1fr;
+  }
+}

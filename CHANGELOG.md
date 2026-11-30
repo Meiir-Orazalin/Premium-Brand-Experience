@@ -23,3 +23,7 @@ Added interactive scene cards, a three-scene photographic hero, opt-in playback 
 ## Phase 05
 
 Completed the seven-section homepage, including a filterable signature collection, layered scroll-driven preparation story, space and journal previews, and localized footer. Added working destination pages and browser coverage for their links.
+
+## Phase 06
+
+Extended the About story and added localized catalog detail disclosures, category transitions, featured items, and verified-price formatting.

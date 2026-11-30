@@ -41,6 +41,10 @@ export async function Storytelling({ locale }: { locale: Locale }) {
           items={products}
           locale={locale}
           labels={{
+            available: t("available"),
+            unavailable: t("unavailable"),
+            emptyMenu: t("emptyMenu"),
+            featured: t("featured"),
             all: t("all"),
             black: t("black"),
             milk: t("milk"),
