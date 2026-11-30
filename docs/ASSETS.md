@@ -13,3 +13,5 @@ For each added file record its path, creator/source, license or generation prove
 Cormorant Garamond normal and italic were obtained from Google Fonts (Cormorant Garamond v21) and subset to Latin and Cyrillic for the site. SIL Open Font License 1.1 is included in public/fonts/Cormorant-Garamond-LICENSE.txt. FontTools verified the cmap of each final WOFF2 against the English, Russian and Kazakh alphabets.
 
 The coffee and space WebP scenes in public/media were created with ImageGen for this project. They illustrate a ceramic cappuccino cup and an imagined café interior. The hero identifies them as demo illustrations. Replace with approved product and branch photography before release.
+
+`public/media/beans.webp` is an original ImageGen study of beans and a brass scoop, optimized to a 1536 × 1024 WebP. Used in the illustrative philosophy and preparation sections pending approved brand photography.

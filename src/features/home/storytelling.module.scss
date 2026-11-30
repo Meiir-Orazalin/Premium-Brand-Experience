@@ -1,0 +1,149 @@
+.chapters {
+  h2 {
+    font: 500 clamp(3.4rem, 7.4vw, 8.5rem)/0.98 var(--display);
+    letter-spacing: -0.045em;
+  }
+  h3 {
+    font: 500 clamp(2.2rem, 4vw, 4.5rem)/1.1 var(--display);
+  }
+  p {
+    max-width: var(--measure);
+    line-height: 1.55;
+  }
+  .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  section > a,
+  section > div > a:not(:has(img)) {
+    display: inline-block;
+    margin-top: 1.7rem;
+    border-bottom: 1px solid currentColor;
+    padding: 0.3rem 0;
+  }
+  section {
+    padding: var(--section) var(--gutter);
+  }
+}
+.philosophy,
+.spaces {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 7vw;
+  align-items: start;
+}
+.philosophy {
+  background: var(--espresso);
+  h2 {
+    max-width: 12ch;
+  }
+  div > p {
+    margin-top: 2rem;
+    font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  }
+}
+.collection,
+.journal {
+  color: var(--espresso);
+  background: var(--cream);
+}
+.collection > .label {
+  margin-bottom: 1rem;
+}
+.process {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 7vw;
+  align-items: start;
+}
+.processPhoto {
+  position: sticky;
+  top: 6vh;
+  height: 82vh;
+  img {
+    object-fit: cover;
+  }
+}
+.processText {
+  h2 {
+    margin-bottom: 3rem;
+  }
+  div {
+    border-top: var(--border);
+    padding: 3rem 0 5rem;
+  }
+  p {
+    margin-top: 0.7rem;
+    color: var(--muted);
+  }
+}
+.spaces {
+  background: var(--espresso);
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+  }
+  h2 {
+    margin: 1.2rem 0;
+  }
+}
+.journal > div {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: var(--gutter);
+  align-items: start;
+  img {
+    width: 100%;
+    aspect-ratio: 1.65;
+    object-fit: cover;
+  }
+  h3 {
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 720px) {
+  .philosophy,
+  .process,
+  .spaces,
+  .journal > div {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .processPhoto {
+    position: relative;
+    top: auto;
+    height: 50svh;
+  }
+  .processText div {
+    padding: 1.7rem 0;
+  }
+  .spaces img {
+    aspect-ratio: 1.5;
+  }
+}
+.collection,
+.journal {
+  --focus: var(--mocha);
+}
+.philosophyPhoto {
+  overflow: hidden;
+  img {
+    margin-top: 2rem;
+    width: 100%;
+    aspect-ratio: 1.6;
+    object-fit: cover;
+  }
+}
+.processPhoto img:not(:first-child) {
+  opacity: 0;
+}
+@media (max-width: 720px) {
+  .processPhoto img:not(:first-child) {
+    display: none;
+  }
+}

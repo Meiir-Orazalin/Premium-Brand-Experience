@@ -1,0 +1,33 @@
+.wrap {
+  padding-inline: var(--gutter);
+  main {
+    min-height: 65vh;
+    padding-block: var(--section);
+    max-width: var(--max-layout);
+    margin: auto;
+  }
+  h1 {
+    font: 500 clamp(3.5rem, 10vw, 10rem)/1 var(--display);
+    letter-spacing: -0.045em;
+    margin-bottom: 2rem;
+  }
+  main > p {
+    max-width: var(--measure);
+    margin: 1.2rem 0;
+    font-size: 1.13rem;
+  }
+  main > a {
+    display: block;
+    width: fit-content;
+    border-bottom: var(--border);
+    padding: 0.5rem 0;
+  }
+  main > img {
+    max-height: 65vh;
+    width: 100%;
+    object-fit: cover;
+  }
+  main h2 {
+    font: 500 clamp(2.4rem, 5vw, 6rem)/1.15 var(--display);
+  }
+}

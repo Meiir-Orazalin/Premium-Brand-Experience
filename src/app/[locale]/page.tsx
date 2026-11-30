@@ -1,3 +1,7 @@
+import { notFound } from "next/navigation";
+import { isLocale } from "@/i18n/locales";
+import { Storytelling } from "@/features/home/storytelling";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { getTranslations } from "next-intl/server";
 import { Masthead } from "@/components/layout/masthead";
 import { Hero } from "@/features/home/hero";
@@ -9,6 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">) {
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
+  if (!isLocale(locale)) notFound();
+  const sections = await getTranslations({ locale, namespace: "sections" });
   const scenes = [
     {
       name: t("brandScene"),
@@ -28,19 +34,27 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       line2: t("space2"),
       image: "/media/space.webp",
     },
-  ].map((s) => ({ ...s, href: `/${locale}/about`, action: t("discover") }));
+  ].map((s, i) => ({
+    ...s,
+    href: `/${locale}/${["about", "menu", "locations"][i]}`,
+    action: [t("discover"), sections("fullMenu"), sections("locations")][i],
+  }));
   return (
-    <main>
-      <Hero
-        scenes={scenes}
-        culture={t("culture")}
-        caption={t("illustration")}
-        controls={t("scenes")}
-        play={t("play")}
-        pause={t("pause")}
-      >
-        <Masthead locale={locale} />
-      </Hero>
-    </main>
+    <>
+      <main>
+        <Hero
+          scenes={scenes}
+          culture={t("culture")}
+          caption={t("illustration")}
+          controls={t("scenes")}
+          play={t("play")}
+          pause={t("pause")}
+        >
+          <Masthead locale={locale} />
+        </Hero>
+        <Storytelling locale={locale} />
+      </main>
+      <SiteFooter locale={locale} />
+    </>
   );
 }

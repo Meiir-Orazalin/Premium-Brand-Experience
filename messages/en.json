@@ -23,5 +23,33 @@
     "scenes": "Scenes",
     "navigation": "Explore",
     "home": "Home"
+  },
+  "sections": {
+    "about": "Philosophy",
+    "menu": "Menu",
+    "locations": "Spaces",
+    "journal": "Journal",
+    "contact": "Contact",
+    "navigation": "Site navigation",
+    "language": "Footer language selector",
+    "readStory": "Read our philosophy",
+    "signature": "Signature collection",
+    "demo": "Illustrative collection",
+    "all": "All",
+    "black": "Black coffee",
+    "milk": "Milk coffee",
+    "details": "Details",
+    "categories": "Categories",
+    "fullMenu": "Full menu",
+    "art": "The art of coffee",
+    "grind": "The grind",
+    "grindCopy": "A low hum fills the room as the grinder starts.",
+    "pour": "The pour",
+    "pourCopy": "The first drops gather in the cup.",
+    "serve": "The pause",
+    "serveCopy": "Set the saucer down and take a moment.",
+    "exploreSpace": "Explore the space",
+    "allStories": "All stories",
+    "contactEmpty": "Verified contact details will appear here once supplied."
   }
 }

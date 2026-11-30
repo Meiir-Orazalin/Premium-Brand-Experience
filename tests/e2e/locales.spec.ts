@@ -11,6 +11,7 @@ test("opens in Russian and switches language with native links", async ({
     ["ru", "Больше, чем кофе."],
   ]) {
     await page
+      .locator("header")
       .getByRole("link", { name: code.toUpperCase(), exact: true })
       .click();
     await expect(page.locator("html")).toHaveAttribute("lang", code);
@@ -28,7 +29,11 @@ test("reads a localized story with reduced motion and restores native history", 
     page.getByRole("heading", { name: "Time for coffee" }),
   ).toBeVisible();
   await expect(page.locator(".page-entry")).toHaveCSS("animation-name", "none");
-  await page.getByRole("link", { name: "KK", exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/about$/);
+  await page
+    .locator("header")
+    .getByRole("link", { name: "KK", exact: true })
+    .click();
   await expect(page).toHaveURL(/\/kk\/about$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/en\/about$/);

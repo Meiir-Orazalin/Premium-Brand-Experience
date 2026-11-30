@@ -33,16 +33,22 @@ test("mobile navigation and missing photography preserve access", async ({
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.getByText("Explore", { exact: true }).click();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("link", { name: "Our philosophy" })).toBeHidden();
+  await expect(
+    page.getByRole("link", { name: "Our philosophy", exact: true }),
+  ).toBeHidden();
   await page.keyboard.press("Enter");
-  await page.getByRole("link", { name: "Our philosophy" }).click();
+  await page.getByRole("link", { name: "Our philosophy", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/about$/);
 });
 test("fits each localized scene at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   for (const locale of ["ru", "kk", "en"]) {
     await page.goto("/" + locale);
-    const cards = page.getByRole("group").getByRole("button");
+    const cards = page
+      .locator("section")
+      .first()
+      .getByRole("group")
+      .getByRole("button");
     for (const card of await cards.all()) {
       await card.click();
       await page.evaluate(() => document.fonts.ready);

@@ -11,6 +11,7 @@ export async function Masthead({
   path?: string;
 }) {
   const t = await getTranslations({ locale, namespace: "home" });
+  const sections = await getTranslations({ locale, namespace: "sections" });
   return (
     <header className={styles.bar}>
       <Navigation
@@ -18,6 +19,10 @@ export async function Masthead({
         items={[
           { label: t("home"), href: `/${locale}` },
           { label: t("about"), href: `/${locale}/about` },
+          ...["menu", "locations", "journal", "contact"].map((s) => ({
+            label: sections(s),
+            href: `/${locale}/${s}`,
+          })),
         ]}
       />
       <Link className={styles.mark} href={`/${locale}`} aria-label={t("brand")}>

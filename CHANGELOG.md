@@ -19,3 +19,7 @@ Established the responsive photographic cover, self-hosted editorial typography,
 ## Phase 04
 
 Added interactive scene cards, a three-scene photographic hero, opt-in playback with pause, media failure handling and keyboard-accessible mobile navigation.
+
+## Phase 05
+
+Completed the seven-section homepage, including a filterable signature collection, layered scroll-driven preparation story, space and journal previews, and localized footer. Added working destination pages and browser coverage for their links.
