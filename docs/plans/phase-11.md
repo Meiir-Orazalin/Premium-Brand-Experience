@@ -21,3 +21,5 @@ Local visual review covered 320 and 1920 pixel compositions and both full hero r
 ## Outcome
 
 Local checks passed for formatting, lint, types, 16 Vitest cases, one Studio schema compilation, production build and 28 Playwright cases across Chromium, Firefox and WebKit. Median mobile Lighthouse scores were 99 performance, 100 accessibility and 100 SEO over HTTP/2 with 2.25 s LCP. The HTTP/1.1 comparison missed the LCP target. Field INP awaits traffic. See docs/qa/phase-11.md for conditions, transfer sizes and viewport evidence.
+
+The first CI run passed 27 of 28 browser cases. The Linux 390px comparison differed around glyph rasterization and system-font control dimensions. The actual, expected and diff images were inspected side by side. The reviewed Linux mobile reference is selected on Linux. The existing desktop reference passed on both systems. The pixel tolerance is unchanged.

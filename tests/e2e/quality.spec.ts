@@ -75,7 +75,9 @@ for (const width of [390, 1440])
       await document.querySelector<HTMLImageElement>("main img")?.decode();
     });
     await expect(page.locator("main > section").first()).toHaveScreenshot(
-      `hero-frame-${width}.png`,
+      width === 390 && process.platform === "linux"
+        ? "hero-frame-linux-390.png"
+        : `hero-frame-${width}.png`,
       {
         maxDiffPixelRatio: 0.015,
       },

@@ -28,3 +28,5 @@ Authenticated Studio, live publishing, production configuration and approved bus
 A local production server with a temporary random webhook secret accepted a correctly signed fixture notification with HTTP 200. Reusing its signature after changing the payload returned HTTP 401. Live notification delivery remains a separate release check.
 
 The local production run passed 28 Playwright cases across Chromium, Firefox and WebKit. Chromium ran the full suite. Firefox and WebKit exercised the catalog, journal, localization, history and missing-page journeys.
+
+The first Linux CI comparison showed 5,074 differing pixels at 390px. Side-by-side inspection located differences in glyph rendering and system-font control sizes. Photography, frame, structure and interaction targets aligned. Linux uses its inspected mobile reference. Both platforms use the reviewed desktop reference and the original comparison tolerance.

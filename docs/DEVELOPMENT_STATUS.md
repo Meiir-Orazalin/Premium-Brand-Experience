@@ -4,7 +4,7 @@ Work on `development/m-coffee`. Phase 10 passed at `0e7cfa446ef4099d245886d7a163
 
 ## Current milestone
 
-Phase 11 is at the publication gate. Added trilingual SEO, sitemap, crawler rules, security headers, dependency fixes, cross-browser verification, full hero visual references and enforced mobile Lighthouse budgets. [Execution plan](plans/phase-11.md).
+Phase 11 is at the publication gate. The first CI run found a platform-specific mobile screenshot difference. A reviewed Linux baseline is included in the corrective checkpoint. Added trilingual SEO, sitemap, crawler rules, security headers, dependency fixes, cross-browser verification, full hero visual references and enforced mobile Lighthouse budgets. [Execution plan](plans/phase-11.md).
 
 Local checks passed for formatting, lint, types, 16 Vitest cases, one Studio schema compilation, production build and 28 Playwright cases across Chromium, Firefox and WebKit. Median mobile Lighthouse scores were 99 performance, 100 accessibility and 100 SEO over HTTP/2 with 2.25 s LCP. The HTTP/1.1 comparison missed the LCP target. Field INP awaits traffic. See docs/qa/phase-11.md for conditions, transfer sizes and viewport evidence.
 
