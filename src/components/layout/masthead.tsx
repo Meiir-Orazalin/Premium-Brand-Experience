@@ -1,7 +1,8 @@
 import { Navigation } from "./navigation";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { locales } from "@/i18n/locales";
+import { siteContent } from "@/lib/content/repository";
+import { isLocale, locales } from "@/i18n/locales";
 import styles from "./masthead.module.scss";
 export async function Masthead({
   locale,
@@ -11,19 +12,16 @@ export async function Masthead({
   path?: string;
 }) {
   const t = await getTranslations({ locale, namespace: "home" });
-  const sections = await getTranslations({ locale, namespace: "sections" });
+  const { settings } = await siteContent();
+  if (!isLocale(locale)) throw new Error("Unknown locale");
   return (
     <header className={styles.bar}>
       <Navigation
         label={t("navigation")}
-        items={[
-          { label: t("home"), href: `/${locale}` },
-          { label: t("about"), href: `/${locale}/about` },
-          ...["menu", "locations", "journal", "contact"].map((s) => ({
-            label: sections(s),
-            href: `/${locale}/${s}`,
-          })),
-        ]}
+        items={settings.navigation.map((n) => ({
+          label: n.title[locale],
+          href: n.route === "home" ? `/${locale}` : `/${locale}/${n.route}`,
+        }))}
       />
       <Link className={styles.mark} href={`/${locale}`} aria-label={t("brand")}>
         %M%

@@ -11,7 +11,7 @@ export interface Feature {
 }
 export interface Product extends Feature {
   featured?: boolean;
-  category: "black" | "milk";
+  category: string;
   priceKzt?: number;
   available?: boolean;
 }

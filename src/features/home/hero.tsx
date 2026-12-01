@@ -1,4 +1,5 @@
 "use client";
+import { SceneVideo } from "./scene-video";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { EditorialLink } from "@/components/ui/editorial-link";
@@ -8,6 +9,7 @@ export interface Scene {
   line1: string;
   line2: string;
   image: string;
+  video?: { mobile: string; desktop: string };
   href: string;
   action: string;
 }
@@ -85,6 +87,9 @@ export function Hero({
           className={styles.photo}
           onError={() => markFailed((prior) => [...prior, scene.image])}
         />
+      )}
+      {playing && scene.video && (
+        <SceneVideo key={scene.video.desktop} {...scene.video} />
       )}
       <div className={styles.shade} />
       {children}

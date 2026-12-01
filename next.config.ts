@@ -4,6 +4,11 @@ import { siteOrigin } from "./src/lib/origin";
 siteOrigin(process.env.SITE_URL);
 const config: NextConfig = {
   poweredByHeader: false,
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" },
+    ],
+  },
   async redirects() {
     return [{ source: "/", destination: "/ru", permanent: false }];
   },

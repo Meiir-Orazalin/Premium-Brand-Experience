@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
-import { articles } from "@/lib/content/editorial";
+import { siteContent, isDemo } from "@/lib/content/repository";
 import { displayDate } from "@/features/journal/model";
 import styles from "@/features/journal/journal.module.scss";
 import Link from "next/link";
@@ -23,6 +23,7 @@ export default async function Journal({
   const { category = "all" } = await searchParams;
   const t = await getTranslations({ locale, namespace: "sections" }),
     j = await getTranslations({ locale, namespace: "journal" });
+  const { articles, postCategories } = await siteContent();
   const list = articles
     .filter((p) => category === "all" || p.category === category)
     .sort(
@@ -31,9 +32,9 @@ export default async function Journal({
     );
   return (
     <EditorialPage locale={locale} path="/journal" title={t("journal")}>
-      <p>{j("demo")}</p>
+      <p>{isDemo() ? j("demo") : ""}</p>
       <nav className={styles.filters} aria-label={t("categories")}>
-        {["all", "ritual", "design"].map((c) => (
+        {["all", ...postCategories.map((c) => c.slug)].map((c) => (
           <Link
             key={c}
             href={
@@ -44,7 +45,9 @@ export default async function Journal({
             aria-current={category === c ? "page" : undefined}
             scroll={false}
           >
-            {c === "all" ? t("all") : j(c)}
+            {c === "all"
+              ? t("all")
+              : postCategories.find((cat) => cat.slug === c)?.title[locale]}
           </Link>
         ))}
       </nav>
@@ -60,7 +63,12 @@ export default async function Journal({
                 sizes="(max-width:720px) 92vw, 52vw"
               />
               <span className={styles.meta}>
-                {j(post.category)} ·{" "}
+                {
+                  postCategories.find((c) => c.slug === post.category)?.title[
+                    locale
+                  ]
+                }{" "}
+                ·{" "}
                 <time dateTime={post.date}>
                   {displayDate(post.date, locale)}
                 </time>

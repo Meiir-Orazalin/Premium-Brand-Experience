@@ -1,16 +1,16 @@
 # Development handoff
 
-Work on `development/m-coffee`. Phase 08 passed at `41a1fecf2d9458195b33b025397483f8f6e5c2fa`. [Verified GitHub Actions run](https://github.com/Meiir-Orazalin/Premium-Brand-Experience/actions/runs/46574030365).
+Work on `development/m-coffee`. Phase 09 passed at `ba5584ea853ad386e19d787189ab9637a19cda3c`. [Verified GitHub Actions run](https://github.com/Meiir-Orazalin/Premium-Brand-Experience/actions/runs/46574667887).
 
 ## Current milestone
 
-Phase 09 is at the publication gate. Refined deferred chapter reveals, SplitText accessibility, Flip category transitions and desktop Lenis scrolling with one GSAP ticker. [Execution plan](plans/phase-09.md).
+Phase 10 is at the publication gate. Integrated Sanity Studio, localized editorial models, published and draft reads, signed revalidation and optional responsive Cloudinary footage. [Execution plan](plans/phase-10.md).
 
-Ten unit and thirteen production browser tests passed. Review caught a preference-change race and animation wrappers inheriting section padding. Both were corrected. Browser Back restored scroll position in an independent keyboard check. No optional WebGL effect was introduced.
+Fifteen Vitest cases, one native Studio schema compilation test and fourteen production browser tests passed. Desktop and mobile Kazakh menu captures are in docs/qa. Independent review identified preview refresh, perspective selection, unfinished rows and translation fallback issues. Those paths were corrected. Live Sanity, signed delivery and approved video playback await development credentials and assets.
 
 ## Resume here
 
-Fetch origin, compare the Phase 09 checkpoint with the remote development branch and verify its exact-SHA Actions result. After verification, begin Phase 10 CMS and multilingual content. See [delivery sequence](../PROJECT_PLAN.md).
+Fetch origin, compare the Phase 10 checkpoint with the remote development branch and verify its exact-SHA Actions result. After verification, begin Phase 11 SEO and production quality. See [delivery sequence](../PROJECT_PLAN.md).
 
 ## External inputs
 

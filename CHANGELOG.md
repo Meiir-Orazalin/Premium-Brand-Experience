@@ -39,3 +39,7 @@ Completed the journal, category navigation, localized articles with Portable Tex
 ## Phase 09
 
 Refined deferred chapter reveals, SplitText accessibility, Flip category transitions and desktop Lenis scrolling with one GSAP ticker.
+
+## Phase 10
+
+Integrated Sanity Studio, localized editorial models, published and draft reads, signed revalidation and optional responsive Cloudinary footage.

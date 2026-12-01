@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
-import { spaces } from "@/lib/content/editorial";
+import { siteContent } from "@/lib/content/repository";
 import { Discovery } from "@/features/locations/discovery";
 export async function generateMetadata({
   params,
@@ -17,6 +17,7 @@ export default async function Page({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: "sections" });
+  const { spaces } = await siteContent();
   const loc = await getTranslations({ locale, namespace: "location" });
   return (
     <EditorialPage locale={locale} path={"/locations"} title={t("locations")}>

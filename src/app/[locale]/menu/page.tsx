@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
 import { Collection } from "@/features/menu/collection";
-import { products } from "@/lib/content/editorial";
+import { siteContent, isDemo } from "@/lib/content/repository";
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/menu">) {
@@ -15,10 +15,15 @@ export default async function Page({ params }: PageProps<"/[locale]/menu">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: "sections" });
+  const { products, productCategories } = await siteContent();
   return (
     <EditorialPage locale={locale} path={"/menu"} title={t("menu")}>
-      <p>{t("demo")}</p>
+      {isDemo() && <p>{t("demo")}</p>}
       <Collection
+        categories={productCategories.map((c) => ({
+          slug: c.slug,
+          title: c.title[locale],
+        }))}
         catalog
         items={products}
         locale={locale}

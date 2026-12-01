@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
 import { repository } from "@/lib/content/repository";
 import { translation } from "@/lib/content/story";
-import { products, articles, spaces } from "@/lib/content/editorial";
+import { siteContent, isDemo } from "@/lib/content/repository";
+import { selectedRecords } from "@/lib/content/site";
 import { Collection } from "@/features/menu/collection";
 import { StoryMotion } from "@/motion/story-motion";
 import styles from "./storytelling.module.scss";
@@ -13,7 +14,10 @@ export async function Storytelling({ locale }: { locale: Locale }) {
   const story = await repository().story(),
     title = translation(story.title, locale),
     body = translation(story.body, locale);
-  const space = spaces[0];
+  const site = await siteContent();
+  const products = selectedRecords(site.products, site.homepage.products),
+    articles = selectedRecords(site.articles, site.homepage.posts),
+    space = selectedRecords(site.spaces, site.homepage.spaces)[0];
   return (
     <div className={styles.chapters} id="chapters">
       <section className={styles.philosophy}>
@@ -35,9 +39,13 @@ export async function Storytelling({ locale }: { locale: Locale }) {
         </div>
       </section>
       <section className={styles.collection}>
-        <p className={styles.label}>{t("demo")}</p>
+        {isDemo() && <p className={styles.label}>{t("demo")}</p>}
         <h2>{t("signature")}</h2>
         <Collection
+          categories={site.productCategories.map((c) => ({
+            slug: c.slug,
+            title: c.title[locale],
+          }))}
           items={products}
           locale={locale}
           labels={{
@@ -81,23 +89,25 @@ export async function Storytelling({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
-      <section className={styles.spaces}>
-        <Image
-          src={space.image}
-          alt=""
-          width={1536}
-          height={1024}
-          sizes="(max-width:720px) 100vw, 58vw"
-        />
-        <div>
-          <p className={styles.label}>{t("locations")}</p>
-          <h2>{space.title[locale]}</h2>
-          <p>{space.body[locale]}</p>
-          <Link href={`/${locale}/locations/${space.slug}`}>
-            {t("exploreSpace")}
-          </Link>
-        </div>
-      </section>
+      {space && (
+        <section className={styles.spaces}>
+          <Image
+            src={space.image}
+            alt=""
+            width={1536}
+            height={1024}
+            sizes="(max-width:720px) 100vw, 58vw"
+          />
+          <div>
+            <p className={styles.label}>{t("locations")}</p>
+            <h2>{space.title[locale]}</h2>
+            <p>{space.body[locale]}</p>
+            <Link href={`/${locale}/locations/${space.slug}`}>
+              {t("exploreSpace")}
+            </Link>
+          </div>
+        </section>
+      )}
       <section className={styles.journal}>
         <h2>{t("journal")}</h2>
         <div>

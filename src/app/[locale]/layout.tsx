@@ -1,9 +1,10 @@
+import { Preview } from "@/sanity/preview";
 import { notFound } from "next/navigation";
 import { RouteStateProvider } from "@/components/layout/route-state";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { isLocale, locales } from "@/i18n/locales";
 import "../globals.css";
-export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -26,7 +27,10 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body>
-        <RouteStateProvider value={value}>{children}</RouteStateProvider>
+        <RouteStateProvider value={value}>
+          {children}
+          <Preview exitLabel={t("exitPreview")} />
+        </RouteStateProvider>
       </body>
     </html>
   );

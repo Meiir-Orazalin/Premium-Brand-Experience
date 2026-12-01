@@ -2,10 +2,11 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
-import { spaces } from "@/lib/content/editorial";
+import { siteContent } from "@/lib/content/repository";
 import { directions } from "@/features/locations/model";
 import Image from "next/image";
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { spaces } = await siteContent(true);
   return spaces.map((i) => ({ slug: i.slug }));
 }
 export async function generateMetadata({
@@ -13,6 +14,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/locations/[slug]">) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
+  const { spaces } = await siteContent();
   const branch = spaces.find((b) => b.slug === slug);
   if (!branch) notFound();
   return { title: `${branch.title[locale]} · %M%` };
@@ -23,6 +25,7 @@ export default async function Page({
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: "sections" });
+  const { spaces } = await siteContent();
   const item = spaces.find((i) => i.slug === slug);
   if (!item) notFound();
   const loc = await getTranslations({ locale, namespace: "location" });

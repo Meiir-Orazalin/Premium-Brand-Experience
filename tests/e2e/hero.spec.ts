@@ -34,10 +34,15 @@ test("mobile navigation and missing photography preserve access", async ({
   await page.getByText("Explore", { exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(
-    page.getByRole("link", { name: "Our philosophy", exact: true }),
+    page
+      .locator("header")
+      .getByRole("link", { name: "Our philosophy", exact: true }),
   ).toBeHidden();
   await page.keyboard.press("Enter");
-  await page.getByRole("link", { name: "Our philosophy", exact: true }).click();
+  await page
+    .locator("header")
+    .getByRole("link", { name: "Our philosophy", exact: true })
+    .click();
   await expect(page).toHaveURL(/\/en\/about$/);
 });
 test("fits each localized scene at 320px", async ({ page }) => {

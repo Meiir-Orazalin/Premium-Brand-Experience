@@ -22,11 +22,13 @@ export function Collection({
   locale,
   labels,
   catalog = false,
+  categories,
 }: {
   items: Product[];
   locale: Locale;
   labels: Labels;
   catalog?: boolean;
+  categories: { slug: string; title: string }[];
 }) {
   const [category, setCategory] = useState<Category>("all");
   const { grid, capture } = useCategoryMotion(category);
@@ -40,21 +42,23 @@ export function Collection({
         role="group"
         aria-label={labels.categories}
       >
-        {(["all", "black", "milk"] as const).map((k) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={category === k}
-            onClick={() => {
-              if (k !== category) {
-                capture();
-                setCategory(k);
-              }
-            }}
-          >
-            {labels[k]}
-          </button>
-        ))}
+        {[{ slug: "all", title: labels.all }, ...categories].map(
+          ({ slug: k, title }) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={category === k}
+              onClick={() => {
+                if (k !== category) {
+                  capture();
+                  setCategory(k);
+                }
+              }}
+            >
+              {title}
+            </button>
+          ),
+        )}
       </div>
       {shown.length === 0 && <p role="status">{labels.emptyMenu}</p>}
       <div className={styles.grid} ref={grid}>
