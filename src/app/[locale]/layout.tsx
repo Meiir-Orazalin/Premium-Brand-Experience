@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { RouteStateProvider } from "@/components/layout/route-state";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { isLocale, locales } from "@/i18n/locales";
 import "../globals.css";
 export const dynamicParams = false;
@@ -13,9 +14,20 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "states" });
+  const value = {
+    locale,
+    missing: t("missing"),
+    home: t("home"),
+    loading: t("loading"),
+    error: t("error"),
+    retry: t("retry"),
+  };
   return (
     <html lang={locale}>
-      <body>{children}</body>
+      <body>
+        <RouteStateProvider value={value}>{children}</RouteStateProvider>
+      </body>
     </html>
   );
 }

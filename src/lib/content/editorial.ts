@@ -1,3 +1,4 @@
+import { sampleBlocks, type Article } from "@/features/journal/model";
 import type { Branch } from "@/features/locations/model";
 import type { Locale } from "@/i18n/locales";
 export type Copy = Record<Locale, string>;
@@ -52,9 +53,24 @@ export const spaces: Branch[] = [
     image: "/media/space.webp",
   },
 ];
-export const articles: Feature[] = [
+export const articles: Article[] = [
   {
     slug: "first-pour",
+    featured: true,
+    category: "ritual",
+    date: "2026-11-27",
+    blocks: sampleBlocks(
+      copy(
+        "Тишина у стойки",
+        "Сөре жанындағы тыныштық",
+        "Quiet at the counter",
+      ),
+      copy(
+        "Пар поднимается и тает в свете окна. На стойке остаётся тонкий круг от чашки.",
+        "Бу терезе жарығында біртіндеп сейіледі. Сөреде кесенің жұқа ізі қалады.",
+        "Steam lifts and dissolves in the window light. A thin ring on the counter marks where the cup stood.",
+      ),
+    ),
     title: copy(
       "До первого глотка",
       "Алғашқы жұтымға дейін",
@@ -69,6 +85,17 @@ export const articles: Feature[] = [
   },
   {
     slug: "window-light",
+    featured: false,
+    category: "design",
+    date: "2026-11-20",
+    blocks: sampleBlocks(
+      copy("След света", "Жарық ізі", "A trace of light"),
+      copy(
+        "Утром столешница золотистая. К вечеру тот же стол становится почти чёрным.",
+        "Таңертең үстел беті алтындай жарқырайды. Кешке қарай сол ағаш қарая түседі.",
+        "The tabletop glows gold in the morning. By evening the same wood is almost black.",
+      ),
+    ),
     title: copy("Свет у окна", "Терезе жарығы", "Window light"),
     body: copy(
       "Пока чашка остывает, тень от её ручки скользит по дереву. Неспешный взгляд на пространство вокруг кофе.",

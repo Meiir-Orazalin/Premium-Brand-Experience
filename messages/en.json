@@ -1,4 +1,17 @@
 {
+  "journal": {
+    "ritual": "Rituals",
+    "design": "Design",
+    "demo": "Demo edition",
+    "empty": "No stories in this category yet."
+  },
+  "states": {
+    "missing": "Page not found",
+    "home": "Return home",
+    "loading": "Loading…",
+    "error": "This page could not load",
+    "retry": "Try again"
+  },
   "location": {
     "search": "Find a space",
     "open": "Open map",

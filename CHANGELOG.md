@@ -31,3 +31,7 @@ Extended the About story and added localized catalog detail disclosures, categor
 ## Phase 07
 
 Added location search, optional OpenFreeMap/MapLibre rendering, card and marker selection, branch details and conditional directions.
+
+## Phase 08
+
+Completed the journal, category navigation, localized articles with Portable Text, contact destination and localized route recovery states.

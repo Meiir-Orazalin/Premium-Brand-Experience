@@ -25,3 +25,20 @@
     }
   }
 }
+.state-page {
+  min-height: 90svh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: var(--gutter);
+}
+.state-page h1 {
+  font: 500 clamp(3rem, 7vw, 7rem)/1 var(--display);
+}
+.state-page a,
+.state-page button {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
