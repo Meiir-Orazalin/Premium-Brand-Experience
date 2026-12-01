@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { defaultLocale, isLocale } from "../../src/i18n/locales";
 import { siteOrigin } from "../../src/lib/origin";
 it("recognizes public locale segments", () => {
@@ -14,4 +14,20 @@ it("accepts a bare origin and rejects credentials, paths and unsupported protoco
     "file:///tmp/file",
   ])
     expect(() => siteOrigin(url)).toThrow();
+});
+
+it("requires a public HTTPS canonical origin on a production deployment", () => {
+  vi.stubEnv("VERCEL_ENV", "production");
+  try {
+    for (const url of [
+      undefined,
+      "http://example.org",
+      "https://localhost",
+      "https://127.0.0.1",
+    ])
+      expect(() => siteOrigin(url)).toThrow();
+    expect(siteOrigin("https://example.org")).toBe("https://example.org");
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });

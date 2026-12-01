@@ -1,0 +1,5 @@
+# CSP for cached public pages and embedded Studio
+
+The public fixture pages are prerendered. Next includes inline bootstrap scripts in their HTML. Per-request nonces would require dynamic rendering and would change the caching strategy. A build-time hash manifest would also need to track streamed route output and ISR updates. The current policy permits inline scripts and styles while restricting script origins to the application. It forbids plugins, restricts base URLs and framing to the same origin, and disables unnecessary browser capabilities.
+
+The editor additionally loads the official Sanity bridge. Requests to Sanity, the configured media services and the selected map tile service are allowed by resource type. Development adds eval and local WebSocket access for hot reload. The inline-script allowance leaves a residual risk if an HTML injection defect is introduced. Render editorial content with React and typed Portable Text. Serialize structural metadata with escaped HTML delimiters. Revisit nonces if all routes transition to dynamic rendering. Verify the authenticated Studio policy with the development project before release.

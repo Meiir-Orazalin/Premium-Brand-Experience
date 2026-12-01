@@ -6,6 +6,7 @@ export default defineConfig([
   ...nextTs,
   globalIgnores([
     ".next/**",
+    ".lighthouseci/**",
     "public/maplibre/**",
     "next-env.d.ts",
     "playwright-report/**",

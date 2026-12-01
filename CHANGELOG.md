@@ -43,3 +43,7 @@ Refined deferred chapter reveals, SplitText accessibility, Flip category transit
 ## Phase 10
 
 Integrated Sanity Studio, localized editorial models, published and draft reads, signed revalidation and optional responsive Cloudinary footage.
+
+## Phase 11
+
+Added trilingual SEO, sitemap, crawler rules, security headers, dependency fixes, cross-browser verification, full hero visual references and enforced mobile Lighthouse budgets.

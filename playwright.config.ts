@@ -1,11 +1,23 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "tests/e2e",
-  use: {
-    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
-    baseURL: "http://127.0.0.1:3017",
-    trace: "retain-on-failure",
-  },
+  snapshotPathTemplate: "{testDir}/references/{arg}{ext}",
+  workers: process.env.CI ? 2 : 4,
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        browserName: "chromium",
+        channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+      },
+    },
+    ...(["firefox", "webkit"] as const).map((browserName) => ({
+      name: browserName,
+      testMatch: /(locales|menu|journal)\.spec\.ts/,
+      use: { browserName },
+    })),
+  ],
+  use: { baseURL: "http://127.0.0.1:3017", trace: "retain-on-failure" },
   reporter: [["list"], ["html", { open: "never" }]],
   webServer: {
     command: "pnpm exec next start -H 127.0.0.1 -p 3017",

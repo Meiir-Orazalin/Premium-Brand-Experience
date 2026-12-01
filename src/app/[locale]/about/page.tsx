@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Masthead } from "@/components/layout/masthead";
 import { notFound } from "next/navigation";
@@ -13,7 +14,9 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/about">) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
-  return { title: `${t("about")} · %M%` };
+  if (!isLocale(locale)) notFound();
+  const seo = await getTranslations({ locale, namespace: "seo" });
+  return pageMetadata(locale, "/about", `${t("about")} · %M%`, seo("about"));
 }
 export default async function About({ params }: PageProps<"/[locale]/about">) {
   const { locale } = await params;

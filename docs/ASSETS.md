@@ -15,3 +15,5 @@ Cormorant Garamond normal and italic were obtained from Google Fonts (Cormorant 
 The coffee and space WebP scenes in public/media were created with ImageGen for this project. They illustrate a ceramic cappuccino cup and an imagined café interior. The hero identifies them as demo illustrations. Replace with approved product and branch photography before release.
 
 `public/media/beans.webp` is an original ImageGen study of beans and a brass scoop, optimized to a 1536 × 1024 WebP. Used in the illustrative philosophy and preparation sections pending approved brand photography.
+
+`public/media/espresso-study-mobile.avif` is a 600 × 1080 portrait delivery crop from the documented espresso illustration. It uses the same provenance and replacement status.

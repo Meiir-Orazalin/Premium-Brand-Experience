@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
@@ -20,11 +21,13 @@ export async function generateMetadata({
   const { articles } = await siteContent();
   const post = articles.find((p) => p.slug === slug);
   if (!post) notFound();
-  return {
-    title: `${post.seo?.title[locale] ?? post.title[locale]} · %M%`,
-    description: post.seo?.description[locale] ?? post.body[locale],
-    openGraph: { type: "article", publishedTime: post.date },
-  };
+  return pageMetadata(
+    locale,
+    `/journal/${slug}`,
+    `${post.seo?.title[locale] ?? post.title[locale]} · %M%`,
+    post.seo?.description[locale] ?? post.body[locale],
+    post.date,
+  );
 }
 export default async function Page({
   params,

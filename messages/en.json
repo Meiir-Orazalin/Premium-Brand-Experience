@@ -88,5 +88,13 @@
     "featured": "Collection highlight",
     "aboutSpace": "Between cup and city",
     "aboutCopy": "At the window, the light shifts faster than the coffee cools. This visual study follows that small pause in the day."
+  },
+  "seo": {
+    "home": "Explore the coffee, spaces and journal of %M%.",
+    "about": "Read the ideas behind %M% and its approach to coffee.",
+    "menu": "Browse our coffee collection and explore each drink.",
+    "locations": "Discover the spaces in the %M% collection and explore the map.",
+    "journal": "Read stories about coffee, rituals and the spaces around them.",
+    "contact": "Find contact information for %M%."
   }
 }

@@ -77,16 +77,26 @@ export function Hero({
       aria-label={culture}
     >
       {!failed.includes(scene.image) && (
-        <Image
-          key={scene.image}
-          fill
-          sizes="100vw"
-          priority={index === 0}
-          src={scene.image}
-          alt=""
-          className={styles.photo}
-          onError={() => markFailed((prior) => [...prior, scene.image])}
-        />
+        <picture className={styles.poster} key={scene.image}>
+          {scene.image === "/media/espresso-study.webp" && (
+            <source
+              media="(max-width: 720px)"
+              srcSet="/media/espresso-study-mobile.avif"
+              type="image/avif"
+            />
+          )}
+          <Image
+            fill
+            sizes="100vw"
+            loading="eager"
+            decoding="sync"
+            fetchPriority={index === 0 ? "high" : "auto"}
+            src={scene.image}
+            alt=""
+            className={styles.photo}
+            onError={() => markFailed((prior) => [...prior, scene.image])}
+          />
+        </picture>
       )}
       {playing && scene.video && (
         <SceneVideo key={scene.video.desktop} {...scene.video} />

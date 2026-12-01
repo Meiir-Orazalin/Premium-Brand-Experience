@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
@@ -9,7 +10,14 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/locations">) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "sections" });
-  return { title: `${t("locations")} · %M%` };
+  if (!isLocale(locale)) notFound();
+  const seo = await getTranslations({ locale, namespace: "seo" });
+  return pageMetadata(
+    locale,
+    "/locations",
+    `${t("locations")} · %M%`,
+    seo("locations"),
+  );
 }
 export default async function Page({
   params,

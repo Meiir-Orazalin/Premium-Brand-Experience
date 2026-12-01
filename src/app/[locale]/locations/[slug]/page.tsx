@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
@@ -17,7 +18,12 @@ export async function generateMetadata({
   const { spaces } = await siteContent();
   const branch = spaces.find((b) => b.slug === slug);
   if (!branch) notFound();
-  return { title: `${branch.title[locale]} · %M%` };
+  return pageMetadata(
+    locale,
+    `/locations/${slug}`,
+    `${branch.title[locale]} · %M%`,
+    branch.body[locale],
+  );
 }
 export default async function Page({
   params,

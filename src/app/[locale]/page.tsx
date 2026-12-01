@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
+import { siteOrigin } from "@/lib/origin";
 import { sceneVideo } from "@/lib/content/video";
 import { siteContent, isDemo } from "@/lib/content/repository";
 import { notFound } from "next/navigation";
@@ -12,10 +14,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">) {
   if (!isLocale(locale)) notFound();
   const site = await siteContent();
   const seo = site.homepage.seo ?? site.settings.seo;
-  return {
-    title: `%M% · ${seo?.title[locale] ?? site.homepage.title[locale]}`,
-    description: seo?.description[locale],
-  };
+  const summaries = await getTranslations({ locale, namespace: "seo" });
+  return pageMetadata(
+    locale,
+    "",
+    `%M% · ${seo?.title[locale] ?? site.homepage.title[locale]}`,
+    seo?.description[locale] ?? summaries("home"),
+  );
 }
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -33,6 +38,18 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   }));
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "%M%",
+            url: siteOrigin(process.env.SITE_URL),
+            inLanguage: ["ru", "kk", "en"],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <main>
         <Hero
           scenes={scenes}

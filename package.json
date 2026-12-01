@@ -15,7 +15,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run && node --test tests/schema/*.test.mjs",
     "test:e2e": "playwright test",
-    "verify": "pnpm format && pnpm lint && pnpm typecheck && pnpm test"
+    "verify": "pnpm format && pnpm lint && pnpm typecheck && pnpm test",
+    "perf": "lhci autorun && node scripts/check-transfer.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -37,6 +38,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24",
