@@ -69,7 +69,7 @@
   h2 {
     margin-bottom: 3rem;
   }
-  div {
+  > [data-process-step] {
     border-top: var(--border);
     padding: 3rem 0 5rem;
   }
@@ -119,7 +119,7 @@
     top: auto;
     height: 50svh;
   }
-  .processText div {
+  .processText > [data-process-step] {
     padding: 1.7rem 0;
   }
   .spaces img {

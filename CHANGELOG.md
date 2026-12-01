@@ -35,3 +35,7 @@ Added location search, optional OpenFreeMap/MapLibre rendering, card and marker 
 ## Phase 08
 
 Completed the journal, category navigation, localized articles with Portable Text, contact destination and localized route recovery states.
+
+## Phase 09
+
+Refined deferred chapter reveals, SplitText accessibility, Flip category transitions and desktop Lenis scrolling with one GSAP ticker.

@@ -1,4 +1,5 @@
 "use client";
+import { useCategoryMotion } from "@/motion/use-category-motion";
 import Image from "next/image";
 import { useState } from "react";
 import type { Product } from "@/lib/content/editorial";
@@ -28,6 +29,7 @@ export function Collection({
   catalog?: boolean;
 }) {
   const [category, setCategory] = useState<Category>("all");
+  const { grid, capture } = useCategoryMotion(category);
   const shown = filterProducts(items, category);
   const Heading = catalog ? "h2" : "h3";
   return (
@@ -43,16 +45,21 @@ export function Collection({
             key={k}
             type="button"
             aria-pressed={category === k}
-            onClick={() => setCategory(k)}
+            onClick={() => {
+              if (k !== category) {
+                capture();
+                setCategory(k);
+              }
+            }}
           >
             {labels[k]}
           </button>
         ))}
       </div>
       {shown.length === 0 && <p role="status">{labels.emptyMenu}</p>}
-      <div className={styles.grid} key={category}>
+      <div className={styles.grid} ref={grid}>
         {shown.map((p) => (
-          <article key={p.slug}>
+          <article key={p.slug} data-flip-id={p.slug}>
             <Image
               src={p.image}
               alt=""
