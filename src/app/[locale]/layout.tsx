@@ -1,3 +1,4 @@
+import { PageTransition } from "@/motion/page-transition";
 import { Preview } from "@/sanity/preview";
 import { notFound } from "next/navigation";
 import { RouteStateProvider } from "@/components/layout/route-state";
@@ -29,6 +30,7 @@ export default async function LocaleLayout({
       <body>
         <RouteStateProvider value={value}>
           {children}
+          <PageTransition />
           <Preview exitLabel={t("exitPreview")} />
         </RouteStateProvider>
       </body>

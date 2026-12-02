@@ -47,32 +47,57 @@ export function mountStory(root: HTMLElement) {
           scrub: true,
         },
       });
+    const stage = root.querySelector<HTMLElement>("[data-process-stage]");
+    if (stage) {
+      const photos = stage.querySelectorAll("[data-step-photo]");
+      const steps = root.querySelectorAll<HTMLElement>("[data-process-step]");
+      stage.dataset.motion = "";
+      steps.forEach((step, index) => {
+        gsap.fromTo(
+          step,
+          { opacity: 0.72, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: step,
+              start: "top 91%",
+              end: "top 70%",
+              scrub: true,
+            },
+          },
+        );
+        if (index === 0 || !photos[index]) return;
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: step,
+              start: "top 86%",
+              end: "top 62%",
+              scrub: true,
+            },
+          })
+          .fromTo(
+            photos[index],
+            { opacity: 0, scale: 1.07, yPercent: 3 },
+            {
+              opacity: 1,
+              scale: 1,
+              yPercent: 0,
+              ease: "none",
+            },
+          );
+      });
+    }
     const resize = new ResizeObserver(() => ScrollTrigger.refresh(true));
     resize.observe(root);
     return () => {
       resize.disconnect();
+      if (stage) delete stage.dataset.motion;
       splits.forEach((split) => split.revert());
     };
   });
-  media.add(
-    "(min-width:721px) and (prefers-reduced-motion: no-preference)",
-    () => {
-      const photos = root.querySelectorAll("[data-step-photo]");
-      root.querySelectorAll("[data-process-step]").forEach((step, i) => {
-        if (i > 0 && photos[i])
-          gsap.to(photos[i], {
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: step,
-              start: "top 74%",
-              end: "top 47%",
-              scrub: true,
-            },
-          });
-      });
-    },
-  );
   media.add(
     "(min-width:721px) and (pointer:fine) and (prefers-reduced-motion: no-preference)",
     () => {

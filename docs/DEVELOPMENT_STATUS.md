@@ -6,6 +6,8 @@ Phase 11 passed on `development/m-coffee` at `7cd92c7dba9dbd85631008042c74543cc9
 
 Phase 12 is **BLOCKED** on live release inputs. The RU, KK and EN site is ready for local fixture preview. The deployment, editorial verification, rollback and maintenance instructions are in the [release runbook](RELEASE.md). The [Phase 12 plan](plans/phase-12.md) tracks outstanding acceptance checks.
 
+The fixture preview includes layered hero transitions, the scroll-driven coffee preparation scene and animated route changes. The production build, 31 browser tests and mobile performance checks passed locally. [Desktop and mobile evidence](qa/motion-refinement.md)
+
 ## Resume here
 
 Fetch origin and verify the latest handover checkpoint against GitHub Actions. When the approved Vercel preview and Sanity development dataset are configured, verify the hosted candidate, sign in to Studio and test publishing, signed revalidation and preview from the actual review origin. Obtain approval for production copy, brand photography and verified business details, including map pins and directions. Complete the release gate with the approved production domain and production authorization.

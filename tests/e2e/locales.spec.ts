@@ -28,7 +28,13 @@ test("reads a localized story with reduced motion and restores native history", 
   await expect(
     page.getByRole("heading", { name: "Time for coffee" }),
   ).toBeVisible();
-  await expect(page.locator(".page-entry")).toHaveCSS("animation-name", "none");
+  await expect
+    .poll(() =>
+      page
+        .locator(".page-curtain")
+        .evaluate((curtain) => curtain.getAnimations().length),
+    )
+    .toBe(0);
   await expect(page).toHaveURL(/\/en\/about$/);
   await page
     .locator("header")

@@ -58,9 +58,15 @@
   align-items: start;
 }
 .processPhoto {
-  position: sticky;
-  top: 6vh;
-  height: 82vh;
+  position: relative;
+  height: 72svh;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--espresso);
+  &[data-motion] {
+    position: sticky;
+    top: 12svh;
+  }
   img {
     object-fit: cover;
   }
@@ -72,6 +78,7 @@
   > [data-process-step] {
     border-top: var(--border);
     padding: 3rem 0 5rem;
+    min-height: 48svh;
   }
   p {
     margin-top: 0.7rem;
@@ -115,12 +122,15 @@
     gap: 2rem;
   }
   .processPhoto {
-    position: relative;
-    top: auto;
-    height: 50svh;
+    height: 40svh;
+    &[data-motion] {
+      top: 0;
+      z-index: 2;
+    }
   }
   .processText > [data-process-step] {
     padding: 1.7rem 0;
+    min-height: 39svh;
   }
   .spaces img {
     aspect-ratio: 1.5;
@@ -142,8 +152,22 @@
 .processPhoto img:not(:first-child) {
   opacity: 0;
 }
-@media (max-width: 720px) {
-  .processPhoto img:not(:first-child) {
-    display: none;
+.processPhoto[data-motion]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--rule);
+  background: linear-gradient(0deg, #100d0b45, transparent 30%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .processText > [data-process-step] {
+    min-height: auto;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .processPhoto[data-motion] {
+    position: relative;
+    top: auto;
   }
 }

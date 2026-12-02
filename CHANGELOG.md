@@ -53,3 +53,7 @@ Added trilingual SEO, sitemap, crawler rules, security headers, dependency fixes
 Documented preview configuration, live CMS and content verification, release promotion, rollback and maintenance. The fixture edition is ready for local review. Production remains blocked pending live verification and approvals.
 
 Applied patched transitive releases of tar, ws and minimatch after the release handover audit flagged new advisories.
+
+## Cinematic motion refinement
+
+Added layered hero scene reveals, a sticky coffee preparation stage on desktop and portrait mobile, and a route curtain for committed page and locale changes. Added browser checks and reviewed captures for all three effects.

@@ -38,3 +38,75 @@ test("keeps the last destination during rapid navigation", async ({ page }) => {
     "Window light",
   );
 });
+
+for (const { width, height } of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  test(`renders layered scenes and pinned coffee photography at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/en");
+    await page.getByRole("button", { name: "Coffee", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "A cup of quiet.",
+    );
+    const incoming = page.locator('[data-scene-layer="current"]');
+    await expect(incoming).toHaveAttribute("data-reveal", "");
+    await expect(page.locator('[data-scene-layer="previous"]')).toHaveCount(1);
+    await expect(page.locator('[data-scene-layer="previous"]')).toHaveCount(0);
+    await page.getByRole("button", { name: "Spaces", exact: true }).click();
+    await page.getByRole("button", { name: "Brand", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "More than coffee.",
+    );
+
+    const stage = page.locator("[data-process-stage]");
+    await stage.scrollIntoViewIfNeeded();
+    await expect(stage).toHaveCSS("position", "sticky");
+    const lastStep = page.locator("[data-process-step]").last();
+    const photo = stage.locator('[data-step-photo="2"]');
+    await expect(photo).toHaveCSS("opacity", "0");
+    await lastStep.evaluate((el) =>
+      window.scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.6),
+    );
+    await expect(photo).toHaveCSS("opacity", "1");
+    const previousStep = page.locator("[data-process-step]").first();
+    await previousStep.evaluate((el) =>
+      window.scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.7),
+    );
+    await expect(photo).toHaveCSS("opacity", "0");
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(stage).toHaveCSS("position", "relative");
+    await expect(lastStep).toBeVisible();
+  });
+}
+
+test("reveals a committed route and skips the curtain with reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/en");
+  const curtain = page.locator(".page-curtain");
+  await page.getByRole("link", { name: "Explore the story" }).click();
+  await expect(page).toHaveURL(/\/en\/about$/);
+  await expect
+    .poll(() => curtain.evaluate((el) => el.getAnimations().length))
+    .toBe(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect
+    .poll(() => curtain.evaluate((el) => el.getAnimations().length))
+    .toBe(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/en$/);
+  expect(await curtain.evaluate((el) => el.getAnimations().length)).toBe(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.locator("header").getByRole("link", { name: "RU" }).click();
+  await expect(page).toHaveURL(/\/ru$/);
+  await expect
+    .poll(() => curtain.evaluate((el) => el.getAnimations().length))
+    .toBe(1);
+});

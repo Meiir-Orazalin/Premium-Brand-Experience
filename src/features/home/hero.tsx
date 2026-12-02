@@ -31,12 +31,41 @@ export function Hero({
   controls,
   children,
 }: Props) {
-  const [index, select] = useState(0),
-    [playing, setPlaying] = useState(false);
+  const [{ index, previous, turn }, setScene] = useState({
+    index: 0,
+    previous: null as number | null,
+    turn: 0,
+  });
+  const [loaded, markLoaded] = useState<string[]>([]);
+  const [playing, setPlaying] = useState(false);
   const [failed, markFailed] = useState<string[]>([]);
+
   const playback = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLElement>(null);
   const scene = scenes[index];
+  const revealing =
+    turn !== 0 &&
+    (loaded.includes(scene.image) || failed.includes(scene.image));
+  function select(next: number) {
+    setScene((current) =>
+      current.index === next
+        ? current
+        : {
+            index: next,
+            previous: current.index,
+            turn: current.turn + 1,
+          },
+    );
+  }
+  useEffect(() => {
+    if (!revealing) return;
+    const timer = setTimeout(() => {
+      setScene((current) =>
+        current.turn === turn ? { ...current, previous: null } : current,
+      );
+    }, 950);
+    return () => clearTimeout(timer);
+  }, [revealing, turn]);
   useEffect(() => {
     if (!playing || !root.current) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -46,7 +75,15 @@ export function Hero({
     function sync() {
       clearInterval(timer);
       if (visible && !document.hidden)
-        timer = setInterval(() => select((i) => (i + 1) % scenes.length), 9000);
+        timer = setInterval(
+          () =>
+            setScene((current) => ({
+              index: (current.index + 1) % scenes.length,
+              previous: current.index,
+              turn: current.turn + 1,
+            })),
+          9000,
+        );
     }
     function preference() {
       if (media.matches) setPlaying(false);
@@ -76,28 +113,46 @@ export function Hero({
       className={styles.cover}
       aria-label={culture}
     >
-      {!failed.includes(scene.image) && (
-        <picture className={styles.poster} key={scene.image}>
-          {scene.image === "/media/espresso-study.webp" && (
-            <source
-              media="(max-width: 720px)"
-              srcSet="/media/espresso-study-mobile.avif"
-              type="image/avif"
+      {(previous === null ? [index] : [previous, index]).map((layer) => {
+        const photo = scenes[layer].image;
+        const current = layer === index;
+        if (failed.includes(photo)) return null;
+        return (
+          <picture
+            className={styles.poster}
+            key={layer}
+            data-scene-layer={current ? "current" : "previous"}
+            data-reveal={
+              current && revealing && previous !== null ? "" : undefined
+            }
+            data-pending={current && turn > 0 && !revealing ? "" : undefined}
+          >
+            {photo === "/media/espresso-study.webp" && (
+              <source
+                media="(max-width: 720px)"
+                srcSet="/media/espresso-study-mobile.avif"
+                type="image/avif"
+              />
+            )}
+            <Image
+              fill
+              sizes="100vw"
+              loading="eager"
+              decoding={turn === 0 ? "sync" : "async"}
+              fetchPriority={turn === 0 ? "high" : "auto"}
+              src={photo}
+              alt=""
+              className={styles.photo}
+              onLoad={() =>
+                markLoaded((prior) =>
+                  prior.includes(photo) ? prior : [...prior, photo],
+                )
+              }
+              onError={() => markFailed((prior) => [...prior, photo])}
             />
-          )}
-          <Image
-            fill
-            sizes="100vw"
-            loading="eager"
-            decoding="sync"
-            fetchPriority={index === 0 ? "high" : "auto"}
-            src={scene.image}
-            alt=""
-            className={styles.photo}
-            onError={() => markFailed((prior) => [...prior, scene.image])}
-          />
-        </picture>
-      )}
+          </picture>
+        );
+      })}
       {playing && scene.video && (
         <SceneVideo key={scene.video.desktop} {...scene.video} />
       )}
@@ -108,9 +163,13 @@ export function Hero({
           <i aria-hidden="true" />
           {culture}
         </p>
-        <div key={index} className={styles.sceneText}>
+        <div
+          key={index}
+          className={styles.sceneText}
+          data-enter={turn > 0 ? "" : undefined}
+        >
           <h1>
-            {scene.line1} <em>{scene.line2}</em>
+            <span>{scene.line1}</span> <em>{scene.line2}</em>
           </h1>
           <EditorialLink href={scene.href}>{scene.action}</EditorialLink>
         </div>

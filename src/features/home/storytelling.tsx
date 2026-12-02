@@ -62,8 +62,16 @@ export async function Storytelling({ locale }: { locale: Locale }) {
         />
         <Link href={`/${locale}/menu`}>{t("fullMenu")}</Link>
       </section>
-      <section className={styles.process}>
-        <div className={styles.processPhoto}>
+      <section
+        className={styles.process}
+        data-process
+        aria-labelledby="coffee-process-title"
+      >
+        <div
+          className={styles.processPhoto}
+          data-process-stage
+          aria-hidden="true"
+        >
           {[
             "/media/beans.webp",
             "/media/espresso-study.webp",
@@ -80,7 +88,7 @@ export async function Storytelling({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className={styles.processText}>
-          <h2>{t("art")}</h2>
+          <h2 id="coffee-process-title">{t("art")}</h2>
           {["grind", "pour", "serve"].map((k) => (
             <div data-process-step="" key={k}>
               <h3>{t(k)}</h3>

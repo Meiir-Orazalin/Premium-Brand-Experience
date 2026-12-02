@@ -152,9 +152,6 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sceneText {
-    animation: arrive var(--reveal) var(--ease);
-  }
   @keyframes arrive {
     from {
       opacity: 0.6;
@@ -238,4 +235,66 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+}
+
+.poster[data-pending] {
+  opacity: 0;
+}
+.poster[data-scene-layer="previous"]:only-of-type {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .poster[data-reveal] {
+    animation: photograph-reveal 900ms var(--ease) both;
+  }
+  .poster[data-reveal] .photo {
+    animation: photograph-settle 900ms var(--ease) both;
+  }
+  .sceneText[data-enter] h1 > * {
+    display: block;
+    animation: title-reveal 760ms var(--ease) both;
+  }
+  .sceneText[data-enter] h1 > em {
+    animation-delay: 90ms;
+  }
+  .sceneText[data-enter] a {
+    animation: arrive 650ms 110ms var(--ease) both;
+  }
+  @keyframes photograph-reveal {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 0 22%);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+    }
+  }
+  @keyframes photograph-settle {
+    from {
+      transform: scale(1.075) translateX(1%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes title-reveal {
+    from {
+      opacity: 0.25;
+      clip-path: inset(100% 0 0);
+      transform: translateY(0.25em);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(-24% 0 -24%);
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster[data-scene-layer="previous"]:has(+ .poster[data-reveal]) {
+    opacity: 0;
+  }
 }
