@@ -136,7 +136,7 @@ test("retains the matching copy and cancels a pending scene on reversal", async 
   await page.route("**/_next/image?**", async (route) => {
     const params = new URL(route.request().url()).searchParams;
     if (
-      params.get("url") === "/media/coffee.webp" &&
+      params.get("url") === "/media/hero-coffee.webp" &&
       Number(params.get("w")) >= 640
     )
       await requestGate.promise;

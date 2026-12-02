@@ -1,10 +1,10 @@
 # Asset inventory
 
-| Material                       | Source and rights                     | Purpose                      | Status                      |
-| ------------------------------ | ------------------------------------- | ---------------------------- | --------------------------- |
-| %M% text                       | Brand name supplied by project owner  | Temporary typographic mark   | Replace upon brand approval |
-| Delta Cafés screenshot         | Referenced in brief, file unavailable | Composition study            | Awaiting reference          |
-| Branch and product photography | Owner files and licenses pending      | Location and catalog details | Awaiting approved originals |
+| Material                       | Source and rights                                            | Purpose                      | Status                      |
+| ------------------------------ | ------------------------------------------------------------ | ---------------------------- | --------------------------- |
+| %M% text                       | Brand name supplied by project owner                         | Temporary typographic mark   | Replace upon brand approval |
+| Delta Cafés homepage           | [Reference supplied by the owner](https://deltacafes.com/en) | Composition study            | Reference only              |
+| Branch and product photography | Owner files and licenses pending                             | Location and catalog details | Awaiting approved originals |
 
 For each added file record its path, creator/source, license or generation provenance, purpose and replacement status. Identify temporary imagery in the interface. Store optimized responsive derivatives locally or on the configured delivery service. Document video posters, encodings and fallbacks. Avoid unlicensed hotlinks and large source videos in Git.
 
@@ -17,3 +17,5 @@ The coffee and space WebP scenes in public/media were created with ImageGen for 
 `public/media/beans.webp` is an original ImageGen study of beans and a brass scoop, optimized to a 1536 × 1024 WebP. Used in the illustrative philosophy and preparation sections pending approved brand photography.
 
 `public/media/espresso-study-mobile.avif` is a 600 × 1080 portrait delivery crop from the documented espresso illustration. It uses the same provenance and replacement status.
+
+The homepage uses three original ImageGen illustrations created for %M%. `hero-brand.webp` shows a barista handling a cup, `hero-coffee.webp` shows the extraction in macro and `hero-space.webp` shows a street-facing café with guests. Each landscape is 1536 × 1024 and has a separately composed 576 × 1024 `-portrait.avif` derivative. The images depict a fictional café and are labeled as demo imagery. Replace the series with approved %M% photography before launch.

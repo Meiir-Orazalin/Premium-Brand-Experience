@@ -29,6 +29,7 @@ test("mobile navigation and missing photography preserve access", async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.route("**/_next/image*", (route) => route.abort());
+  await page.route("**/media/hero-*-portrait.avif", (route) => route.abort());
   await page.goto("/en");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.getByText("Explore", { exact: true }).click();

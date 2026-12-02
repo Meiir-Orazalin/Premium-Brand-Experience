@@ -1,3 +1,4 @@
+import { fixtureHeroPortrait } from "@/lib/content/hero-media";
 import { pageMetadata } from "@/lib/seo";
 import { siteOrigin } from "@/lib/origin";
 import { sceneVideo } from "@/lib/content/video";
@@ -34,6 +35,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     line2: s.line2[locale],
     href: `/${locale}/${s.route}`,
     image: s.image,
+    portrait: fixtureHeroPortrait(s.image),
     action: s.action[locale],
   }));
   return (

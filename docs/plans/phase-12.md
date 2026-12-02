@@ -15,7 +15,7 @@ Prepare the operational handover and verify the live release candidate. Phase 11
 
 ## Blockers and recovery
 
-The local workspace has no configured project, dataset, credentials or production origin. GitHub reported no deployments, and the repository has no local Vercel link. Approved business data and licensed brand photography are outstanding. The supplied artistic reference was named in the brief, and the screenshot itself was unavailable. The site uses original illustrative imagery with demo labels.
+The local workspace has no configured project, dataset, credentials or production origin. GitHub reported no deployments, and the repository has no local Vercel link. Approved business data and licensed brand photography are outstanding. The owner supplied Delta Cafés as a live art-direction reference. The site uses original illustrative imagery with demo labels.
 
 ## Outcome
 
@@ -24,3 +24,5 @@ The fixture build is ready for local preview. Production release is **BLOCKED**.
 The first handover checks passed the build, browser suite and performance gate. The dependency registry reported new advisories for `tar`, `ws` and `minimatch` in the Sanity CLI dependency tree. The corrective checkpoint pins patched versions. The local archive round trip checked the create and extract APIs used by the Sanity tools.
 
 The fixture candidate now includes the requested cinematic motion refinement. The existing release gates still apply to the updated checkpoint. [Motion evidence](../qa/motion-refinement.md)
+
+The revised fixture candidate includes three art-directed photographic scenes with separate portrait crops. [Homepage scene review](../qa/hero-trio.md)

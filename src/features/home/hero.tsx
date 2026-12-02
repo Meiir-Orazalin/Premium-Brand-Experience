@@ -9,6 +9,7 @@ export interface Scene {
   line1: string;
   line2: string;
   image: string;
+  portrait?: string;
   video?: { mobile: string; desktop: string };
   href: string;
   action: string;
@@ -128,7 +129,7 @@ export function Hero({
       }
     >
       {(previous === null ? [index] : [previous, index]).map((layer) => {
-        const photo = scenes[layer].image;
+        const { image: photo, portrait } = scenes[layer];
         const current = layer === index;
         if (failed.includes(photo)) return null;
         return (
@@ -141,10 +142,10 @@ export function Hero({
             }
             data-pending={current && turn > 0 && !revealing ? "" : undefined}
           >
-            {photo === "/media/espresso-study.webp" && (
+            {portrait && (
               <source
                 media="(max-width: 720px)"
-                srcSet="/media/espresso-study-mobile.avif"
+                srcSet={portrait}
                 type="image/avif"
               />
             )}
@@ -172,6 +173,7 @@ export function Hero({
       )}
       <div className={styles.shade} />
       <div key={turn} className={styles.sceneEdge} aria-hidden="true" />
+      <div className={styles.gate} aria-hidden="true" />
       {children}
       <div className={styles.copy}>
         <p className={styles.kicker}>

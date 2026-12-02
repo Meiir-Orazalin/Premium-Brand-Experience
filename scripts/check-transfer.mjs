@@ -12,7 +12,7 @@ for (const name of files) {
   const poster = requests.filter(
     (r) =>
       r.resourceType === "Image" &&
-      new URL(r.url).pathname === "/media/espresso-study-mobile.avif",
+      new URL(r.url).pathname === "/media/hero-brand-portrait.avif",
   );
   if (!poster.length)
     throw new Error("Expected the first hero photograph to load");

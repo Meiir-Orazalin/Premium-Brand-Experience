@@ -1,3 +1,4 @@
+import { fixtureHeroMedia } from "./src/lib/content/hero-media";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { contentPolicy } from "./src/lib/security-headers";
@@ -23,8 +24,7 @@ const config: NextConfig = {
               headers: [
                 {
                   key: "Link",
-                  value:
-                    '</media/espresso-study-mobile.avif>; rel=preload; as=image; type="image/avif"; media="(max-width: 720px)"; fetchpriority=high',
+                  value: `<${fixtureHeroMedia.brand.portrait}>; rel=preload; as=image; type="image/avif"; media="(max-width: 720px)"; fetchpriority=high`,
                 },
               ],
             },

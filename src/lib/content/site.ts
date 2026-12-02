@@ -1,3 +1,4 @@
+import { fixtureHeroMedia } from "./hero-media";
 import { articles, products, spaces, type Copy } from "./editorial";
 import type { Content } from "@/sanity/contract";
 import ru from "../../../messages/ru.json";
@@ -21,21 +22,21 @@ const slides = (
       first: "line1",
       last: "line2",
       route: "about",
-      image: "/media/espresso-study.webp",
+      image: fixtureHeroMedia.brand.image,
     },
     {
       name: "coffeeScene",
       first: "coffee1",
       last: "coffee2",
       route: "menu",
-      image: "/media/coffee.webp",
+      image: fixtureHeroMedia.coffee.image,
     },
     {
       name: "spaceScene",
       first: "space1",
       last: "space2",
       route: "locations",
-      image: "/media/space.webp",
+      image: fixtureHeroMedia.space.image,
     },
   ] as const
 ).map((s) => ({

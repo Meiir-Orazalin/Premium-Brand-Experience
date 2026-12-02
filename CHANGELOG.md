@@ -61,3 +61,7 @@ Added layered hero scene reveals, a sticky coffee preparation stage on desktop a
 ## Editorial motion pass
 
 Refined the hero with a directional cut, opposing photograph motion and staggered typography. Added a scroll progress rail and masked editorial photographs. Replaced the opaque route curtain with a bronze sweep over a readable page.
+
+## Three-scene homepage
+
+Reframed the %M% homepage around a barista portrait, macro espresso extraction and a wide interior with guests. Added independent portrait crops, a framed desktop scene strip and a short exposure change during the directional cut.
