@@ -17,7 +17,7 @@ Set secrets through environment settings. The public Sanity adapter reads publis
 
 ## Release verification
 
-1. Verify GitHub Actions for the candidate SHA and build that SHA as a review deployment. Check the three locale entry points, product and journal detail routes, missing pages, and locale-preserving navigation. Confirm canonicals, sitemap and crawler rules at the intended origin.
+1. Verify GitHub Actions for the candidate SHA and build that SHA as a review deployment. Check the three locale entry points, product detail disclosures, branch and journal detail routes, missing pages, and locale-preserving navigation. Confirm canonicals, sitemap and crawler rules at the intended origin.
 2. Sign in to Studio with an editorial account. Confirm that draft edits are visible to editors and absent for ordinary visitors. Check visual overlays, perspective changes, refresh after edits and exit from preview. Publish and unpublish an approved test record in the development dataset. Compare the signed webhook result and public cache refresh with the published state.
 3. Obtain approval for RU, KK and EN copy, menu entries, addresses, hours, contacts, coordinates and usage rights for the final imagery. Replace illustrative fixtures and check that live records and screenshots match the approved edition. Verify MapLibre attribution, marker selection, directions and the list fallback from the review origin. Validate Cloudinary playback, posters and reduced motion if video is enabled.
 4. Repeat mobile performance and accessibility checks against the hosted candidate. Record the deployment URL, commit, reviewed content revision, CI result, approval and known limitations. Mark the release ready and promote only after production authorization.
