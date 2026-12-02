@@ -57,3 +57,7 @@ Applied patched transitive releases of tar, ws and minimatch after the release h
 ## Cinematic motion refinement
 
 Added layered hero scene reveals, a sticky coffee preparation stage on desktop and portrait mobile, and a route curtain for committed page and locale changes. Added browser checks and reviewed captures for all three effects.
+
+## Editorial motion pass
+
+Refined the hero with a directional cut, opposing photograph motion and staggered typography. Added a scroll progress rail and masked editorial photographs. Replaced the opaque route curtain with a bronze sweep over a readable page.

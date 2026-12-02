@@ -18,14 +18,28 @@ export function PageTransition() {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     if (preference.matches || !curtain.current?.animate) return;
 
-    const animation = curtain.current.animate(
-      [
-        { transform: "translateY(0)", opacity: 0.82 },
-        { transform: "translateY(-104%)", opacity: 0.95 },
-      ],
-      { duration: 720, easing: "cubic-bezier(0.65, 0, 0.24, 1)" },
-    );
-    const cancel = () => animation.cancel();
+    const duration = 720;
+    const easing = "cubic-bezier(0.32, 0.68, 0.24, 1)";
+    const animations = [
+      curtain.current.animate(
+        [
+          { transform: "translateX(-105%)", opacity: 0 },
+          { opacity: 0.54, offset: 0.18 },
+          { transform: "translateX(105%)", opacity: 0 },
+        ],
+        { duration, easing },
+      ),
+    ];
+    const content = document.querySelector("main");
+    if (content?.animate) {
+      animations.push(
+        content.animate([{ opacity: 0.94 }, { opacity: 1 }], {
+          duration,
+          easing,
+        }),
+      );
+    }
+    const cancel = () => animations.forEach((animation) => animation.cancel());
     preference.addEventListener("change", cancel);
     return () => {
       cancel();

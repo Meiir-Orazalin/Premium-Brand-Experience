@@ -36,6 +36,18 @@ export function mountStory(root: HTMLElement) {
           scrub: true,
         },
       });
+    root.querySelectorAll("[data-editorial-gallery]").forEach((section) => {
+      const photos = section.querySelectorAll("img");
+      gsap.from(photos, {
+        clipPath: "inset(2% 0 14% 0)",
+        opacity: 0.8,
+        y: 14,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: { trigger: section, start: "top 88%", once: true },
+      });
+    });
     const footer = document.querySelector("footer>a");
     if (footer)
       gsap.from(footer, {
@@ -51,7 +63,21 @@ export function mountStory(root: HTMLElement) {
     if (stage) {
       const photos = stage.querySelectorAll("[data-step-photo]");
       const steps = root.querySelectorAll<HTMLElement>("[data-process-step]");
+      const progress = stage.querySelector("[data-process-progress]");
+      const chapter = stage.closest("[data-process]");
       stage.dataset.motion = "";
+      if (progress && chapter) {
+        gsap.to(progress, {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: chapter,
+            start: "top 66%",
+            end: "bottom 82%",
+            scrub: true,
+          },
+        });
+      }
       steps.forEach((step, index) => {
         gsap.fromTo(
           step,
@@ -80,11 +106,17 @@ export function mountStory(root: HTMLElement) {
           })
           .fromTo(
             photos[index],
-            { opacity: 0, scale: 1.07, yPercent: 3 },
+            {
+              opacity: 0,
+              scale: 1.13,
+              yPercent: 4,
+              clipPath: "inset(13% 0 0)",
+            },
             {
               opacity: 1,
               scale: 1,
               yPercent: 0,
+              clipPath: "inset(0%)",
               ease: "none",
             },
           );

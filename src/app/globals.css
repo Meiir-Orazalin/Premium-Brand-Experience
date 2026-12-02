@@ -15,9 +15,15 @@
   inset: 0;
   z-index: 20;
   pointer-events: none;
-  transform: translateY(-104%);
-  background: linear-gradient(145deg, var(--surface) 20%, var(--espresso));
-  border-bottom: 2px solid var(--bronze);
+  transform: translateX(-105%);
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 38%,
+    #100d0b22 63%,
+    #b28d6726 78%,
+    transparent 100%
+  );
 }
 .state-page {
   min-height: 90svh;

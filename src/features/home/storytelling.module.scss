@@ -71,11 +71,30 @@
     object-fit: cover;
   }
 }
+.processRail {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  inset: auto 1rem 1rem;
+  height: 1px;
+  background: #e8d5bd54;
+}
+.processPhoto[data-motion] .processRail {
+  display: block;
+}
+.processRail i {
+  display: block;
+  height: 100%;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: left;
+}
 .processText {
   h2 {
     margin-bottom: 3rem;
   }
   > [data-process-step] {
+    position: relative;
     border-top: var(--border);
     padding: 3rem 0 5rem;
     min-height: 48svh;

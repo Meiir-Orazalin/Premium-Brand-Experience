@@ -43,29 +43,37 @@ export function Hero({
   const playback = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLElement>(null);
   const scene = scenes[index];
+  const direction =
+    previous !== null && index < previous ? "backward" : "forward";
   const revealing =
     turn !== 0 &&
     (loaded.includes(scene.image) || failed.includes(scene.image));
+  const copyIndex = previous !== null && !revealing ? previous : index;
+  const copy = scenes[copyIndex];
   function select(next: number) {
-    setScene((current) =>
-      current.index === next
-        ? current
-        : {
-            index: next,
-            previous: current.index,
-            turn: current.turn + 1,
-          },
-    );
+    setScene((current) => {
+      if (current.index === next) return current;
+      const visible =
+        loaded.includes(scenes[current.index].image) ||
+        current.previous === null
+          ? current.index
+          : current.previous;
+      return {
+        index: next,
+        previous: visible === next ? null : visible,
+        turn: current.turn + 1,
+      };
+    });
   }
   useEffect(() => {
-    if (!revealing) return;
+    if (!revealing || previous === null) return;
     const timer = setTimeout(() => {
       setScene((current) =>
         current.turn === turn ? { ...current, previous: null } : current,
       );
-    }, 950);
+    }, 1100);
     return () => clearTimeout(timer);
-  }, [revealing, turn]);
+  }, [previous, revealing, turn]);
   useEffect(() => {
     if (!playing || !root.current) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -112,6 +120,12 @@ export function Hero({
       ref={root}
       className={styles.cover}
       aria-label={culture}
+      data-direction={direction}
+      data-scene-changing={
+        revealing && previous !== null && !failed.includes(scene.image)
+          ? ""
+          : undefined
+      }
     >
       {(previous === null ? [index] : [previous, index]).map((layer) => {
         const photo = scenes[layer].image;
@@ -157,6 +171,7 @@ export function Hero({
         <SceneVideo key={scene.video.desktop} {...scene.video} />
       )}
       <div className={styles.shade} />
+      <div key={turn} className={styles.sceneEdge} aria-hidden="true" />
       {children}
       <div className={styles.copy}>
         <p className={styles.kicker}>
@@ -164,14 +179,14 @@ export function Hero({
           {culture}
         </p>
         <div
-          key={index}
+          key={copyIndex}
           className={styles.sceneText}
-          data-enter={turn > 0 ? "" : undefined}
+          data-enter={revealing && previous !== null ? "" : undefined}
         >
           <h1>
-            <span>{scene.line1}</span> <em>{scene.line2}</em>
+            <span>{copy.line1}</span> <em>{copy.line2}</em>
           </h1>
-          <EditorialLink href={scene.href}>{scene.action}</EditorialLink>
+          <EditorialLink href={copy.href}>{copy.action}</EditorialLink>
         </div>
       </div>
       <div className={styles.dock}>

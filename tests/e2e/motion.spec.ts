@@ -55,6 +55,15 @@ for (const { width, height } of [
     );
     const incoming = page.locator('[data-scene-layer="current"]');
     await expect(incoming).toHaveAttribute("data-reveal", "");
+    await expect(incoming).toHaveCSS("animation-name", /photograph-reveal$/);
+    await expect(incoming.locator("img")).toHaveCSS(
+      "animation-name",
+      /photograph-settle$/,
+    );
+    await expect(page.locator('[data-scene-layer="previous"] img')).toHaveCSS(
+      "animation-name",
+      /photograph-depart$/,
+    );
     await expect(page.locator('[data-scene-layer="previous"]')).toHaveCount(1);
     await expect(page.locator('[data-scene-layer="previous"]')).toHaveCount(0);
     await page.getByRole("button", { name: "Spaces", exact: true }).click();
@@ -69,10 +78,17 @@ for (const { width, height } of [
     const lastStep = page.locator("[data-process-step]").last();
     const photo = stage.locator('[data-step-photo="2"]');
     await expect(photo).toHaveCSS("opacity", "0");
+    const progress = stage.locator("[data-process-progress]");
+    const earlyProgress = await progress.evaluate(
+      (el) => el.getBoundingClientRect().width,
+    );
     await lastStep.evaluate((el) =>
       window.scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.6),
     );
     await expect(photo).toHaveCSS("opacity", "1");
+    await expect
+      .poll(() => progress.evaluate((el) => el.getBoundingClientRect().width))
+      .toBeGreaterThan(earlyProgress);
     const previousStep = page.locator("[data-process-step]").first();
     await previousStep.evaluate((el) =>
       window.scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.7),
@@ -109,4 +125,52 @@ test("reveals a committed route and skips the curtain with reduced motion", asyn
   await expect
     .poll(() => curtain.evaluate((el) => el.getAnimations().length))
     .toBe(1);
+});
+
+test("retains the matching copy and cancels a pending scene on reversal", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const requestGate = Promise.withResolvers<void>();
+  await page.route("**/_next/image?**", async (route) => {
+    const params = new URL(route.request().url()).searchParams;
+    if (
+      params.get("url") === "/media/coffee.webp" &&
+      Number(params.get("w")) >= 640
+    )
+      await requestGate.promise;
+    await route.continue();
+  });
+  try {
+    const keyWarnings: string[] = [];
+    page.on("console", (message) => {
+      if (
+        message.type() === "error" &&
+        /same key|duplicate key/i.test(message.text())
+      )
+        keyWarnings.push(message.text());
+    });
+    await page.goto("/en");
+    const title = page.getByRole("heading", { level: 1 });
+    const coffee = page.getByRole("button", { name: "Coffee", exact: true });
+    await expect(async () => {
+      if ((await coffee.getAttribute("aria-pressed")) !== "true")
+        await coffee.click();
+      await expect(coffee).toHaveAttribute("aria-pressed", "true", {
+        timeout: 250,
+      });
+    }).toPass({ timeout: 5000 });
+    await expect(page.locator('[data-scene-layer="current"]')).toHaveAttribute(
+      "data-pending",
+      "",
+    );
+    await expect(title).toHaveText("More than coffee.");
+    await page.getByRole("button", { name: "Brand", exact: true }).click();
+    await expect(page.locator("[data-scene-layer]")).toHaveCount(1);
+    await expect(title).toHaveText("More than coffee.");
+    expect(keyWarnings).toEqual([]);
+  } finally {
+    requestGate.resolve();
+  }
 });

@@ -86,6 +86,9 @@ export async function Storytelling({ locale }: { locale: Locale }) {
               sizes="(max-width:720px) 100vw, 52vw"
             />
           ))}
+          <div className={styles.processRail}>
+            <i data-process-progress />
+          </div>
         </div>
         <div className={styles.processText}>
           <h2 id="coffee-process-title">{t("art")}</h2>
@@ -98,7 +101,7 @@ export async function Storytelling({ locale }: { locale: Locale }) {
         </div>
       </section>
       {space && (
-        <section className={styles.spaces}>
+        <section className={styles.spaces} data-editorial-gallery>
           <Image
             src={space.image}
             alt=""
@@ -116,7 +119,7 @@ export async function Storytelling({ locale }: { locale: Locale }) {
           </div>
         </section>
       )}
-      <section className={styles.journal}>
+      <section className={styles.journal} data-editorial-gallery>
         <h2>{t("journal")}</h2>
         <div>
           {articles.map((post) => (

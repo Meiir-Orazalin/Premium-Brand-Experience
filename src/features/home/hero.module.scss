@@ -151,18 +151,6 @@
     object-fit: cover;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes arrive {
-    from {
-      opacity: 0.6;
-      transform: translateY(0.8rem);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
 @media (max-width: 800px) {
   .cards {
     gap: 1rem;
@@ -244,51 +232,144 @@
   opacity: 0;
 }
 
+.sceneText a {
+  border: 0;
+  border-bottom: 1px solid var(--bronze);
+  border-radius: 0;
+  gap: 0.95rem;
+  justify-content: space-between;
+  padding-inline: 0.2rem;
+  background: transparent;
+  &:hover,
+  &:focus-visible {
+    color: var(--cream);
+    background: transparent;
+  }
+  &::after {
+    content: "";
+    width: 0.44rem;
+    height: 0.44rem;
+    border-inline-end: 1px solid currentColor;
+    border-block-start: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+}
+.sceneEdge {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .cover {
+    --scene-duration: 1050ms;
+    --scene-ease: cubic-bezier(0.73, 0.05, 0.22, 1);
+    --scene-mask: inset(0 100% 0 0);
+    --scene-pan: 6%;
+    --edge-start: -50%;
+    --edge-end: 50%;
+  }
+  .cover[data-direction="backward"] {
+    --scene-mask: inset(0 0 0 100%);
+    --scene-pan: -6%;
+    --edge-start: 50%;
+    --edge-end: -50%;
+  }
+  .cover[data-scene-changing] .poster[data-scene-layer="previous"] .photo {
+    animation: photograph-depart var(--scene-duration) var(--scene-ease) both;
+  }
   .poster[data-reveal] {
-    animation: photograph-reveal 900ms var(--ease) both;
+    animation: photograph-reveal var(--scene-duration) var(--scene-ease) both;
   }
   .poster[data-reveal] .photo {
-    animation: photograph-settle 900ms var(--ease) both;
+    animation: photograph-settle var(--scene-duration) var(--scene-ease) both;
+  }
+  .cover[data-scene-changing] .sceneEdge {
+    background: linear-gradient(
+      90deg,
+      transparent calc(50% - 22px),
+      #b28d6733 50%,
+      transparent calc(50% + 22px)
+    );
+    animation: scene-edge var(--scene-duration) var(--scene-ease) both;
   }
   .sceneText[data-enter] h1 > * {
     display: block;
-    animation: title-reveal 760ms var(--ease) both;
+    animation: title-reveal 790ms 70ms var(--ease) both;
   }
   .sceneText[data-enter] h1 > em {
-    animation-delay: 90ms;
+    animation-delay: 165ms;
   }
-  .sceneText[data-enter] a {
-    animation: arrive 650ms 110ms var(--ease) both;
+  .sceneText[data-enter] a:not(:focus-visible) {
+    animation: action-reveal 580ms 315ms var(--ease) both;
+  }
+  .sceneText a::after {
+    transition: transform 350ms var(--ease);
+  }
+  .sceneText a:hover::after,
+  .sceneText a:focus-visible::after {
+    transform: translateX(0.22rem) rotate(45deg);
   }
   @keyframes photograph-reveal {
     from {
-      opacity: 0;
-      clip-path: inset(0 0 0 22%);
+      clip-path: var(--scene-mask);
     }
     to {
-      opacity: 1;
       clip-path: inset(0);
+    }
+  }
+  @keyframes photograph-depart {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.13) translateX(calc(var(--scene-pan) * -0.65));
     }
   }
   @keyframes photograph-settle {
     from {
-      transform: scale(1.075) translateX(1%);
+      transform: scale(1.18) translateX(var(--scene-pan));
     }
     to {
       transform: none;
     }
   }
+  @keyframes scene-edge {
+    0% {
+      opacity: 0;
+      transform: translateX(var(--edge-start));
+    }
+    32%,
+    64% {
+      opacity: 0.7;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(var(--edge-end));
+    }
+  }
   @keyframes title-reveal {
     from {
-      opacity: 0.25;
-      clip-path: inset(100% 0 0);
-      transform: translateY(0.25em);
+      opacity: 0.28;
+      clip-path: inset(100% -8% -24%);
+      transform: translateY(0.38em);
     }
     to {
       opacity: 1;
-      clip-path: inset(-24% 0 -24%);
+      clip-path: inset(-24% -8%);
       transform: none;
+    }
+  }
+  @keyframes action-reveal {
+    from {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(-15%);
     }
   }
 }
@@ -296,5 +377,15 @@
 @media (prefers-reduced-motion: reduce) {
   .poster[data-scene-layer="previous"]:has(+ .poster[data-reveal]) {
     opacity: 0;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cards img {
+    clip-path: inset(7% 6%);
+    transition: clip-path 420ms var(--ease);
+  }
+  .cards button:is(:hover, :focus-visible, [aria-pressed="true"]) img {
+    clip-path: inset(0);
   }
 }
