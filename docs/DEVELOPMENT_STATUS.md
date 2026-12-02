@@ -1,17 +1,15 @@
 # Development handoff
 
-Work on `development/m-coffee`. Phase 10 passed at `0e7cfa446ef4099d245886d7a16370b374f4e634`. [Verified GitHub Actions run](https://github.com/Meiir-Orazalin/Premium-Brand-Experience/actions/runs/46620636619).
+Phase 11 passed on `development/m-coffee` at `7cd92c7dba9dbd85631008042c74543cc9689aa3`. [Passing CI](https://github.com/Meiir-Orazalin/Premium-Brand-Experience/actions/runs/46625310889)
 
 ## Current milestone
 
-Phase 11 is at the publication gate. The first CI run found a platform-specific mobile screenshot difference. A reviewed Linux baseline is included in the corrective checkpoint. Added trilingual SEO, sitemap, crawler rules, security headers, dependency fixes, cross-browser verification, full hero visual references and enforced mobile Lighthouse budgets. [Execution plan](plans/phase-11.md).
-
-Local checks passed for formatting, lint, types, 16 Vitest cases, one Studio schema compilation, production build and 28 Playwright cases across Chromium, Firefox and WebKit. Median mobile Lighthouse scores were 99 performance, 100 accessibility and 100 SEO over HTTP/2 with 2.25 s LCP. The HTTP/1.1 comparison missed the LCP target. Field INP awaits traffic. See docs/qa/phase-11.md for conditions, transfer sizes and viewport evidence.
+Phase 12 is **BLOCKED** on live release inputs. The RU, KK and EN site is ready for local fixture preview. The deployment, editorial verification, rollback and maintenance instructions are in the [release runbook](RELEASE.md). The [Phase 12 plan](plans/phase-12.md) tracks outstanding acceptance checks.
 
 ## Resume here
 
-Fetch origin, compare the Phase 11 checkpoint with the remote development branch and verify its exact-SHA Actions result. After verification, begin Phase 12 release readiness and operational handover. See [delivery sequence](../PROJECT_PLAN.md).
+Fetch origin and verify the latest handover checkpoint against GitHub Actions. When the approved Vercel preview and Sanity development dataset are configured, verify the hosted candidate, sign in to Studio and test publishing, signed revalidation and preview from the actual review origin. Obtain approval for production copy, brand photography and verified business details, including map pins and directions. Complete the release gate with the approved production domain and production authorization.
 
-## External inputs
+## Verified evidence
 
-Verified company content, rights-cleared brand photography, production map configuration, live Sanity credentials and release authorization are outstanding. Demo content is labeled. Preserve production data.
+The Phase 11 build passed local and remote verification with Chromium, Firefox and WebKit. Local mobile Lighthouse medians were 99 performance, 100 accessibility and 100 SEO using the HTTP/2 production harness. Median LCP was 2.25 seconds. The HTTP/1.1 comparison exceeded the LCP budget. Hosted performance and field INP remain to be measured. [Quality evidence](qa/phase-11.md)

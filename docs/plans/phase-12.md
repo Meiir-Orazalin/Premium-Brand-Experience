@@ -1,0 +1,22 @@
+# Phase 12 · Release readiness
+
+## Objective and context
+
+Prepare the operational handover and verify the live release candidate. Phase 11 passed at `7cd92c7dba9dbd85631008042c74543cc9689aa3`. [Passing CI](https://github.com/Meiir-Orazalin/Premium-Brand-Experience/actions/runs/46625310889)
+
+## Milestones and acceptance
+
+- [x] Confirm the prior phase's exact commit, remote branch and required CI.
+- [x] Check available deployment configuration without reading secret values.
+- [x] Document environments, editorial checks, promotion, rollback and maintenance.
+- [ ] Verify the handover checkpoint's exact CI.
+- [ ] Verify a hosted candidate, authenticated Sanity, publishing, signed delivery, approved branch data and map, and video if enabled.
+- [ ] Secure approved production assets and trilingual content, complete the live review and obtain deployment authorization.
+
+## Blockers and recovery
+
+The local workspace has no configured project, dataset, credentials or production origin. GitHub reported no deployments, and the repository has no local Vercel link. Approved business data and licensed brand photography are outstanding. The supplied artistic reference was named in the brief, and the screenshot itself was unavailable. The site uses original illustrative imagery with demo labels.
+
+## Outcome
+
+The fixture build is ready for local preview. Production release is **BLOCKED**. The handover is an intermediate documentation checkpoint. Resume with the approved Vercel preview environment and Sanity development project, then follow the live verification sequence. Run `pnpm verify`, `pnpm build`, `pnpm test:e2e` and `pnpm perf` for any implementation changes. [Deployment and maintenance](../RELEASE.md)

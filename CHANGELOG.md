@@ -47,3 +47,7 @@ Integrated Sanity Studio, localized editorial models, published and draft reads,
 ## Phase 11
 
 Added trilingual SEO, sitemap, crawler rules, security headers, dependency fixes, cross-browser verification, full hero visual references and enforced mobile Lighthouse budgets.
+
+## Phase 12 handover
+
+Documented preview configuration, live CMS and content verification, release promotion, rollback and maintenance. The fixture edition is ready for local review. Production remains blocked pending live verification and approvals.
