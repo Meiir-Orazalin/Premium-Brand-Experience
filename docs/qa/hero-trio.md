@@ -8,3 +8,5 @@ The three original %M% scenes use portrait, macro and architectural photography.
 | Return from Space to Brand | [Desktop transition](trio-desktop-transition.webp) | [Mobile transition](trio-mobile-transition.webp)  |
 
 The mobile review verified that all three scenes load their portrait AVIF files. The desktop review verified the landscape sources. Photos and scene geometry were inspected in both browsers. The first portrait is preloaded in the fixture build and the transfer budget checks its response. The browser suite covers narrow localized copies, image failure, interrupted selection and reduced motion.
+
+The 390px Linux reference comes from the GitHub runner. Review compared it with the macOS capture and confirmed the same portrait, framing and controls. The comparison tolerance remains 1.5%.
