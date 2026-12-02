@@ -51,3 +51,5 @@ Added trilingual SEO, sitemap, crawler rules, security headers, dependency fixes
 ## Phase 12 handover
 
 Documented preview configuration, live CMS and content verification, release promotion, rollback and maintenance. The fixture edition is ready for local review. Production remains blocked pending live verification and approvals.
+
+Applied patched transitive releases of tar, ws and minimatch after the release handover audit flagged new advisories.

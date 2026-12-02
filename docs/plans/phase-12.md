@@ -20,3 +20,5 @@ The local workspace has no configured project, dataset, credentials or productio
 ## Outcome
 
 The fixture build is ready for local preview. Production release is **BLOCKED**. The handover is an intermediate documentation checkpoint. Resume with the approved Vercel preview environment and Sanity development project, then follow the live verification sequence. Run `pnpm verify`, `pnpm build`, `pnpm test:e2e` and `pnpm perf` for any implementation changes. [Deployment and maintenance](../RELEASE.md)
+
+The first handover checks passed the build, browser suite and performance gate. The dependency registry reported new advisories for `tar`, `ws` and `minimatch` in the Sanity CLI dependency tree. The corrective checkpoint pins patched versions. The local archive round trip checked the create and extract APIs used by the Sanity tools.
