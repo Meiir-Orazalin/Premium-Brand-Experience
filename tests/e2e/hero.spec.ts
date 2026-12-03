@@ -72,3 +72,27 @@ test("fits each localized scene at 320px", async ({ page }) => {
     }
   }
 });
+
+test("recovers a blocked mobile portrait with its landscape source", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/media/hero-brand-portrait.avif", (route) =>
+    route.abort(),
+  );
+  await page.goto("/en");
+  const photograph = page.locator('[data-scene-layer="current"] img');
+  await expect
+    .poll(() =>
+      photograph.evaluate((el: HTMLImageElement) => ({
+        decoded: el.naturalWidth > 0,
+        landscape: decodeURIComponent(el.currentSrc).includes(
+          "/media/hero-brand.webp",
+        ),
+      })),
+    )
+    .toEqual({ decoded: true, landscape: true });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "More than coffee.",
+  );
+});

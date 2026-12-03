@@ -37,3 +37,30 @@ test("each localized homepage destination resolves", async ({
       expect((await request.get(href)).status(), href).toBe(200);
   }
 });
+
+test("scrolls from the cover into a decoded story and keeps the static reading order", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/en");
+  const chapter = page.locator("[data-brand-chapter]");
+  const backdrop = page.locator("[data-home-backdrop]");
+  await chapter.evaluate((el) =>
+    window.scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.5),
+  );
+  await expect
+    .poll(() => backdrop.evaluate((el) => Number(getComputedStyle(el).opacity)))
+    .toBeLessThan(0.9);
+  const article = chapter.getByRole("heading", { level: 2 });
+  await expect(article).toHaveText("Time for coffee");
+  for (const image of await page.locator("#chapters img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(backdrop).toHaveCSS("opacity", "1");
+  await expect(chapter.getByRole("link")).toHaveAttribute("href", "/en/about");
+});

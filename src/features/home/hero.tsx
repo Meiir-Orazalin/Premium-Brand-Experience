@@ -40,6 +40,7 @@ export function Hero({
   const [loaded, markLoaded] = useState<string[]>([]);
   const [playing, setPlaying] = useState(false);
   const [failed, markFailed] = useState<string[]>([]);
+  const [failedPortraits, markPortraitFailed] = useState<string[]>([]);
 
   const playback = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLElement>(null);
@@ -121,6 +122,7 @@ export function Hero({
       ref={root}
       className={styles.cover}
       aria-label={culture}
+      data-home-cover
       data-direction={direction}
       data-scene-changing={
         revealing && previous !== null && !failed.includes(scene.image)
@@ -128,51 +130,61 @@ export function Hero({
           : undefined
       }
     >
-      {(previous === null ? [index] : [previous, index]).map((layer) => {
-        const { image: photo, portrait } = scenes[layer];
-        const current = layer === index;
-        if (failed.includes(photo)) return null;
-        return (
-          <picture
-            className={styles.poster}
-            key={layer}
-            data-scene-layer={current ? "current" : "previous"}
-            data-reveal={
-              current && revealing && previous !== null ? "" : undefined
-            }
-            data-pending={current && turn > 0 && !revealing ? "" : undefined}
-          >
-            {portrait && (
-              <source
-                media="(max-width: 720px)"
-                srcSet={portrait}
-                type="image/avif"
-              />
-            )}
-            <Image
-              fill
-              sizes="100vw"
-              loading="eager"
-              decoding={turn === 0 ? "sync" : "async"}
-              fetchPriority={turn === 0 ? "high" : "auto"}
-              src={photo}
-              alt=""
-              className={styles.photo}
-              onLoad={() =>
-                markLoaded((prior) =>
-                  prior.includes(photo) ? prior : [...prior, photo],
-                )
+      <div className={styles.backdrop} data-home-backdrop aria-hidden="true">
+        {(previous === null ? [index] : [previous, index]).map((layer) => {
+          const { image: photo, portrait } = scenes[layer];
+          const current = layer === index;
+          if (failed.includes(photo)) return null;
+          return (
+            <picture
+              className={styles.poster}
+              key={layer}
+              data-scene-layer={current ? "current" : "previous"}
+              data-reveal={
+                current && revealing && previous !== null ? "" : undefined
               }
-              onError={() => markFailed((prior) => [...prior, photo])}
-            />
-          </picture>
-        );
-      })}
-      {playing && scene.video && (
-        <SceneVideo key={scene.video.desktop} {...scene.video} />
-      )}
-      <div className={styles.shade} />
-      <div key={turn} className={styles.sceneEdge} aria-hidden="true" />
+              data-pending={current && turn > 0 && !revealing ? "" : undefined}
+            >
+              {portrait && !failedPortraits.includes(portrait) && (
+                <source
+                  media="(max-width: 720px)"
+                  srcSet={portrait}
+                  type="image/avif"
+                />
+              )}
+              <Image
+                fill
+                sizes="100vw"
+                loading="eager"
+                decoding={turn === 0 ? "sync" : "async"}
+                fetchPriority={turn === 0 ? "high" : "auto"}
+                src={photo}
+                alt=""
+                className={styles.photo}
+                onLoad={() =>
+                  markLoaded((prior) =>
+                    prior.includes(photo) ? prior : [...prior, photo],
+                  )
+                }
+                onError={(event) => {
+                  const source = event.currentTarget.currentSrc;
+                  if (portrait && source.endsWith(portrait)) {
+                    markPortraitFailed((prior) => [...prior, portrait]);
+                  } else {
+                    markFailed((prior) => [...prior, photo]);
+                  }
+                }}
+              />
+            </picture>
+          );
+        })}
+        {playing && scene.video && (
+          <SceneVideo key={scene.video.desktop} {...scene.video} />
+        )}
+        <div className={styles.shade} />
+        <div key={turn} className={styles.sceneEdge} aria-hidden="true" />
+      </div>
+      <div className={styles.endShade} data-home-end-shade aria-hidden="true" />
       <div className={styles.gate} aria-hidden="true" />
       {children}
       <div className={styles.copy}>

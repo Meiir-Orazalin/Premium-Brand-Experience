@@ -1,62 +1,180 @@
 .chapters {
   h2 {
-    font: 500 clamp(3.4rem, 7.4vw, 8.5rem)/0.98 var(--display);
-    letter-spacing: -0.045em;
+    font: 500 clamp(3.3rem, 7.1vw, 8rem) / 0.94 var(--display);
+    letter-spacing: -0.052em;
   }
   h3 {
-    font: 500 clamp(2.2rem, 4vw, 4.5rem)/1.1 var(--display);
+    font: 500 clamp(2.2rem, 4vw, 4.5rem) / 1.08 var(--display);
+    letter-spacing: -0.039em;
   }
   p {
     max-width: var(--measure);
     line-height: 1.55;
   }
-  .label {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-  }
-  section > a,
-  section > div > a:not(:has(img)) {
-    display: inline-block;
-    margin-top: 1.7rem;
-    border-bottom: 1px solid currentColor;
-    padding: 0.3rem 0;
-  }
   section {
     padding: var(--section) var(--gutter);
   }
 }
-.philosophy,
-.spaces {
+
+.label,
+.chapterLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.chapterLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: space-between;
+  width: fit-content;
+  min-height: 2.75rem;
+  border-bottom: 1px solid currentColor;
+  &::after {
+    content: "";
+    width: 0.42rem;
+    height: 0.42rem;
+    border-block-start: 1px solid currentColor;
+    border-inline-end: 1px solid currentColor;
+  }
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.chapters .philosophy {
+  padding-top: clamp(3rem, 8svh, 7rem);
+  background: linear-gradient(180deg, var(--obsidian), var(--espresso) 62%);
+}
+
+.chapters .chapterLabel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: none;
+  color: var(--cream);
+  &::after {
+    content: "";
+    flex: 1;
+    border-block-start: 1px solid var(--rule);
+  }
+}
+
+.philosophyLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  gap: 7vw;
-  align-items: start;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.25rem, 8vw, 11rem);
+  align-items: center;
+  margin-top: clamp(2rem, 6vw, 5rem);
 }
-.philosophy {
-  background: var(--espresso);
+
+.philosophyPhoto,
+.spacePhoto,
+.journalGrid figure {
+  position: relative;
+  overflow: clip;
+  background: var(--mocha);
+  img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: clamp(0.45rem, 1vw, 1rem);
+    border: 1px solid #e8d5bd52;
+    pointer-events: none;
+  }
+}
+
+.philosophyPhoto img {
+  aspect-ratio: 4 / 4.4;
+  object-position: 47% 49%;
+}
+
+.philosophyPhoto figcaption {
+  position: absolute;
+  inset: auto auto 1.1rem 1.25rem;
+  padding: 0.25rem 0.45rem;
+  background: var(--obsidian);
+  color: var(--cream);
+  font-size: 0.7rem;
+}
+
+.philosophyCopy {
+  padding-block: clamp(1.5rem, 3.2vw, 3rem);
+  border-block: var(--border);
   h2 {
-    max-width: 12ch;
+    max-width: 9ch;
   }
-  div > p {
-    margin-top: 2rem;
-    font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  p {
+    margin: clamp(1.25rem, 3vw, 2.375rem) 0 1.5rem;
+    color: var(--muted);
+    font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+  }
+  a {
+    border-radius: 0;
+    border-inline: none;
+    border-block-start: 0;
+    padding-inline: 0;
+    background: transparent;
+    &:is(:hover, :focus-visible) {
+      color: var(--cream);
+      background: transparent;
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
   }
 }
+
 .collection,
 .journal {
+  --focus: var(--mocha);
+  --paper-rule: #48302468;
   color: var(--espresso);
   background: var(--cream);
 }
-.collection > .label {
-  margin-bottom: 1rem;
+
+.chapterHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  border-block-end: 1px solid var(--paper-rule);
+  padding-block-end: clamp(1rem, 2.6vw, 2rem);
+  .label {
+    flex-shrink: 0;
+  }
 }
-.process {
+
+.collection {
+  > .chapterLink {
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+  }
+  button {
+    border-radius: 0;
+  }
+  article {
+    border-block-end: 1px solid var(--paper-rule);
+    padding-bottom: 0.75rem;
+  }
+}
+
+.process,
+.spaces {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 7vw;
   align-items: start;
 }
+
+.process {
+  background: linear-gradient(165deg, var(--obsidian) 24%, var(--espresso));
+}
+
 .processPhoto {
   position: relative;
   height: 72svh;
@@ -71,6 +189,7 @@
     object-fit: cover;
   }
 }
+
 .processRail {
   display: none;
   position: absolute;
@@ -104,41 +223,76 @@
     color: var(--muted);
   }
 }
+.processPhoto img:not(:first-child) {
+  opacity: 0;
+}
+.processPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--rule);
+  background: linear-gradient(0deg, #100d0b45, transparent 30%);
+}
+
 .spaces {
   background: var(--espresso);
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
   align-items: center;
   img {
-    width: 100%;
-    aspect-ratio: 1.1;
-    object-fit: cover;
+    aspect-ratio: 1.3;
   }
   h2 {
-    margin: 1.2rem 0;
+    margin: 1.1rem 0;
+    max-width: 11ch;
+  }
+  p:not(.label) {
+    margin-bottom: 1.2rem;
+    color: var(--muted);
   }
 }
-.journal > div {
-  margin-top: 2.5rem;
+
+.journalGrid {
+  margin-top: clamp(1.75rem, 4.5vw, 3.5rem);
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: var(--gutter);
   align-items: start;
-  img {
-    width: 100%;
-    aspect-ratio: 1.65;
-    object-fit: cover;
+  > a {
+    display: grid;
+    gap: 1rem;
+    border-bottom: 1px solid var(--paper-rule);
+    padding-bottom: 1rem;
+    &:hover h3 {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.15em;
+    }
   }
-  h3 {
-    margin-top: 1rem;
+  img {
+    aspect-ratio: 1.65;
   }
 }
+
 @media (max-width: 720px) {
-  .philosophy,
+  .philosophyLayout,
   .process,
   .spaces,
-  .journal > div {
-    grid-template-columns: 1fr;
+  .journalGrid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+  }
+  .philosophyPhoto img {
+    aspect-ratio: 1.05;
+    object-position: center 56%;
+  }
+  .philosophyCopy {
+    padding-block: 1.5rem 0;
+    border-block-end: 0;
+  }
+  .chapterHeading {
+    flex-wrap: wrap;
+    align-items: start;
   }
   .processPhoto {
     height: 40svh;
@@ -152,32 +306,8 @@
     min-height: 39svh;
   }
   .spaces img {
-    aspect-ratio: 1.5;
+    aspect-ratio: 1.35;
   }
-}
-.collection,
-.journal {
-  --focus: var(--mocha);
-}
-.philosophyPhoto {
-  overflow: hidden;
-  img {
-    margin-top: 2rem;
-    width: 100%;
-    aspect-ratio: 1.6;
-    object-fit: cover;
-  }
-}
-.processPhoto img:not(:first-child) {
-  opacity: 0;
-}
-.processPhoto[data-motion]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 1px solid var(--rule);
-  background: linear-gradient(0deg, #100d0b45, transparent 30%);
 }
 @media (prefers-reduced-motion: reduce) {
   .processText > [data-process-step] {

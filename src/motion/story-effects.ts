@@ -24,18 +24,44 @@ export function mountStory(root: HTMLElement) {
         scrollTrigger: { trigger: h, start: "top 93%", once: true },
       });
     });
-    const photo = root.querySelector("[data-reveal]");
-    if (photo)
-      gsap.from(photo, {
-        clipPath: "inset(3% 6% 3% 0)",
-        scale: 0.98,
-        scrollTrigger: {
-          trigger: photo,
-          start: "top 90%",
-          end: "center 50%",
-          scrub: true,
-        },
+    const chapter = root.querySelector("[data-brand-chapter]");
+    const backdrop = document.querySelector("[data-home-backdrop]");
+    const endShade = document.querySelector("[data-home-end-shade]");
+    if (chapter && backdrop && endShade) {
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: chapter,
+            start: "top bottom",
+            end: "top 20%",
+            scrub: true,
+          },
+        })
+        .to(backdrop, { yPercent: 15, opacity: 0.52, ease: "none" }, 0)
+        .to(endShade, { opacity: 1, ease: "none" }, 0);
+    }
+    const brandFrame = root.querySelector("[data-brand-frame]");
+    const brandPhoto = root.querySelector("[data-brand-photo]");
+    const brandCopy = root.querySelector("[data-brand-copy]");
+    if (brandFrame && brandPhoto && brandCopy) {
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: brandFrame,
+            start: "top 96%",
+            end: "top 39%",
+            scrub: true,
+          },
+        })
+        .from(brandFrame, { clipPath: "inset(0 0 26% 0)", ease: "none" }, 0)
+        .from(brandPhoto, { scale: 1.11, yPercent: -4, ease: "none" }, 0);
+      gsap.from(brandCopy, {
+        y: 22,
+        duration: 0.85,
+        ease: "power2.out",
+        scrollTrigger: { trigger: brandCopy, start: "top 88%", once: true },
       });
+    }
     root.querySelectorAll("[data-editorial-gallery]").forEach((section) => {
       const photos = section.querySelectorAll("img");
       gsap.from(photos, {

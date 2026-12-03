@@ -6,7 +6,7 @@ Phase 11 passed on `development/m-coffee` at `7cd92c7dba9dbd85631008042c74543cc9
 
 Phase 12 is **BLOCKED** on live release inputs. The RU, KK and EN site is ready for local fixture preview. The deployment, editorial verification, rollback and maintenance instructions are in the [release runbook](RELEASE.md). The [Phase 12 plan](plans/phase-12.md) tracks outstanding acceptance checks.
 
-The fixture preview includes three new homepage scenes with original demo imagery, portrait crops and directional cuts, plus the scroll-driven coffee chapter and animated route changes. The production build, 32 browser tests and mobile performance checks passed locally. [Desktop and mobile evidence](qa/hero-trio.md)
+The fixture preview includes three new homepage scenes with original demo imagery, portrait crops and directional cuts, plus the scroll-driven coffee chapter and animated route changes. The redesigned chapters continue the hero into the brand story on scroll. The production build, 34 browser tests and mobile performance checks passed locally. [Desktop and mobile evidence](qa/home-chapters.md)
 
 ## Resume here
 

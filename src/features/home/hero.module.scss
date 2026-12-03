@@ -459,3 +459,20 @@
     );
   }
 }
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  isolation: isolate;
+}
+
+.endShade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 44%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--obsidian));
+  opacity: 0;
+}

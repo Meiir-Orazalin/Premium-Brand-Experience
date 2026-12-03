@@ -24,3 +24,15 @@
   display: inline-block;
   margin-top: 2rem;
 }
+
+.footer[data-home-footer] {
+  background: linear-gradient(145deg, var(--espresso), var(--obsidian) 67%);
+  div {
+    border-top: var(--border);
+    padding-top: 1.4rem;
+  }
+  .mark {
+    display: block;
+    width: fit-content;
+  }
+}

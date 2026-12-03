@@ -65,3 +65,7 @@ Refined the hero with a directional cut, opposing photograph motion and staggere
 ## Three-scene homepage
 
 Reframed the %M% homepage around a barista portrait, macro espresso extraction and a wide interior with guests. Added independent portrait crops, a framed desktop scene strip and a short exposure change during the directional cut.
+
+## Homepage editorial chapters
+
+Recomposed the philosophy, collection, preparation, café, journal and footer. Added a scroll-driven transition from the hero into the brand story, plus landscape recovery for a failed portrait request and browser checks for chapter image decoding.
