@@ -225,7 +225,8 @@
   z-index: -1;
 }
 
-.poster[data-pending] {
+.poster[data-pending],
+.poster[data-unavailable] {
   opacity: 0;
 }
 .poster[data-scene-layer="previous"]:only-of-type {

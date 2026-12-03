@@ -134,18 +134,40 @@ export function Hero({
         {(previous === null ? [index] : [previous, index]).map((layer) => {
           const { image: photo, portrait } = scenes[layer];
           const current = layer === index;
-          if (failed.includes(photo)) return null;
+          const unavailable = failed.includes(photo);
+          const usablePortrait =
+            portrait && !failedPortraits.includes(portrait);
+          if (unavailable && !usablePortrait) return null;
+          function photoReady() {
+            markLoaded((prior) =>
+              prior.includes(photo) ? prior : [...prior, photo],
+            );
+            markFailed((prior) =>
+              prior.includes(photo)
+                ? prior.filter((image) => image !== photo)
+                : prior,
+            );
+          }
           return (
             <picture
               className={styles.poster}
               key={layer}
+              onLoadCapture={(event) => {
+                // Next's Image onLoad memoizes img.src while a picture can change currentSrc.
+                if (
+                  event.target instanceof HTMLImageElement &&
+                  event.target.naturalWidth > 0
+                )
+                  photoReady();
+              }}
               data-scene-layer={current ? "current" : "previous"}
               data-reveal={
                 current && revealing && previous !== null ? "" : undefined
               }
+              data-unavailable={unavailable ? "" : undefined}
               data-pending={current && turn > 0 && !revealing ? "" : undefined}
             >
-              {portrait && !failedPortraits.includes(portrait) && (
+              {usablePortrait && (
                 <source
                   media="(max-width: 720px)"
                   srcSet={portrait}
@@ -161,11 +183,9 @@ export function Hero({
                 src={photo}
                 alt=""
                 className={styles.photo}
-                onLoad={() =>
-                  markLoaded((prior) =>
-                    prior.includes(photo) ? prior : [...prior, photo],
-                  )
-                }
+                onLoad={(event) => {
+                  if (event.currentTarget.naturalWidth > 0) photoReady();
+                }}
                 onError={(event) => {
                   const source = event.currentTarget.currentSrc;
                   if (portrait && source.endsWith(portrait)) {

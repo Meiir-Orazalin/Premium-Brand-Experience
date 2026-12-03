@@ -96,3 +96,31 @@ test("recovers a blocked mobile portrait with its landscape source", async ({
     "More than coffee.",
   );
 });
+
+test("recovers a failed landscape when resizing to the available portrait", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.route("**/_next/image?**", (route) => {
+    const params = new URL(route.request().url()).searchParams;
+    return params.get("url") === "/media/hero-brand.webp"
+      ? route.abort()
+      : route.continue();
+  });
+  await page.goto("/en");
+  const layer = page.locator('[data-scene-layer="current"]');
+  await expect(layer).toHaveAttribute("data-unavailable", "");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect
+    .poll(() =>
+      layer
+        .locator("img")
+        .evaluate(
+          (image: HTMLImageElement) =>
+            image.naturalWidth > 0 &&
+            image.currentSrc.endsWith("/media/hero-brand-portrait.avif"),
+        ),
+    )
+    .toBe(true);
+  await expect(layer).not.toHaveAttribute("data-unavailable", "");
+});
