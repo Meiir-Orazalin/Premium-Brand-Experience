@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
-import { siteContent } from "@/lib/content/repository";
+import { isDemo, siteContent } from "@/lib/content/repository";
 import { Discovery } from "@/features/locations/discovery";
 export async function generateMetadata({
   params,
@@ -27,8 +27,18 @@ export default async function Page({
   const t = await getTranslations({ locale, namespace: "sections" });
   const { spaces } = await siteContent();
   const loc = await getTranslations({ locale, namespace: "location" });
+  const home = await getTranslations({ locale, namespace: "home" });
   return (
-    <EditorialPage locale={locale} path={"/locations"} title={t("locations")}>
+    <EditorialPage
+      locale={locale}
+      path="/locations"
+      title={t("locations")}
+      photograph={{
+        src: "/media/hero-space.webp",
+        caption: home("illustration"),
+      }}
+      context={isDemo() ? loc("demo") : undefined}
+    >
       <Discovery
         branches={spaces}
         locale={locale}

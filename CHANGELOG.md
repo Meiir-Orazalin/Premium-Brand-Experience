@@ -69,3 +69,7 @@ Reframed the %M% homepage around a barista portrait, macro espresso extraction a
 ## Homepage editorial chapters
 
 Recomposed the philosophy, collection, preparation, café, journal and footer. Added a scroll-driven transition from the hero into the brand story, plus landscape recovery for a failed portrait request and browser checks for chapter image decoding.
+
+## Interior pages
+
+Extended the homepage art direction to the brand story, menu, café directory, individual cafés, journal, articles and contact page. Unified the footer and verified the responsive photo layouts and existing navigation and filter journeys.

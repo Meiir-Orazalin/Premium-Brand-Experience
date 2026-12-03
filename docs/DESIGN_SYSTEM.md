@@ -15,3 +15,5 @@ Delta Cafés opens with three stories that move between the brand, a specific pl
 Prototype the first screen and the opening of the next chapter together. Let the change in subject and scale drive each transition. Compose a separate portrait crop, check all three localized headlines and keep the scene controls legible over every frame.
 
 The homepage prototype now opens on the barista portrait, then moves from a macro extraction to a wide shared table. The landscape crops reserve the left side for text. Portrait crops retain the barista's expression, the stream and the café guests above the CTA. The framed scene selector displays a three-image strip on desktop and compact text controls on mobile. [Browser evidence](qa/hero-trio.md)
+
+Interior routes share the homepage's editorial grid. Use a dark opening with a serif title and optional framed photograph. Place paper surfaces behind the catalog and journal. Keep the location list and search on espresso tones, with the map in its own desktop column. The mobile opening orders the title, introduction and photograph vertically. [Desktop and mobile evidence](qa/interior-pages.md)

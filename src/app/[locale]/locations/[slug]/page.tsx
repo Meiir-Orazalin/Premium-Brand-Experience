@@ -5,7 +5,8 @@ import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
 import { siteContent } from "@/lib/content/repository";
 import { directions } from "@/features/locations/model";
-import Image from "next/image";
+import Link from "next/link";
+import styles from "@/features/locations/discovery.module.scss";
 export async function generateStaticParams() {
   const { spaces } = await siteContent(true);
   return spaces.map((i) => ({ slug: i.slug }));
@@ -41,24 +42,26 @@ export default async function Page({
       locale={locale}
       path={`/locations/${slug}`}
       title={item.title[locale]}
+      context={t("locations")}
+      intro={<p>{item.body[locale]}</p>}
+      photograph={{
+        src: item.image,
+        caption: item.demo ? loc("demo") : undefined,
+      }}
     >
-      <Image
-        src={item.image}
-        width={1536}
-        height={1024}
-        priority
-        sizes="92vw"
-        alt=""
-      />
-      <p>{item.body[locale]}</p>
-      {item.demo && <small>{t("demo")}</small>}
-      {item.address && <p>{item.address[locale]}</p>}
-      {item.hours && (
-        <p>
-          {loc("hours")} · {item.hours[locale]}
-        </p>
+      {(item.address || item.hours || route) && (
+        <div className={styles.visit}>
+          {item.address && <address>{item.address[locale]}</address>}
+          {item.hours && (
+            <dl>
+              <dt>{loc("hours")}</dt>
+              <dd>{item.hours[locale]}</dd>
+            </dl>
+          )}
+          {route && <a href={route}>{loc("directions")}</a>}
+        </div>
       )}
-      {route && <a href={route}>{loc("directions")}</a>}
+      <Link href={`/${locale}/locations`}>{t("locations")}</Link>
     </EditorialPage>
   );
 }

@@ -1,33 +1,123 @@
-.wrap {
+.navigation {
   padding-inline: var(--gutter);
-  main {
-    min-height: 65vh;
-    padding-block: var(--section);
-    max-width: var(--max-layout);
-    margin: auto;
+  background: var(--obsidian);
+}
+
+.page {
+  --editorial-rule: var(--rule);
+  min-height: 65svh;
+  overflow-wrap: anywhere;
+}
+
+.opening {
+  display: grid;
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+  padding: clamp(2rem, 5vw, 5rem) var(--gutter) clamp(2.8rem, 6vw, 6.2rem);
+  background: linear-gradient(145deg, var(--obsidian) 10%, var(--espresso));
+  &[data-photo="true"] {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   }
   h1 {
-    font: 500 clamp(3.5rem, 10vw, 10rem)/1 var(--display);
-    letter-spacing: -0.045em;
-    margin-bottom: 2rem;
+    font: 500 clamp(3.35rem, 7.55vw, 8.6rem) / 0.93 var(--display);
+    letter-spacing: -0.052em;
+    text-wrap: balance;
   }
-  main > p {
+}
+
+.openingCopy {
+  padding-block: clamp(1.1rem, 3vw, 2.5rem);
+  border-block: var(--border);
+}
+
+.context {
+  color: var(--cream);
+  font-size: 0.75rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: clamp(0.95rem, 2vw, 1.75rem);
+}
+
+.intro {
+  margin-top: clamp(1rem, 2.8vw, 2rem);
+  color: var(--muted);
+  font-size: clamp(1rem, 1.35vw, 1.28rem);
+  line-height: 1.55;
+  max-width: var(--measure);
+}
+
+.photograph {
+  position: relative;
+  background: var(--mocha);
+  img {
+    width: 100%;
+    aspect-ratio: 1.34;
+    object-fit: cover;
+    object-position: center 49%;
+  }
+  &::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: clamp(0.45rem, 1vw, 1rem);
+    border: 1px solid #e8d5bd62;
+  }
+  figcaption {
+    position: absolute;
+    z-index: 1;
+    bottom: clamp(0.7rem, 1.35vw, 1.4rem);
+    left: clamp(0.7rem, 1.35vw, 1.4rem);
+    max-width: calc(100% - 2rem);
+    padding: 0.3rem 0.45rem;
+    background: var(--obsidian);
+    color: var(--cream);
+    font-size: 0.72rem;
+  }
+}
+
+.body {
+  padding: clamp(2rem, 5vw, 5.5rem) var(--gutter) var(--section);
+  border-top: 1px solid var(--editorial-rule);
+  background: var(--obsidian);
+  &[data-paper="true"] {
+    --editorial-rule: #48302468;
+    --focus: var(--mocha);
+    --muted: #584131;
+    color: var(--espresso);
+    background: var(--cream);
+  }
+}
+
+.inner {
+  max-width: var(--max-layout);
+  margin-inline: auto;
+  h2 {
+    font: 500 clamp(2.4rem, 5vw, 5.5rem) / 0.99 var(--display);
+    letter-spacing: -0.043em;
+  }
+  > p {
     max-width: var(--measure);
     margin: 1.2rem 0;
-    font-size: 1.13rem;
+    font-size: 1.1rem;
   }
-  main > a {
+  > a {
     display: block;
     width: fit-content;
-    border-bottom: var(--border);
-    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--editorial-rule);
+    padding: 0.55rem 0;
   }
-  main > img {
-    max-height: 65vh;
-    width: 100%;
-    object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .opening[data-photo="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
   }
-  main h2 {
-    font: 500 clamp(2.4rem, 5vw, 6rem)/1.15 var(--display);
+  .opening h1 {
+    font-size: clamp(3.2rem, 10.2vw, 5.7rem);
+    text-wrap: wrap;
+  }
+  .photograph img {
+    aspect-ratio: 1.39;
   }
 }

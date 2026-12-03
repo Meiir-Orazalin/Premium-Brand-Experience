@@ -5,7 +5,7 @@ import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
 import { siteContent } from "@/lib/content/repository";
 import Link from "next/link";
-import Image from "next/image";
+
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/contact">) {
@@ -25,8 +25,22 @@ export default async function Page({ params }: PageProps<"/[locale]/contact">) {
   if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: "sections" });
   const { settings } = await siteContent();
+  const home = await getTranslations({ locale, namespace: "home" });
   return (
-    <EditorialPage locale={locale} path={"/contact"} title={t("contact")}>
+    <EditorialPage
+      locale={locale}
+      path="/contact"
+      title={t("contact")}
+      intro={
+        !settings.phone && !settings.email && !settings.socials.length ? (
+          <p>{t("contactEmpty")}</p>
+        ) : undefined
+      }
+      photograph={{
+        src: "/media/hero-space.webp",
+        caption: home("illustration"),
+      }}
+    >
       {settings.email && (
         <a href={`mailto:${settings.email}`}>{settings.email}</a>
       )}
@@ -40,18 +54,7 @@ export default async function Page({ params }: PageProps<"/[locale]/contact">) {
           {link.title[locale]}
         </a>
       ))}
-      {!settings.phone && !settings.email && !settings.socials.length && (
-        <p>{t("contactEmpty")}</p>
-      )}
       <Link href={`/${locale}/locations`}>{t("locations")}</Link>
-      <Image
-        src="/media/space.webp"
-        alt=""
-        width={1536}
-        height={1024}
-        sizes="92vw"
-        className="mt-12"
-      />
     </EditorialPage>
   );
 }

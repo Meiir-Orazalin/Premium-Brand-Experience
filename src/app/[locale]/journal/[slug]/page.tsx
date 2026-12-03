@@ -8,7 +8,6 @@ import { PortableText } from "@portabletext/react";
 import Link from "next/link";
 import { displayDate } from "@/features/journal/model";
 import styles from "@/features/journal/journal.module.scss";
-import Image from "next/image";
 export async function generateStaticParams() {
   const { articles } = await siteContent(true);
   return articles.map((i) => ({ slug: i.slug }));
@@ -44,20 +43,16 @@ export default async function Page({
       locale={locale}
       path={`/journal/${slug}`}
       title={item.title[locale]}
+      photograph={{ src: item.image }}
+      context={
+        <>
+          {postCategories.find((c) => c.slug === item.category)?.title[locale]}{" "}
+          · <time dateTime={item.date}>{displayDate(item.date, locale)}</time>
+          {isDemo() && ` · ${j("demo")}`}
+        </>
+      }
+      paper
     >
-      <p className={styles.meta}>
-        {postCategories.find((c) => c.slug === item.category)?.title[locale]} ·{" "}
-        <time dateTime={item.date}>{displayDate(item.date, locale)}</time>
-        {isDemo() && ` · ${j("demo")}`}
-      </p>
-      <Image
-        src={item.image}
-        width={1536}
-        height={1024}
-        priority
-        sizes="92vw"
-        alt=""
-      />
       <article className={styles.prose}>
         <p>{item.body[locale]}</p>
         <PortableText value={item.blocks[locale]} />

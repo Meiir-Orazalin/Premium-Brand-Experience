@@ -19,9 +19,19 @@ export default async function Page({ params }: PageProps<"/[locale]/menu">) {
   if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: "sections" });
   const { products, productCategories } = await siteContent();
+  const home = await getTranslations({ locale, namespace: "home" });
   return (
-    <EditorialPage locale={locale} path={"/menu"} title={t("menu")}>
-      {isDemo() && <p>{t("demo")}</p>}
+    <EditorialPage
+      locale={locale}
+      path="/menu"
+      title={t("menu")}
+      context={isDemo() ? t("demo") : undefined}
+      photograph={{
+        src: "/media/hero-coffee.webp",
+        caption: home("illustration"),
+      }}
+      paper
+    >
       <Collection
         categories={productCategories.map((c) => ({
           slug: c.slug,

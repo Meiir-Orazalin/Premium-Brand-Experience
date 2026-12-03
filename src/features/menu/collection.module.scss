@@ -69,7 +69,33 @@
     }
   }
 }
-.filters[data-catalog] button[aria-pressed="true"] {
-  background: var(--cream);
-  color: var(--espresso);
+.filters[data-catalog] {
+  margin-top: 0;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--editorial-rule, var(--rule));
+  button {
+    border-radius: 0;
+  }
+  button[aria-pressed="true"] {
+    color: var(--cream);
+    background: var(--espresso);
+  }
+}
+
+.filters[data-catalog] ~ .grid article {
+  display: grid;
+  align-content: start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--editorial-rule, var(--rule));
+}
+.filters[data-catalog] ~ .grid img {
+  aspect-ratio: 1.33;
+}
+.filters[data-catalog] ~ .grid small {
+  color: var(--muted);
+  margin: 0.7rem 0 0;
+}
+.filters[data-catalog] ~ .grid summary {
+  width: fit-content;
+  border-bottom: 1px solid var(--editorial-rule, var(--rule));
 }

@@ -6,17 +6,15 @@ import styles from "./site-footer.module.scss";
 export async function SiteFooter({
   locale,
   path = "",
-  home = false,
 }: {
   locale: string;
   path?: string;
-  home?: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: "sections" });
   const { settings } = await siteContent();
   if (!isLocale(locale)) throw new Error("Unknown locale");
   return (
-    <footer className={styles.footer} data-home-footer={home || undefined}>
+    <footer className={styles.footer}>
       <div>
         <nav aria-label={t("navigation")}>
           {settings.navigation

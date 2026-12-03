@@ -1,14 +1,13 @@
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
-import { Masthead } from "@/components/layout/masthead";
+import { EditorialPage } from "@/components/layout/editorial-page";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { isLocale } from "@/i18n/locales";
 import { repository } from "@/lib/content/repository";
 import { translation } from "@/lib/content/story";
 import styles from "./story.module.scss";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { EditorialLink } from "@/components/ui/editorial-link";
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/about">) {
@@ -27,49 +26,38 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
   const t = await getTranslations({ locale, namespace: "home" });
   const sections = await getTranslations({ locale, namespace: "sections" });
   return (
-    <>
-      <main className={styles.story}>
-        <Masthead locale={locale} path="/about" />
-        <article>
-          <div>
-            <h1 lang={title.lang}>{title.text}</h1>
-            <p lang={body.lang}>{body.text}</p>
-          </div>
-          <figure>
-            <Image
-              src="/media/espresso-study.webp"
-              alt={t("espressoAlt")}
-              width={1536}
-              height={1024}
-              sizes="(max-width: 720px) 92vw, 48vw"
-              priority
-            />
-            <figcaption>{t("illustration")}</figcaption>
-          </figure>
-        </article>
-        <section className={styles.space}>
+    <EditorialPage
+      locale={locale}
+      path="/about"
+      title={title.text}
+      titleLang={title.lang}
+      context={sections("about")}
+      intro={<p lang={body.lang}>{body.text}</p>}
+      photograph={{
+        src: "/media/brand-ritual.webp",
+        caption: t("illustration"),
+      }}
+    >
+      <section className={styles.space}>
+        <figure>
           <Image
-            src="/media/space.webp"
+            src="/media/hero-space.webp"
             alt=""
-            width={960}
-            height={640}
+            width={1536}
+            height={1024}
             sizes="(max-width:720px) 92vw,50vw"
           />
-          <div>
-            <h2>{sections("aboutSpace")}</h2>
-            <p>{sections("aboutCopy")}</p>
-            <div className={styles.links}>
-              <EditorialLink href={`/${locale}/menu`}>
-                {sections("menu")}
-              </EditorialLink>
-              <EditorialLink href={`/${locale}/locations`}>
-                {sections("locations")}
-              </EditorialLink>
-            </div>
+          <figcaption>{t("illustration")}</figcaption>
+        </figure>
+        <div>
+          <h2>{sections("aboutSpace")}</h2>
+          <p>{sections("aboutCopy")}</p>
+          <div className={styles.links}>
+            <Link href={`/${locale}/menu`}>{sections("menu")}</Link>
+            <Link href={`/${locale}/locations`}>{sections("locations")}</Link>
           </div>
-        </section>
-      </main>
-      <SiteFooter locale={locale} path="/about" />
-    </>
+        </div>
+      </section>
+    </EditorialPage>
   );
 }

@@ -65,7 +65,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </Hero>
         <Storytelling locale={locale} />
       </main>
-      <SiteFooter locale={locale} home />
+      <SiteFooter locale={locale} />
     </>
   );
 }

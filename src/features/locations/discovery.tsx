@@ -70,43 +70,47 @@ export function Discovery({
           {open ? labels.close : labels.open}
         </button>
       </div>
-      <div className={styles.columns}>
-        <ul>
-          {filtered.map((b) => (
-            <li key={b.slug} data-selected={selected === b.slug}>
-              <Image
-                src={b.image}
-                alt=""
-                width={640}
-                height={427}
-                sizes="(max-width:720px) 90vw, 45vw"
-              />
-              <div>
-                {b.demo && <small>{labels.demo}</small>}
-                <h2>
-                  <Link href={`/${locale}/locations/${b.slug}`}>
-                    {b.title[locale]}
-                  </Link>
-                </h2>
-                {b.address && <p>{b.address[locale]}</p>}
-                <p>{b.body[locale]}</p>
-                {pins.some((p) => p.slug === b.slug) && (
-                  <button
-                    type="button"
-                    aria-pressed={selected === b.slug}
-                    onClick={() => {
-                      select(b.slug);
-                      toggle(true);
-                    }}
-                  >
-                    {labels.show}
-                  </button>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-        {!filtered.length && <p role="status">{labels.empty}</p>}
+      <div className={styles.columns} data-map-open={open}>
+        <div>
+          <ul>
+            {filtered.map((b) => (
+              <li key={b.slug} data-selected={selected === b.slug}>
+                <figure className={styles.frame}>
+                  <Image
+                    src={b.image}
+                    alt=""
+                    width={640}
+                    height={427}
+                    sizes="(max-width:720px) 90vw, 45vw"
+                  />
+                </figure>
+                <div>
+                  {b.demo && <small>{labels.demo}</small>}
+                  <h2>
+                    <Link href={`/${locale}/locations/${b.slug}`}>
+                      {b.title[locale]}
+                    </Link>
+                  </h2>
+                  {b.address && <p>{b.address[locale]}</p>}
+                  <p>{b.body[locale]}</p>
+                  {pins.some((p) => p.slug === b.slug) && (
+                    <button
+                      type="button"
+                      aria-pressed={selected === b.slug}
+                      onClick={() => {
+                        select(b.slug);
+                        toggle(true);
+                      }}
+                    >
+                      {labels.show}
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+          {!filtered.length && <p role="status">{labels.empty}</p>}
+        </div>
         {open && (
           <aside>
             {!pins.length && <p>{labels.noPins}</p>}

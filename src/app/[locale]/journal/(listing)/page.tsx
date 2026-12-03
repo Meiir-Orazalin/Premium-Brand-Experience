@@ -39,8 +39,13 @@ export default async function Journal({
         Number(b.featured) - Number(a.featured) || b.date.localeCompare(a.date),
     );
   return (
-    <EditorialPage locale={locale} path="/journal" title={t("journal")}>
-      <p>{isDemo() ? j("demo") : ""}</p>
+    <EditorialPage
+      locale={locale}
+      path="/journal"
+      title={t("journal")}
+      context={isDemo() ? j("demo") : undefined}
+      paper
+    >
       <nav className={styles.filters} aria-label={t("categories")}>
         {["all", ...postCategories.map((c) => c.slug)].map((c) => (
           <Link
@@ -63,13 +68,15 @@ export default async function Journal({
         {list.map((post) => (
           <article key={post.slug}>
             <Link href={`/${locale}/journal/${post.slug}`}>
-              <Image
-                src={post.image}
-                alt=""
-                width={900}
-                height={600}
-                sizes="(max-width:720px) 92vw, 52vw"
-              />
+              <figure className={styles.frame}>
+                <Image
+                  src={post.image}
+                  alt=""
+                  width={900}
+                  height={600}
+                  sizes="(max-width:720px) 92vw, 52vw"
+                />
+              </figure>
               <span className={styles.meta}>
                 {
                   postCategories.find((c) => c.slug === post.category)?.title[
