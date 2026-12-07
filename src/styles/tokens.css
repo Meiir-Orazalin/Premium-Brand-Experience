@@ -16,6 +16,12 @@
   --measure: 44ch;
   --max-layout: 112rem;
   --border: 1px solid var(--rule);
+  --brand-cut: linear-gradient(
+    114deg,
+    transparent 43%,
+    currentColor 46% 54%,
+    transparent 57%
+  );
   --shadow: 0 0.3rem 2rem #100d0b44;
   --micro: 220ms;
   --reveal: 760ms;

@@ -9,10 +9,17 @@ test("catalog selection and details work with keyboard in every locale", async (
   ]) {
     await page.goto("/" + locale + "/menu");
     await expect(page).toHaveTitle(/.+ · %M%/);
+    const feature = page.locator("[data-menu-feature]");
+    await expect(feature).toHaveCount(1);
+    await expect(feature.locator("img")).toHaveAttribute(
+      "src",
+      /menu-espresso/,
+    );
     const filter = page.getByRole("button", { name: milk, exact: true });
     await filter.focus();
     await page.keyboard.press("Enter");
     await expect(filter).toHaveAttribute("aria-pressed", "true");
+    await expect(feature).toHaveCount(0);
     const item = page.getByRole("article");
     await expect(item).toHaveCount(1);
     await expect(item.getByRole("heading")).toHaveText(product);

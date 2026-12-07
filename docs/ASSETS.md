@@ -21,3 +21,5 @@ The coffee and space WebP scenes in public/media were created with ImageGen for 
 The homepage uses three original ImageGen illustrations created for %M%. `hero-brand.webp` shows a barista handling a cup, `hero-coffee.webp` shows the extraction in macro and `hero-space.webp` shows a street-facing café with guests. Each landscape is 1536 × 1024 and has a separately composed 576 × 1024 `-portrait.avif` derivative. The images depict a fictional café and are labeled as demo imagery. Replace the series with approved %M% photography before launch.
 
 `public/media/brand-ritual.webp` is an original ImageGen illustration for the philosophy chapter. The 896 × 1120 WebP shows a cup being passed across a walnut counter. Its on-page caption identifies it as a demo illustration.
+
+`public/media/menu-espresso.webp` and `public/media/menu-cappuccino.webp` are original ImageGen studies for the demo catalog. Both use a matching pale ceramic set, stone surface and window light. The 1320 × 880 WebP files support the fixture menu and homepage collection. Replace with rights-cleared photos of verified drinks before public launch.

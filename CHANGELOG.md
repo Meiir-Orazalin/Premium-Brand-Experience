@@ -73,3 +73,7 @@ Recomposed the philosophy, collection, preparation, café, journal and footer. A
 ## Interior pages
 
 Extended the homepage art direction to the brand story, menu, café directory, individual cafés, journal, articles and contact page. Unified the footer and verified the responsive photo layouts and existing navigation and filter journeys.
+
+## Brand story to catalog
+
+Developed the portrait, cup and room sequence, added a recurring diagonal based on the wordmark, and unified the fixture drink photography. The catalog leads with one featured product and retains the same filtering and keyboard workflows.

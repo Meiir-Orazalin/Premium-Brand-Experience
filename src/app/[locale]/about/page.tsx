@@ -34,21 +34,33 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
       context={sections("about")}
       intro={<p lang={body.lang}>{body.text}</p>}
       photograph={{
-        src: "/media/brand-ritual.webp",
+        src: "/media/hero-brand.webp",
         caption: t("illustration"),
       }}
     >
       <section className={styles.space}>
-        <figure>
-          <Image
-            src="/media/hero-space.webp"
-            alt=""
-            width={1536}
-            height={1024}
-            sizes="(max-width:720px) 92vw,50vw"
-          />
-          <figcaption>{t("illustration")}</figcaption>
-        </figure>
+        <div className={styles.diptych}>
+          <figure>
+            <Image
+              src="/media/brand-ritual.webp"
+              alt=""
+              width={896}
+              height={1120}
+              sizes="(max-width:720px) 88vw,24vw"
+            />
+            <figcaption>{t("illustration")}</figcaption>
+          </figure>
+          <figure>
+            <Image
+              src="/media/hero-space.webp"
+              alt=""
+              width={1536}
+              height={1024}
+              sizes="(max-width:720px) 88vw,32vw"
+            />
+            <figcaption>{t("illustration")}</figcaption>
+          </figure>
+        </div>
         <div>
           <h2>{sections("aboutSpace")}</h2>
           <p>{sections("aboutCopy")}</p>

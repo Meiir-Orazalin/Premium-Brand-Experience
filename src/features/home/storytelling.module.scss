@@ -55,6 +55,12 @@
   gap: 1rem;
   max-width: none;
   color: var(--cream);
+  &::before {
+    content: "";
+    width: 0.9rem;
+    height: 1.25rem;
+    background: var(--brand-cut);
+  }
   &::after {
     content: "";
     flex: 1;

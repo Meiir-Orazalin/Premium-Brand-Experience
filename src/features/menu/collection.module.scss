@@ -82,20 +82,71 @@
   }
 }
 
-.filters[data-catalog] ~ .grid article {
-  display: grid;
-  align-content: start;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--editorial-rule, var(--rule));
+.grid[data-catalog-grid] {
+  align-items: start;
+  article {
+    display: grid;
+    align-content: start;
+    padding-block-end: 1rem;
+    border-bottom: 1px solid var(--editorial-rule, var(--rule));
+  }
+  img {
+    aspect-ratio: 1.5;
+    background: #cbb8a5;
+  }
+  small {
+    margin: 0.85rem 0 0;
+  }
+  h2 {
+    margin-top: 0.45rem;
+  }
+  summary {
+    width: fit-content;
+    border-bottom: 1px solid var(--editorial-rule, var(--rule));
+  }
+  .price {
+    margin-block-start: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-menu-feature] {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 5.5vw, 6rem);
+    align-items: center;
+    padding-bottom: clamp(1.6rem, 4vw, 3.8rem);
+    .productCopy {
+      padding-block: 1rem;
+      border-top: 1px solid var(--editorial-rule);
+    }
+    small {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    small::before {
+      content: "";
+      width: 0.95rem;
+      height: 1.2rem;
+      background: var(--brand-cut);
+    }
+  }
 }
-.filters[data-catalog] ~ .grid img {
-  aspect-ratio: 1.33;
+@media (max-width: 720px) {
+  .grid[data-catalog-grid],
+  .grid[data-catalog-grid] [data-menu-feature] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid[data-catalog-grid] [data-menu-feature] {
+    gap: 0.7rem;
+  }
 }
-.filters[data-catalog] ~ .grid small {
-  color: var(--muted);
-  margin: 0.7rem 0 0;
-}
-.filters[data-catalog] ~ .grid summary {
-  width: fit-content;
-  border-bottom: 1px solid var(--editorial-rule, var(--rule));
+
+@media (min-width: 721px) {
+  .grid[data-catalog-grid] article:only-child:not([data-menu-feature]) {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    max-width: 68rem;
+  }
 }

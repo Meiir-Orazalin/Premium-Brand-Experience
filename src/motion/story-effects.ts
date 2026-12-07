@@ -53,7 +53,12 @@ export function mountStory(root: HTMLElement) {
             scrub: true,
           },
         })
-        .from(brandFrame, { clipPath: "inset(0 0 26% 0)", ease: "none" }, 0)
+        .fromTo(
+          brandFrame,
+          { clipPath: "polygon(0 0, 100% 0, 100% 68%, 0 88%)" },
+          { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", ease: "none" },
+          0,
+        )
         .from(brandPhoto, { scale: 1.11, yPercent: -4, ease: "none" }, 0);
       gsap.from(brandCopy, {
         y: 22,

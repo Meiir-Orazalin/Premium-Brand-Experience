@@ -33,6 +33,13 @@ export function Collection({
   const [category, setCategory] = useState<Category>("all");
   const { grid, capture } = useCategoryMotion(category);
   const shown = filterProducts(items, category);
+  const feature =
+    catalog && category === "all"
+      ? shown.find((item) => item.featured)
+      : undefined;
+  const ordered = feature
+    ? [feature, ...shown.filter((item) => item !== feature)]
+    : shown;
   const Heading = catalog ? "h2" : "h3";
   return (
     <div>
@@ -61,30 +68,44 @@ export function Collection({
         )}
       </div>
       {shown.length === 0 && <p role="status">{labels.emptyMenu}</p>}
-      <div className={styles.grid} ref={grid}>
-        {shown.map((p) => (
-          <article key={p.slug} data-flip-id={p.slug}>
+      <div
+        className={styles.grid}
+        data-catalog-grid={catalog || undefined}
+        ref={grid}
+      >
+        {ordered.map((p) => (
+          <article
+            key={p.slug}
+            data-flip-id={p.slug}
+            data-menu-feature={p === feature ? "" : undefined}
+          >
             <Image
               src={p.image}
               alt=""
               width={700}
               height={467}
-              sizes="(max-width:640px) 92vw, 43vw"
+              sizes={
+                p === feature
+                  ? "(max-width:720px) 92vw, 59vw"
+                  : "(max-width:720px) 92vw, 43vw"
+              }
             />
-            {catalog && p.featured && <small>{labels.featured}</small>}
-            <Heading>{p.title[locale]}</Heading>
-            {p.priceKzt !== undefined && (
-              <p>{priceLabel(p.priceKzt, locale)}</p>
-            )}
-            <details>
-              <summary aria-label={`${labels.details} · ${p.title[locale]}`}>
-                {labels.details}
-              </summary>
-              <p>{p.body[locale]}</p>
-              {p.available !== undefined && (
-                <p>{p.available ? labels.available : labels.unavailable}</p>
+            <div className={styles.productCopy}>
+              {catalog && p.featured && <small>{labels.featured}</small>}
+              <Heading>{p.title[locale]}</Heading>
+              {p.priceKzt !== undefined && (
+                <p className={styles.price}>{priceLabel(p.priceKzt, locale)}</p>
               )}
-            </details>
+              <details>
+                <summary aria-label={`${labels.details} · ${p.title[locale]}`}>
+                  {labels.details}
+                </summary>
+                <p>{p.body[locale]}</p>
+                {p.available !== undefined && (
+                  <p>{p.available ? labels.available : labels.unavailable}</p>
+                )}
+              </details>
+            </div>
           </article>
         ))}
       </div>

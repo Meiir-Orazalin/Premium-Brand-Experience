@@ -26,7 +26,7 @@ export const products: Product[] = [
       "Шағын кесе. Ұзақ тыныс.",
       "A small cup for an unhurried pause.",
     ),
-    image: "/media/espresso-study.webp",
+    image: "/media/menu-espresso.webp",
   },
   {
     slug: "cappuccino",
@@ -37,7 +37,7 @@ export const products: Product[] = [
       "Алғашқы жұтыммен беткі өрнек жоғалады.",
       "A drawing on the surface, gone with the first sip.",
     ),
-    image: "/media/coffee.webp",
+    image: "/media/menu-cappuccino.webp",
   },
 ];
 export const spaces: Branch[] = [
