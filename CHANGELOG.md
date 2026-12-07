@@ -1,5 +1,9 @@
 # Changelog
 
+## Location transition and collection
+
+The selected location photo expands from the directory card to the branch opening. The demo collection adds Americano, flat white and cortado with localized descriptions and editorial illustrations.
+
 ## Branch detail pages
 
 Added interior photo galleries with localized captions. Available visit information now appears immediately below the lead photo.

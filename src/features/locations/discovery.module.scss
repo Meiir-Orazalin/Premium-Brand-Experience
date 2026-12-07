@@ -35,10 +35,11 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
   li {
+    position: relative;
     border-block-start: var(--border);
     padding-block: clamp(1rem, 2.3vw, 2rem);
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: clamp(1.2rem, 4vw, 4rem);
     align-items: center;
   }
@@ -58,6 +59,7 @@
     width: 100%;
     aspect-ratio: 1.5;
     object-fit: cover;
+    object-position: center 49%;
   }
   li p {
     max-width: var(--measure);
@@ -78,6 +80,15 @@
     min-height: 26rem;
     color: #18130f;
   }
+}
+.branchLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.columns li button {
+  position: relative;
+  z-index: 1;
 }
 .frame {
   position: relative;
@@ -102,6 +113,9 @@
   .columns[data-map-open="true"],
   .columns li {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .columns li img {
+    aspect-ratio: 1.72;
   }
   .columns .map {
     min-height: 22rem;

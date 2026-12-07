@@ -25,3 +25,5 @@ The homepage uses three original ImageGen illustrations created for %M%. `hero-b
 `public/media/menu-espresso.webp` and `public/media/menu-cappuccino.webp` are original ImageGen studies for the demo catalog. Both use a matching pale ceramic set, stone surface and window light. The 1320 × 880 WebP files support the fixture menu and homepage collection. Replace with rights-cleared photos of verified drinks before public launch.
 
 `public/media/window-room-window.webp` (1040 × 1300) and `public/media/window-room-counter.webp` (1440 × 960) are original OpenAI ImageGen close-ups based on the fictional interior in `space.webp`. The location page identifies the series as a demonstration. Replace the full series with approved photography for the actual branch before launch.
+
+`public/media/menu-americano.webp`, `public/media/menu-flat-white.webp` and `public/media/menu-cortado.webp` are original ImageGen illustrations in the style of the fixture catalog. Each is a 1320 × 880 WebP. Replace them with approved product photography if the drinks enter the live menu.

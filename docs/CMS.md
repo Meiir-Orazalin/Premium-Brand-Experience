@@ -13,3 +13,7 @@ The automated suite verifies fixtures, schema contracts, translations and reques
 ### Location photography and visit details
 
 Use the main location image for a wide establishing view. Add interior photographs in display order. The gallery is optional, and each image needs a localized caption that describes the view. On the public detail page, the visit information sits under the wide image. Provide verified localized address and opening hours as available. The directions link appears on non-demo locations with valid coordinates.
+
+### Demo collection references
+
+The fixture collection includes Americano, flat white and cortado in RU, KK and EN. Copy describes the drink styles from [The Starbucks espresso guide](https://about.starbucks.com/stories/2025/espresso-explained/) and [the Starbucks At Home flat white guide](https://athome.starbucks.com/recipe/flat-white). The entries are demonstrations. Publish the brand’s actual recipes, availability, prices and approved imagery only after verification.

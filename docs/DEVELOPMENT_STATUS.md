@@ -12,6 +12,8 @@ The brand-to-menu design pass adds a three-shot brand story, a diagonal based on
 
 The branch detail pass pairs a wide photograph with localized interior details and places available visit information under the lead photograph. The local fixture has no verified address, hours or coordinates. [Desktop and mobile review](qa/branch-detail.md)
 
+The location directory now animates the selected card photo into the branch opening. The fixture collection includes five drinks. [Desktop and mobile review](qa/branch-reveal.md)
+
 ## Resume here
 
 Fetch origin and verify the latest handover checkpoint against GitHub Actions. When the approved Vercel preview and Sanity development dataset are configured, verify the hosted candidate, sign in to Studio and test publishing, signed revalidation and preview from the actual review origin. Obtain approval for production copy, brand photography and verified business details, including map pins and directions. Complete the release gate with the approved production domain and production authorization.

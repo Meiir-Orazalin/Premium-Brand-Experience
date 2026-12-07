@@ -1,5 +1,6 @@
 "use client";
 
+import { playBranchPhoto } from "./branch-photo-transition";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 
@@ -17,6 +18,9 @@ export function PageTransition() {
     if (!previous || previous === pathname) return;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     if (preference.matches || !curtain.current?.animate) return;
+
+    const branchPhoto = playBranchPhoto(pathname);
+    if (branchPhoto) return branchPhoto;
 
     const duration = 720;
     const easing = "cubic-bezier(0.32, 0.68, 0.24, 1)";

@@ -22,7 +22,12 @@ export function EditorialPage({
   titleLang?: string;
   context?: ReactNode;
   intro?: ReactNode;
-  photograph?: { src: string; caption?: string; alt?: string };
+  photograph?: {
+    src: string;
+    caption?: string;
+    alt?: string;
+    branchLead?: boolean;
+  };
   photographDetails?: ReactNode;
   paper?: boolean;
   children: ReactNode;
@@ -34,7 +39,10 @@ export function EditorialPage({
       </div>
       <main className={styles.page}>
         <header className={styles.opening} data-photo={Boolean(photograph)}>
-          <div className={styles.openingCopy}>
+          <div
+            className={styles.openingCopy}
+            data-branch-copy={photograph?.branchLead || undefined}
+          >
             {context && <div className={styles.context}>{context}</div>}
             <h1 lang={titleLang}>{title}</h1>
             {intro && <div className={styles.intro}>{intro}</div>}
@@ -43,6 +51,7 @@ export function EditorialPage({
             <div>
               <figure className={styles.photograph}>
                 <Image
+                  data-branch-lead={photograph.branchLead || undefined}
                   src={photograph.src}
                   alt={photograph.alt ?? ""}
                   width={1536}

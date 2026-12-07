@@ -47,6 +47,7 @@ export default async function Page({
       intro={<p>{item.body[locale]}</p>}
       photograph={{
         src: item.image,
+        branchLead: true,
         caption: item.demo ? loc("demo") : undefined,
       }}
       photographDetails={

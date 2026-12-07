@@ -20,8 +20,17 @@ test("catalog selection and details work with keyboard in every locale", async (
     await page.keyboard.press("Enter");
     await expect(filter).toHaveAttribute("aria-pressed", "true");
     await expect(feature).toHaveCount(0);
-    const item = page.getByRole("article");
-    await expect(item).toHaveCount(1);
+    const items = page.getByRole("article");
+    await expect(items).toHaveCount(3);
+    await expect(
+      items.getByRole("heading", { name: /flat white|флэт уайт/i }),
+    ).toBeVisible();
+    await expect(
+      items.getByRole("heading", { name: /cortado|кортадо/i }),
+    ).toBeVisible();
+    const item = items.filter({
+      has: page.getByRole("heading", { name: product, exact: true }),
+    });
     await expect(item.getByRole("heading")).toHaveText(product);
     const summary = item.locator("summary");
     await summary.focus();

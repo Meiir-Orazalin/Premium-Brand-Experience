@@ -5,6 +5,8 @@ it("preserves editorial order and includes only matching categories", () => {
   expect(filterProducts(products, "all")).toEqual(products);
   expect(filterProducts(products, "milk").map((p) => p.slug)).toEqual([
     "cappuccino",
+    "flat-white",
+    "cortado",
   ]);
   expect(filterProducts([], "black")).toEqual([]);
 });

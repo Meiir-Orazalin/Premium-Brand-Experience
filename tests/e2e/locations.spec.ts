@@ -63,3 +63,72 @@ test("shows the wide shot and two interior details on a narrow screen", async ({
   expect(wide!.y + wide!.height).toBeLessThan(window!.y);
   expect(window!.y + window!.height).toBeLessThan(counter!.y);
 });
+
+for (const width of [1440, 390]) {
+  test(`unfolds the selected branch photo at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/en/locations");
+    const link = page.getByRole("link", { name: "The window room" });
+    const photo = page.locator("#branch-preview-window-room");
+    await photo.scrollIntoViewIfNeeded();
+    await photo.evaluate((el: HTMLImageElement) => el.decode());
+    const box = (await photo.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page).toHaveURL("/en/locations/window-room");
+    const flyingPhoto = page.locator(".branch-photo-transition");
+    await expect(flyingPhoto.locator("img")).toHaveAttribute(
+      "src",
+      /space.webp/,
+    );
+    await expect(flyingPhoto).toHaveCount(0);
+    await expect(page.locator("[data-branch-lead]")).toHaveCSS("opacity", "1");
+    await page.goBack();
+    await expect(link).toBeVisible();
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await link.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL("/en/locations/window-room");
+    await expect(flyingPhoto).toHaveCount(0);
+    await expect(page.locator("[data-branch-lead]")).toHaveCSS("opacity", "1");
+  });
+}
+
+test("keeps the decoded card photo while the wider image loads", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/en/locations");
+  const card = page.locator("#branch-preview-window-room");
+  await card.scrollIntoViewIfNeeded();
+  await card.evaluate((el: HTMLImageElement) => el.decode());
+  const previewURL = await card.evaluate(
+    (el: HTMLImageElement) => el.currentSrc,
+  );
+  let release!: () => void;
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/_next/image?**", async (route) => {
+    const url = route.request().url();
+    if (url.includes("space.webp") && url !== previewURL) await released;
+    await route.continue();
+  });
+
+  try {
+    await page.getByRole("link", { name: "The window room" }).click();
+    const lead = page.locator("[data-branch-lead]");
+    await expect(lead).toBeAttached();
+    const figure = lead.locator("..");
+    await expect(figure).toHaveCSS("background-image", /space.webp/);
+    await expect(page.locator(".branch-photo-transition")).toHaveCount(0);
+    await expect(figure).toHaveCSS("background-image", /space.webp/);
+    release();
+    await lead.evaluate((el: HTMLImageElement) => el.decode());
+    await expect(figure).toHaveCSS("background-image", "none");
+  } finally {
+    release();
+  }
+});

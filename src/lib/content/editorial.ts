@@ -39,6 +39,39 @@ export const products: Product[] = [
     ),
     image: "/media/menu-cappuccino.webp",
   },
+  {
+    slug: "americano",
+    category: "black",
+    title: copy("Американо", "Американо", "Americano"),
+    body: copy(
+      "Чёрный кофе с более лёгкой текстурой, чем у эспрессо.",
+      "Эспрессоға қарағанда жеңілірек қара кофе.",
+      "A black coffee with a lighter body than espresso.",
+    ),
+    image: "/media/menu-americano.webp",
+  },
+  {
+    slug: "flat-white",
+    category: "milk",
+    title: copy("Флэт уайт", "Флэт уайт", "Flat white"),
+    body: copy(
+      "Выразительный кофейный вкус, гладкая текстура и тонкий слой микропены.",
+      "Айқын кофе дәмі, жібектей құрылым және жұқа микрокөбік.",
+      "A pronounced coffee taste, a silky texture and a thin layer of microfoam.",
+    ),
+    image: "/media/menu-flat-white.webp",
+  },
+  {
+    slug: "cortado",
+    category: "milk",
+    title: copy("Кортадо", "Кортадо", "Cortado"),
+    body: copy(
+      "Короткий напиток с насыщенным кофейным вкусом и мягкой текстурой.",
+      "Кофе дәмі қанық, құрылымы жұмсақ шағын сусын.",
+      "A short, coffee-forward drink with a softened texture.",
+    ),
+    image: "/media/menu-cortado.webp",
+  },
 ];
 export const spaces: Branch[] = [
   {
