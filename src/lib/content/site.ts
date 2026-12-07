@@ -90,6 +90,7 @@ export const fixtureContent: Content = {
     address: x.address,
     hours: x.hours,
     coordinates: x.coordinates,
+    details: x.details ?? [],
   })),
   articles: articles.map((x) => ({ ...x, seo: undefined })),
   productCategories: (["black", "milk"] as const).map((slug) => ({

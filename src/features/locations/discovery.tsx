@@ -25,7 +25,7 @@ export function Discovery({
   locale,
   labels,
 }: {
-  branches: Branch[];
+  branches: Omit<Branch, "details" | "hours">[];
   locale: Locale;
   labels: Labels;
 }) {

@@ -33,3 +33,33 @@ test("searches the independent list and retains access after a map failure", asy
   );
   await expect(page.getByRole("link", { name: "Directions" })).toHaveCount(0);
 });
+
+test("shows the wide shot and two interior details on a narrow screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/ru/locations/window-room");
+  await expect(
+    page.getByRole("region", { name: "Информация для визита" }),
+  ).toHaveCount(0);
+  const gallery = page.getByRole("region", { name: "Детали интерьера" });
+  await expect(
+    gallery.getByText("Демонстрационное пространство"),
+  ).toBeVisible();
+  const figures = [
+    page.locator("main header figure img"),
+    gallery.getByRole("img", { name: "Зимний свет на столике у окна" }),
+    gallery.getByRole("img", {
+      name: "Тёмное дерево и камень у барной стойки",
+    }),
+  ];
+  for (const photo of figures) {
+    await photo.scrollIntoViewIfNeeded();
+    await photo.evaluate((element: HTMLImageElement) => element.decode());
+  }
+  const [wide, window, counter] = await Promise.all(
+    figures.map((photo) => photo.boundingBox()),
+  );
+  expect(wide!.y + wide!.height).toBeLessThan(window!.y);
+  expect(window!.y + window!.height).toBeLessThan(counter!.y);
+});

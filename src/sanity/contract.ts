@@ -108,6 +108,7 @@ export const contract = z.object({
     feature.extend({
       address: optional(copy),
       hours: optional(copy),
+      details: many(z.object({ image: photo, caption: copy })),
       coordinates: optional(
         z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
       ),

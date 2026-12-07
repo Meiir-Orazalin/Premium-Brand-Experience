@@ -15,6 +15,8 @@ function edition() {
   ])
     for (const row of group)
       row.image = "https://cdn.sanity.io/images/example/development/photo.webp";
+  for (const branch of content.spaces)
+    for (const detail of branch.details) detail.image = branch.image;
   return content;
 }
 function keys(object: object, path = ""): string[] {
@@ -44,6 +46,23 @@ describe("localized editorial contracts", () => {
     const parsed = parseContent(content, false);
     expect(parsed.settings.title.en).toBe(content.settings.title.ru);
     expect(parsed.articles[0].blocks.kk).toEqual(content.articles[0].blocks.ru);
+  });
+  it("reads localized branch photographs and tolerates older locations", () => {
+    const content = edition();
+    const branch = content.spaces[0];
+    const caption = branch.details[0].caption;
+    caption.en = "";
+    expect(parseContent(content, false).spaces[0].details[0].caption?.en).toBe(
+      caption.ru,
+    );
+
+    branch.details[0].image = "https://example.com/interior.webp";
+    expect(() => parseContent(content, false)).toThrow();
+
+    const legacy = { ...branch, details: undefined };
+    expect(
+      parseContent({ ...content, spaces: [legacy] }, false).spaces[0].details,
+    ).toEqual([]);
   });
   it("rejects an invalid publication and isolates unfinished rows during preview", () => {
     const content = edition();

@@ -9,3 +9,7 @@ Fixture mode serves the complete local edition without credentials. The same ser
 5. Set `SANITY_REVALIDATE_SECRET` to a high-entropy secret. Configure a signed Sanity POST webhook at `/api/revalidate` for published creates, updates and deletes with projection `{_type}`. Public data is cached for 900 seconds and valid notifications expire the content tag. Check a publish and an unpublish in the development dataset.
 
 The automated suite verifies fixtures, schema contracts, translations and request boundaries. End-to-end Sanity authentication, Presentation, content publication and signed delivery require the development project. The preview workflow has no production write operation. Supply real project values through environment settings.
+
+### Location photography and visit details
+
+Use the main location image for a wide establishing view. Add interior photographs in display order. The gallery is optional, and each image needs a localized caption that describes the view. On the public detail page, the visit information sits under the wide image. Provide verified localized address and opening hours as available. The directions link appears on non-demo locations with valid coordinates.

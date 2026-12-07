@@ -199,6 +199,19 @@ export const schemaTypes = [
   ]),
   doc("location", "Location", [
     ...editorial(),
+    defineField({
+      name: "details",
+      title: "Interior photographs",
+      type: "array",
+      of: [
+        defineArrayMember({
+          name: "interiorDetail",
+          type: "object",
+          fields: [image(), required("caption", "localizedText")],
+          preview: { select: { title: "caption.ru", media: "image" } },
+        }),
+      ],
+    }),
     defineField({ name: "coordinates", type: "geopoint" }),
     defineField({ name: "address", type: "localizedText" }),
     defineField({ name: "hours", type: "localizedText" }),

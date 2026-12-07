@@ -40,7 +40,17 @@ export default async function Page({
       context={isDemo() ? loc("demo") : undefined}
     >
       <Discovery
-        branches={spaces}
+        branches={spaces.map(
+          ({ slug, title, body, image, demo, address, coordinates }) => ({
+            slug,
+            title,
+            body,
+            image,
+            demo,
+            address,
+            coordinates,
+          }),
+        )}
         locale={locale}
         labels={{
           mapStrings: {

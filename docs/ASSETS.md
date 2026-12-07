@@ -23,3 +23,5 @@ The homepage uses three original ImageGen illustrations created for %M%. `hero-b
 `public/media/brand-ritual.webp` is an original ImageGen illustration for the philosophy chapter. The 896 × 1120 WebP shows a cup being passed across a walnut counter. Its on-page caption identifies it as a demo illustration.
 
 `public/media/menu-espresso.webp` and `public/media/menu-cappuccino.webp` are original ImageGen studies for the demo catalog. Both use a matching pale ceramic set, stone surface and window light. The 1320 × 880 WebP files support the fixture menu and homepage collection. Replace with rights-cleared photos of verified drinks before public launch.
+
+`public/media/window-room-window.webp` (1040 × 1300) and `public/media/window-room-counter.webp` (1440 × 960) are original OpenAI ImageGen close-ups based on the fictional interior in `space.webp`. The location page identifies the series as a demonstration. Replace the full series with approved photography for the actual branch before launch.

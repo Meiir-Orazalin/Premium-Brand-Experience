@@ -90,24 +90,6 @@
     pointer-events: none;
   }
 }
-.visit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1.5rem 3rem;
-  margin-bottom: 1.5rem;
-  address {
-    font-style: normal;
-  }
-  dt {
-    color: var(--muted);
-    font-size: 0.82rem;
-  }
-  a {
-    padding-bottom: 0.35rem;
-    border-bottom: var(--border);
-  }
-}
 .marker {
   background: var(--espresso);
   color: var(--cream);

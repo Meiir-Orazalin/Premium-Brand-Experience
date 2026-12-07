@@ -12,6 +12,7 @@ export function EditorialPage({
   context,
   intro,
   photograph,
+  photographDetails,
   paper = false,
   children,
 }: {
@@ -22,6 +23,7 @@ export function EditorialPage({
   context?: ReactNode;
   intro?: ReactNode;
   photograph?: { src: string; caption?: string; alt?: string };
+  photographDetails?: ReactNode;
   paper?: boolean;
   children: ReactNode;
 }) {
@@ -38,20 +40,23 @@ export function EditorialPage({
             {intro && <div className={styles.intro}>{intro}</div>}
           </div>
           {photograph && (
-            <figure className={styles.photograph}>
-              <Image
-                src={photograph.src}
-                alt={photograph.alt ?? ""}
-                width={1536}
-                height={1024}
-                sizes="(max-width: 720px) 92vw, 53vw"
-                fetchPriority="high"
-                loading="eager"
-              />
-              {photograph.caption && (
-                <figcaption>{photograph.caption}</figcaption>
-              )}
-            </figure>
+            <div>
+              <figure className={styles.photograph}>
+                <Image
+                  src={photograph.src}
+                  alt={photograph.alt ?? ""}
+                  width={1536}
+                  height={1024}
+                  sizes="(max-width: 720px) 92vw, 53vw"
+                  fetchPriority="high"
+                  loading="eager"
+                />
+                {photograph.caption && (
+                  <figcaption>{photograph.caption}</figcaption>
+                )}
+              </figure>
+              {photographDetails}
+            </div>
           )}
         </header>
         <div className={styles.body} data-paper={paper}>

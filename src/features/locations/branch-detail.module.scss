@@ -1,0 +1,128 @@
+.visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem 1.5rem;
+  margin-top: 1rem;
+  padding: 1rem 0 0;
+  border-top: var(--border);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+
+  dt {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  dd {
+    margin-top: 0.2rem;
+    color: var(--cream);
+    white-space: pre-line;
+  }
+}
+
+.route {
+  grid-column: 2;
+  display: inline-flex;
+  gap: 0.85rem;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  padding-inline: 0.85rem;
+  border: var(--border);
+  color: var(--cream);
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+
+  &:hover {
+    color: var(--obsidian);
+    background: var(--cream);
+  }
+}
+
+.gallery {
+  margin-bottom: clamp(2.5rem, 6vw, 6rem);
+}
+
+.galleryHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-bottom: clamp(1rem, 2.4vw, 2.1rem);
+  border-bottom: var(--border);
+
+  p {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: clamp(2rem, 8vw, 9rem);
+  row-gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(1.75rem, 4.6vw, 4.5rem);
+  padding-inline: clamp(0rem, 3vw, 3rem);
+}
+
+.detail {
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: var(--espresso);
+    object-fit: cover;
+  }
+
+  &:nth-child(even) {
+    margin-top: clamp(2rem, 8vw, 8rem);
+
+    img {
+      aspect-ratio: 3 / 2;
+    }
+  }
+
+  figcaption {
+    padding-block: 0.75rem;
+    border-bottom: var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .visit,
+  .galleryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route {
+    grid-column: 1;
+  }
+
+  .galleryGrid {
+    padding-inline: 0;
+  }
+
+  .detail:nth-child(odd) {
+    margin-right: 12%;
+  }
+
+  .detail:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route {
+    transition: none;
+  }
+}

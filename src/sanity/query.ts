@@ -6,6 +6,6 @@ export const contentQuery = `{
  "productCategories":*[_type=="menuCategory"]|order(title.ru asc){"slug":slug.current,title},
  "postCategories":*[_type=="journalCategory"]|order(title.ru asc){"slug":slug.current,title},
  "products":*[_type=="menuItem"]|order(featured desc,title.ru asc){${fields},"category":category->slug.current,featured,priceKzt,available},
- "spaces":*[_type=="location"]|order(title.ru asc){${fields},demo,address,hours,"coordinates":select(defined(coordinates)=>[coordinates.lng,coordinates.lat])},
+ "spaces":*[_type=="location"]|order(title.ru asc){${fields},demo,address,hours,"details":details[defined(image.asset->url)]{"image":image.asset->url,caption},"coordinates":select(defined(coordinates)=>[coordinates.lng,coordinates.lat])},
  "articles":*[_type=="journalPost"]|order(date desc){${fields},"category":category->slug.current,featured,date,blocks,seo}
 }`;

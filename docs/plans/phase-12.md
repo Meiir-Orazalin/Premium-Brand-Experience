@@ -26,3 +26,5 @@ The first handover checks passed the build, browser suite and performance gate. 
 The fixture candidate now includes the requested cinematic motion refinement. The existing release gates still apply to the updated checkpoint. [Motion evidence](../qa/motion-refinement.md)
 
 The revised fixture candidate includes three art-directed photographic scenes with separate portrait crops. [Homepage scene review](../qa/hero-trio.md)
+
+The branch detail pages have an optional localized photo gallery and a visit panel beside the opening story, directly under the lead photo. Local browser checks cover the fixture and a synthetic populated state. The live acceptance check still requires verified branch records and photography. [Branch page review](../qa/branch-detail.md)

@@ -51,6 +51,24 @@ export const spaces: Branch[] = [
       "A study of light, timber and a table by the window. An illustrative space concept.",
     ),
     image: "/media/space.webp",
+    details: [
+      {
+        image: "/media/window-room-window.webp",
+        caption: copy(
+          "Зимний свет на столике у окна",
+          "Терезе жанындағы үстелге түскен қысқы жарық",
+          "Winter light on the window table",
+        ),
+      },
+      {
+        image: "/media/window-room-counter.webp",
+        caption: copy(
+          "Тёмное дерево и камень у барной стойки",
+          "Бар үстеліндегі күңгірт ағаш пен тас",
+          "Dark timber and stone at the coffee bar",
+        ),
+      },
+    ],
   },
 ];
 export const articles: Article[] = [

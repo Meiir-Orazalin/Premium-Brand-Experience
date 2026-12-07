@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
 import { siteContent } from "@/lib/content/repository";
-import { directions } from "@/features/locations/model";
+import { BranchVisit } from "@/features/locations/branch-visit";
+import Image from "next/image";
 import Link from "next/link";
-import styles from "@/features/locations/discovery.module.scss";
+import styles from "@/features/locations/branch-detail.module.scss";
 export async function generateStaticParams() {
   const { spaces } = await siteContent(true);
   return spaces.map((i) => ({ slug: i.slug }));
@@ -36,7 +37,7 @@ export default async function Page({
   const item = spaces.find((i) => i.slug === slug);
   if (!item) notFound();
   const loc = await getTranslations({ locale, namespace: "location" });
-  const route = directions(item);
+  const photos = item.details;
   return (
     <EditorialPage
       locale={locale}
@@ -48,18 +49,44 @@ export default async function Page({
         src: item.image,
         caption: item.demo ? loc("demo") : undefined,
       }}
+      photographDetails={
+        <BranchVisit
+          branch={item}
+          locale={locale}
+          labels={{
+            visit: loc("visit"),
+            address: loc("address"),
+            hours: loc("hours"),
+            directions: loc("directions"),
+          }}
+        />
+      }
     >
-      {(item.address || item.hours || route) && (
-        <div className={styles.visit}>
-          {item.address && <address>{item.address[locale]}</address>}
-          {item.hours && (
-            <dl>
-              <dt>{loc("hours")}</dt>
-              <dd>{item.hours[locale]}</dd>
-            </dl>
-          )}
-          {route && <a href={route}>{loc("directions")}</a>}
-        </div>
+      {!!photos.length && (
+        <section className={styles.gallery} aria-labelledby="interior-heading">
+          <div className={styles.galleryHeading}>
+            <h2 id="interior-heading">{loc("interior")}</h2>
+            {item.demo && <p>{loc("demo")}</p>}
+          </div>
+          <div className={styles.galleryGrid}>
+            {photos.map(({ image, caption }, index) => (
+              <figure className={styles.detail} key={image + index}>
+                <Image
+                  src={image}
+                  alt={caption[locale]}
+                  width={1200}
+                  height={1000}
+                  sizes={
+                    index % 2 === 0
+                      ? "(max-width: 720px) 92vw, 32vw"
+                      : "(max-width: 720px) 92vw, 48vw"
+                  }
+                />
+                <figcaption aria-hidden="true">{caption[locale]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
       )}
       <Link href={`/${locale}/locations`}>{t("locations")}</Link>
     </EditorialPage>

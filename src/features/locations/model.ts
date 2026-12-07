@@ -4,6 +4,7 @@ export interface Branch extends Feature {
   address?: Copy;
   hours?: Copy;
   demo: boolean;
+  details?: { image: string; caption: Copy }[];
 }
 export function validPoint(value: unknown): value is [number, number] {
   return (
