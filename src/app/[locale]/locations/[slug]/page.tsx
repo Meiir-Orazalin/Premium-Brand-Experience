@@ -6,7 +6,7 @@ import { EditorialPage } from "@/components/layout/editorial-page";
 import { siteContent } from "@/lib/content/repository";
 import { BranchVisit } from "@/features/locations/branch-visit";
 import Image from "next/image";
-import Link from "next/link";
+import { BranchBackLink } from "@/features/locations/branch-back-link";
 import styles from "@/features/locations/branch-detail.module.scss";
 export async function generateStaticParams() {
   const { spaces } = await siteContent(true);
@@ -43,7 +43,11 @@ export default async function Page({
       locale={locale}
       path={`/locations/${slug}`}
       title={item.title[locale]}
-      context={t("locations")}
+      context={
+        <BranchBackLink href={`/${locale}/locations`}>
+          {t("locations")}
+        </BranchBackLink>
+      }
       intro={<p>{item.body[locale]}</p>}
       photograph={{
         src: item.image,
@@ -89,7 +93,9 @@ export default async function Page({
           </div>
         </section>
       )}
-      <Link href={`/${locale}/locations`}>{t("locations")}</Link>
+      <BranchBackLink href={`/${locale}/locations`}>
+        {loc("back")}
+      </BranchBackLink>
     </EditorialPage>
   );
 }

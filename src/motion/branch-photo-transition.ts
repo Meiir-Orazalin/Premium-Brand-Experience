@@ -1,47 +1,140 @@
-// Link's onNavigate runs only for client-side navigation. Save the rendered
-// photo before Next replaces the list and apply it after the route commits.
-let pending:
+interface PhotoShot {
+  src: string;
+  width: number;
+  height: number;
+  bounds: DOMRect;
+}
+
+interface DirectoryView {
+  query: string;
+  open: boolean;
+  selected: string;
+}
+
+interface DirectoryVisit {
+  branchPath: string;
+  directoryPath: string;
+  cardId: string;
+  scroll: number;
+  view: DirectoryView;
+  preview?: PhotoShot;
+}
+
+// A visit lives for this document so both the return link and native history
+// can restore the directory before measuring the card's destination.
+let visit: DirectoryVisit | undefined;
+let pending: { path: string; shot: PhotoShot; started: number } | undefined;
+let returning:
   | {
       path: string;
-      src: string;
-      width: number;
-      height: number;
-      bounds: DOMRect;
+      visit?: DirectoryVisit;
+      shot?: PhotoShot;
       started: number;
     }
   | undefined;
 
-export function captureBranchPhoto(
-  path: string,
+function visible(rect: DOMRect) {
+  return rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight;
+}
+
+function photograph(
   photo: HTMLImageElement | null,
-) {
-  pending = undefined;
-  if (
-    !photo?.naturalWidth ||
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-    return;
-  const bounds = photo.getBoundingClientRect();
-  if (!bounds.width || bounds.bottom <= 0 || bounds.top >= innerHeight) return;
-  pending = {
-    path,
+  bounds?: DOMRect,
+): PhotoShot | undefined {
+  if (!photo?.naturalWidth) return;
+  return {
     src: photo.currentSrc,
     width: photo.naturalWidth,
     height: photo.naturalHeight,
-    bounds,
-    started: performance.now(),
+    bounds: bounds ?? photo.getBoundingClientRect(),
   };
 }
 
-export function playBranchPhoto(path: string) {
-  const shot = pending;
-  pending = undefined;
-  if (shot?.path !== path || performance.now() - shot.started > 1800) return;
-  const target = document.querySelector<HTMLImageElement>("[data-branch-lead]");
-  if (!target?.animate) return;
+// Next calls onNavigate only for same-document link navigation.
+export function captureBranchPhoto(
+  branchPath: string,
+  cardId: string,
+  view: DirectoryView,
+) {
+  const photo = document.getElementById(cardId) as HTMLImageElement | null;
+  const shot = photograph(photo);
+  visit = {
+    branchPath,
+    directoryPath: location.pathname,
+    cardId,
+    scroll: scrollY,
+    view,
+    preview: shot,
+  };
+  pending =
+    shot && visible(shot.bounds)
+      ? { path: branchPath, shot, started: performance.now() }
+      : undefined;
+}
 
+export function captureBranchReturn(
+  from: string | undefined,
+  to: string,
+  viaLink = false,
+) {
+  const previous =
+    visit?.branchPath === from && visit?.directoryPath === to
+      ? visit
+      : undefined;
+  if (!previous && !viaLink) return;
+  let shot: PhotoShot | undefined;
+  const lead =
+    previous && document.querySelector<HTMLImageElement>("[data-branch-lead]");
+  if (lead) {
+    const rect = lead.getBoundingClientRect();
+    // The end-of-page link is also available after the lead has scrolled
+    // away. In that case, begin with the opening crop in its original place.
+    const bounds = visible(rect)
+      ? rect
+      : new DOMRect(rect.x, rect.y + scrollY, rect.width, rect.height);
+    if (visible(bounds)) {
+      shot =
+        photograph(lead, bounds) ??
+        (previous.preview && { ...previous.preview, bounds });
+    }
+  }
+  returning = { path: to, visit: previous, shot, started: performance.now() };
+}
+
+export function directoryView(path: string) {
+  return returning?.path === path ? returning.visit?.view : undefined;
+}
+
+export function playBranchPhoto(path: string, reducedMotion: boolean) {
+  const forward = pending?.path === path ? pending : undefined;
+  const reverse = returning?.path === path ? returning : undefined;
+  pending = undefined;
+  returning = undefined;
+  if (visit && path !== visit.branchPath && path !== visit.directoryPath) {
+    visit = undefined;
+  }
+
+  const card = reverse?.visit
+    ? (document.getElementById(reverse.visit.cardId) as HTMLImageElement | null)
+    : null;
+  if (reverse) {
+    card
+      ?.closest("li")
+      ?.querySelector<HTMLAnchorElement>("h2 a")
+      ?.focus({ preventScroll: true });
+    window.scrollTo({ top: reverse.visit?.scroll ?? 0, behavior: "instant" });
+  }
+
+  const transition = reverse ?? forward;
+  const shot = transition?.shot;
+  if (reducedMotion || !shot || performance.now() - transition.started > 1800)
+    return;
+  const target = reverse
+    ? card
+    : document.querySelector<HTMLImageElement>("[data-branch-lead]");
+  if (!target?.animate) return;
   const end = target.getBoundingClientRect();
-  if (!end.width || end.bottom <= 0 || end.top >= innerHeight) return;
+  if (!visible(end)) return;
   const viewport = { width: innerWidth, height: innerHeight };
   const initialScroll = scrollY;
   const { width, height } = shot;
@@ -99,7 +192,10 @@ export function playBranchPhoto(path: string) {
     [{ opacity: 0 }, { opacity: 0, offset: 0.86 }, { opacity: 1 }],
     { duration, fill: "backwards" },
   );
-  const text = document.querySelector("[data-branch-copy]")?.animate(
+  const copy = reverse
+    ? target.closest("li")?.querySelector("[data-branch-card-copy]")
+    : document.querySelector("[data-branch-copy]");
+  const text = copy?.animate(
     [
       { opacity: 0.12, transform: "translateY(14px)" },
       { opacity: 0.35, transform: "translateY(8px)", offset: 0.45 },

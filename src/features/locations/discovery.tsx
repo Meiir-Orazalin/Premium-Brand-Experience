@@ -5,7 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Locale } from "@/i18n/locales";
 import { validPoint, type Branch } from "./model";
-import { captureBranchPhoto } from "@/motion/branch-photo-transition";
+import {
+  captureBranchPhoto,
+  directoryView,
+} from "@/motion/branch-photo-transition";
 import styles from "./discovery.module.scss";
 const BranchMap = dynamic(() => import("./branch-map"), { ssr: false });
 interface Labels {
@@ -30,9 +33,10 @@ export function Discovery({
   locale: Locale;
   labels: Labels;
 }) {
-  const [query, search] = useState(""),
-    [open, toggle] = useState(false),
-    [selected, select] = useState("");
+  const [initial] = useState(() => directoryView(`/${locale}/locations`));
+  const [query, search] = useState(initial?.query ?? ""),
+    [open, toggle] = useState(initial?.open ?? false),
+    [selected, select] = useState(initial?.selected ?? "");
   const filtered = useMemo(
     () =>
       branches.filter((b) =>
@@ -86,7 +90,7 @@ export function Discovery({
                     sizes="(max-width:720px) 90vw, 45vw"
                   />
                 </figure>
-                <div>
+                <div data-branch-card-copy>
                   {b.demo && <small>{labels.demo}</small>}
                   <h2>
                     <Link
@@ -95,9 +99,8 @@ export function Discovery({
                       onNavigate={() =>
                         captureBranchPhoto(
                           `/${locale}/locations/${b.slug}`,
-                          document.querySelector<HTMLImageElement>(
-                            `#branch-preview-${b.slug}`,
-                          ),
+                          `branch-preview-${b.slug}`,
+                          { query, open, selected },
                         )
                       }
                     >

@@ -1,5 +1,9 @@
 # Changelog
 
+## Branch return
+
+The lead photograph folds back into its directory card on browser Back and the branch return link. The directory restores its scroll position, search and map panel.
+
 ## Location transition and collection
 
 The selected location photo expands from the directory card to the branch opening. The demo collection adds Americano, flat white and cortado with localized descriptions and editorial illustrations.

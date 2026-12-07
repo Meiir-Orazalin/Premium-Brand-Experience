@@ -30,3 +30,5 @@ The revised fixture candidate includes three art-directed photographic scenes wi
 The branch detail pages have an optional localized photo gallery and a visit panel beside the opening story, directly under the lead photo. Local browser checks cover the fixture and a synthetic populated state. The live acceptance check still requires verified branch records and photography. [Branch page review](../qa/branch-detail.md)
 
 The local fixture candidate adds the directory-to-branch photo transition and expands the coffee collection to five illustrated drinks. The new items require approved product data before live publication. [Transition and catalog review](../qa/branch-reveal.md)
+
+The directory-to-branch photo transition now reverses on return while preserving the directory position and search. [Return recordings and checks](../qa/branch-return.md)
