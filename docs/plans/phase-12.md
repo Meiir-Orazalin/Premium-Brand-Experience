@@ -32,3 +32,5 @@ The branch detail pages have an optional localized photo gallery and a visit pan
 The local fixture candidate adds the directory-to-branch photo transition and expands the coffee collection to five illustrated drinks. The new items require approved product data before live publication. [Transition and catalog review](../qa/branch-reveal.md)
 
 The directory-to-branch photo transition now reverses on return while preserving the directory position and search. [Return recordings and checks](../qa/branch-return.md)
+
+The menu catalog adds reversible drink details. [Desktop and mobile recordings](../qa/drink-reveal.md)

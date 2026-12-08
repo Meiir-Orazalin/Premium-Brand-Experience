@@ -1,3 +1,5 @@
+import { photoFlight } from "./photo-flight";
+
 interface PhotoShot {
   src: string;
   width: number;
@@ -135,9 +137,7 @@ export function playBranchPhoto(path: string, reducedMotion: boolean) {
   if (!target?.animate) return;
   const end = target.getBoundingClientRect();
   if (!visible(end)) return;
-  const viewport = { width: innerWidth, height: innerHeight };
   const initialScroll = scrollY;
-  const { width, height } = shot;
   const frame = document.createElement("div");
   frame.className = "branch-photo-transition";
   frame.setAttribute("aria-hidden", "true");
@@ -150,30 +150,21 @@ export function playBranchPhoto(path: string, reducedMotion: boolean) {
   frame.append(photo);
   document.body.append(frame);
 
-  function clip(rect: DOMRect) {
-    return `inset(${rect.top}px ${viewport.width - rect.right}px ${viewport.height - rect.bottom}px ${rect.left}px)`;
-  }
-  function cover(rect: DOMRect) {
-    const scale = Math.max(rect.width / width, rect.height / height);
-    const x = rect.left + (rect.width - width * scale) / 2;
-    const y = rect.top + (rect.height - height * scale) * 0.49;
-    return `translate(${x}px, ${y}px) scale(${scale})`;
-  }
-
+  const keyframes = photoFlight(
+    shot.bounds,
+    end,
+    shot.width,
+    shot.height,
+    0.49,
+  );
   const duration = 740;
   const options: KeyframeAnimationOptions = {
     duration,
     easing: "cubic-bezier(0.32, 0.72, 0.22, 1)",
     fill: "both",
   };
-  const mask = frame.animate(
-    [{ clipPath: clip(shot.bounds) }, { clipPath: clip(end) }],
-    options,
-  );
-  const travel = photo.animate(
-    [{ transform: cover(shot.bounds) }, { transform: cover(end) }],
-    options,
-  );
+  const mask = frame.animate(keyframes.mask, options);
+  const travel = photo.animate(keyframes.travel, options);
   const destination = target.closest("figure") ?? target;
   const removePreview = () => {
     destination.style.removeProperty("--branch-preview");

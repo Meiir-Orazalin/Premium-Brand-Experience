@@ -1,0 +1,139 @@
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.dialog {
+  --focus: var(--cream);
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0.8rem, 4vw, 4rem);
+  overflow: hidden;
+  color: var(--cream);
+  background: transparent;
+
+  &[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+.scrim,
+.flight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scrim {
+  background: #100d0bdc;
+}
+.flight {
+  z-index: 2;
+
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    transform-origin: top left;
+  }
+}
+
+.sheet {
+  position: relative;
+  width: min(100%, 76rem);
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  background: var(--espresso);
+  border: var(--border);
+  overflow: hidden;
+}
+
+.sheetBody {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.photo {
+  position: relative;
+  margin: 0;
+  background: var(--mocha);
+
+  img {
+    width: 100%;
+    aspect-ratio: 1.32;
+    object-fit: cover;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.75rem;
+    border: 1px solid #e8d5bd70;
+    pointer-events: none;
+  }
+}
+.copy {
+  padding: clamp(1.5rem, 4vw, 4rem);
+
+  h2 {
+    margin-block-end: 0.8rem;
+    font: 500 clamp(2.65rem, 5.8vw, 6.1rem) / 0.94 var(--display);
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    max-width: 30ch;
+    color: var(--cream);
+    font-size: clamp(1rem, 1.45vw, 1.2rem);
+    line-height: 1.5;
+  }
+
+  p + p {
+    margin-top: 0.65rem;
+  }
+}
+.close {
+  position: absolute;
+  z-index: 3;
+  inset: 0.85rem 0.85rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--border);
+  background: var(--obsidian);
+  cursor: pointer;
+  font-size: 1.75rem;
+  line-height: 1;
+
+  &:hover {
+    color: var(--obsidian);
+    background: var(--cream);
+  }
+}
+@media (max-width: 720px) {
+  .sheetBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo img {
+    aspect-ratio: 1.18;
+  }
+}

@@ -35,8 +35,11 @@ test("catalog selection and details work with keyboard in every locale", async (
     const summary = item.locator("summary");
     await summary.focus();
     await page.keyboard.press("Space");
-    await expect(item.locator("details")).toHaveAttribute("open", "");
-    await page.keyboard.press("Space");
-    await expect(item.locator("details")).not.toHaveAttribute("open", "");
+    const dialog = page.getByRole("dialog", { name: product });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(summary).toBeFocused();
   }
 });

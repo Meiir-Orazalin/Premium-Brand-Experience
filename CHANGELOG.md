@@ -1,5 +1,9 @@
 # Changelog
 
+## Drink reveal
+
+Menu photos expand into a localized drink detail and fold back to the selected card. The catalog preserves scroll and keyboard focus.
+
 ## Branch return
 
 The lead photograph folds back into its directory card on browser Back and the branch return link. The directory restores its scroll position, search and map panel.

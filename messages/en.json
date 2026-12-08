@@ -60,6 +60,7 @@
     "home": "Home"
   },
   "sections": {
+    "closeDrink": "Close drink details",
     "about": "Philosophy",
     "menu": "Menu",
     "locations": "Spaces",

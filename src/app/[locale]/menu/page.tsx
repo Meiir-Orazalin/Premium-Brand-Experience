@@ -49,6 +49,7 @@ export default async function Page({ params }: PageProps<"/[locale]/menu">) {
           black: t("black"),
           milk: t("milk"),
           details: t("details"),
+          close: t("closeDrink"),
           categories: t("categories"),
         }}
       />

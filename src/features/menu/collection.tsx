@@ -1,9 +1,10 @@
 "use client";
 import { useCategoryMotion } from "@/motion/use-category-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { Product } from "@/lib/content/editorial";
 import type { Locale } from "@/i18n/locales";
+import { ProductDialog } from "./product-dialog";
 import styles from "./collection.module.scss";
 import { filterProducts, priceLabel, type Category } from "./catalog";
 interface Labels {
@@ -16,6 +17,7 @@ interface Labels {
   milk: string;
   details: string;
   categories: string;
+  close?: string;
 }
 export function Collection({
   items,
@@ -30,6 +32,12 @@ export function Collection({
   catalog?: boolean;
   categories: { slug: string; title: string }[];
 }) {
+  const [selection, select] = useState<{
+    product: Product;
+    source: HTMLImageElement;
+    trigger: HTMLElement;
+  } | null>(null);
+  const dismiss = useCallback(() => select(null), []);
   const [category, setCategory] = useState<Category>("all");
   const { grid, capture } = useCategoryMotion(category);
   const shown = filterProducts(items, category);
@@ -97,7 +105,26 @@ export function Collection({
                 <p className={styles.price}>{priceLabel(p.priceKzt, locale)}</p>
               )}
               <details>
-                <summary aria-label={`${labels.details} · ${p.title[locale]}`}>
+                <summary
+                  aria-label={`${labels.details} · ${p.title[locale]}`}
+                  onClick={(event) => {
+                    if (
+                      !catalog ||
+                      !labels.close ||
+                      typeof HTMLDialogElement === "undefined" ||
+                      typeof HTMLDialogElement.prototype.showModal !==
+                        "function"
+                    )
+                      return;
+                    const trigger = event.currentTarget;
+                    const source = trigger
+                      .closest("article")
+                      ?.querySelector("img");
+                    if (!source) return;
+                    event.preventDefault();
+                    select({ product: p, source, trigger });
+                  }}
+                >
                   {labels.details}
                 </summary>
                 <p>{p.body[locale]}</p>
@@ -109,6 +136,18 @@ export function Collection({
           </article>
         ))}
       </div>
+      {selection && labels.close && (
+        <ProductDialog
+          selection={selection}
+          locale={locale}
+          labels={{
+            close: labels.close,
+            available: labels.available,
+            unavailable: labels.unavailable,
+          }}
+          onClose={dismiss}
+        />
+      )}
     </div>
   );
 }

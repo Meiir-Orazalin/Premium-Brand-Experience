@@ -13,7 +13,7 @@ export default defineConfig({
     },
     ...(["firefox", "webkit"] as const).map((browserName) => ({
       name: browserName,
-      testMatch: /(branch-return|locales|menu|journal)\.spec\.ts/,
+      testMatch: /(branch-return|locales|menu(?:-reveal)?|journal)\.spec\.ts/,
       use: { browserName },
     })),
   ],
