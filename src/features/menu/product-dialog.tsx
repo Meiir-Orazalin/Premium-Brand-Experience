@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useLayoutEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/content/editorial";
 import type { Locale } from "@/i18n/locales";
-import { photoFlight } from "@/motion/photo-flight";
+import { coverTransform, photoFlight } from "@/motion/photo-flight";
+import { drinkFraming } from "./drink-framing";
 import { priceLabel } from "./catalog";
 import styles from "./product-dialog.module.scss";
 
@@ -30,7 +31,9 @@ export function ProductDialog({
   const dialog = useRef<HTMLDialogElement>(null);
   const requestClose = useRef<() => void>(null);
   const { product, source, trigger } = selection;
-  const url = source.currentSrc || product.image;
+  const url = source.currentSrc;
+  const [detailReady, setDetailReady] = useState(false);
+  const focus = drinkFraming(product.image);
 
   useLayoutEffect(() => {
     const node = dialog.current!;
@@ -38,8 +41,11 @@ export function ProductDialog({
     const sheet = node.querySelector<HTMLElement>("[data-drink-sheet]")!;
     const figure = node.querySelector<HTMLElement>("[data-drink-photo]")!;
     const copy = node.querySelector<HTMLElement>("[data-drink-copy]")!;
+    const detail = node.querySelector<HTMLImageElement>(
+      "[data-drink-detail] img",
+    )!;
     const flight = node.querySelector<HTMLElement>("[data-drink-flight]")!;
-    const image = flight.firstElementChild as HTMLImageElement;
+    const image = flight.querySelector("img");
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let tracks: Animation[] = [];
     let closing = false;
@@ -66,7 +72,7 @@ export function ProductDialog({
       }
 
       opening = entering;
-      const duration = 640;
+      const duration = 820;
       const timing: KeyframeAnimationOptions = {
         duration,
         easing: "cubic-bezier(0.32, 0.72, 0.22, 1)",
@@ -74,10 +80,14 @@ export function ProductDialog({
       };
       const from = source.getBoundingClientRect();
       const to = figure.getBoundingClientRect();
-      const width = source.naturalWidth;
-      const height = source.naturalHeight;
+      const sharper = !entering && detail.complete && detail.naturalWidth;
+      const bitmap = sharper ? detail : source;
+      const width = bitmap.naturalWidth;
+      const height = bitmap.naturalHeight;
       const canFly =
+        image &&
         width &&
+        height &&
         from.bottom > 0 &&
         from.top < innerHeight &&
         to.bottom > 0 &&
@@ -109,20 +119,24 @@ export function ProductDialog({
       ]);
       if (canFly) {
         const keyframes = photoFlight(from, to, width, height);
+        if (sharper) image.src = detail.currentSrc;
         image.style.width = `${width}px`;
         image.style.height = `${height}px`;
         flight.hidden = false;
-        track(flight, keyframes.mask);
-        track(image, keyframes.travel);
-        // Keep the real image under the moving copy for the final crossfade.
-        tracks.push(
-          figure.animate(
-            entering
-              ? [{ opacity: 0 }, { opacity: 0, offset: 0.62 }, { opacity: 1 }]
-              : [{ opacity: 1 }, { opacity: 0, offset: 0.32 }, { opacity: 0 }],
-            timing,
-          ),
-        );
+        const arrival = 0.58;
+        const [startMask, endMask] = keyframes.mask;
+        const [start, neutral] = keyframes.travel;
+        track(flight, [startMask, { ...endMask, offset: arrival }, endMask]);
+        track(image, [
+          start,
+          { ...neutral, offset: arrival },
+          { transform: coverTransform(to, width, height, 0.5, focus) },
+        ]);
+        track(figure, [
+          { opacity: 0 },
+          { opacity: 0, offset: 0.82 },
+          { opacity: 1 },
+        ]);
       }
       tracks[0].onfinish = entering ? clear : finishClose;
     }
@@ -153,7 +167,7 @@ export function ProductDialog({
       clear();
       if (node.open) node.close();
     };
-  }, [onClose, source, trigger]);
+  }, [focus, onClose, source, trigger]);
 
   const price = priceLabel(product.priceKzt, locale);
   return (
@@ -182,7 +196,27 @@ export function ProductDialog({
         </button>
         <div className={styles.sheetBody}>
           <figure data-drink-photo className={styles.photo}>
-            <Image src={url} unoptimized alt="" width={1000} height={750} />
+            <div
+              data-drink-detail
+              className={styles.detail}
+              style={{
+                backgroundImage: url
+                  ? `url(${JSON.stringify(url)})`
+                  : undefined,
+                transform: `scale(${focus.zoom})`,
+                transformOrigin: `${focus.x * 100}% ${focus.y * 100}%`,
+              }}
+            >
+              <Image
+                src={product.image}
+                alt=""
+                fill
+                sizes="(max-width: 720px) 180vw, (max-width: 1360px) 110vw, 1320px"
+                loading="eager"
+                data-ready={detailReady || undefined}
+                onLoad={() => setDetailReady(true)}
+              />
+            </div>
           </figure>
           <div data-drink-copy className={styles.copy}>
             <h2 id={title}>{product.title[locale]}</h2>
@@ -200,7 +234,9 @@ export function ProductDialog({
         hidden
         aria-hidden="true"
       >
-        <Image src={url} unoptimized alt="" width={1000} height={750} />
+        {url && (
+          <Image src={url} unoptimized alt="" width={1000} height={750} />
+        )}
       </div>
     </dialog>
   );

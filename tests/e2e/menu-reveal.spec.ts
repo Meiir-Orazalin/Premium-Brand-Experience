@@ -26,7 +26,22 @@ for (const width of [1440, 390]) {
     const flight = page.locator("[data-drink-flight]");
     await expect(dialog).toBeVisible();
     await expect(flight).toBeVisible();
+    const openingZoom = await flight.locator("img").evaluate((image) => {
+      const track = image.getAnimations()[0].effect as KeyframeEffect;
+      const [, arrival, detail] = track.getKeyframes();
+      return (
+        new DOMMatrix(detail.transform as string).a /
+        new DOMMatrix(arrival.transform as string).a
+      );
+    });
+    expect(openingZoom).toBeCloseTo(2.35);
     await expect(flight).toBeHidden();
+    const detail = dialog.locator("[data-drink-detail]");
+    await expect(detail.locator("img")).toHaveAttribute("data-ready", "true");
+    await expect(detail).toHaveCSS(
+      "transform",
+      "matrix(2.35, 0, 0, 2.35, 0, 0)",
+    );
     await expect(
       dialog.getByText("A drawing on the surface, gone with the first sip."),
     ).toBeVisible();
@@ -41,6 +56,15 @@ for (const width of [1440, 390]) {
 
     await dialog.getByRole("button", { name: "Close drink details" }).click();
     await expect(flight).toBeVisible();
+    const closingZoom = await flight.locator("img").evaluate((image) => {
+      const track = image.getAnimations()[0].effect as KeyframeEffect;
+      const [detail, arrival] = track.getKeyframes();
+      return (
+        new DOMMatrix(detail.transform as string).a /
+        new DOMMatrix(arrival.transform as string).a
+      );
+    });
+    expect(closingZoom).toBeCloseTo(2.35);
     await expect(dialog).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(before);
     await expect(item.locator("summary")).toBeFocused();
@@ -109,5 +133,44 @@ test("keeps the close control in reach after reading a long description", async 
   const close = dialog.getByRole("button", { name: "Close drink details" });
   await expect(close).toBeInViewport();
   await close.click();
+  await expect(dialog).toHaveCount(0);
+});
+
+test("uses the card photo for the close-up when the sharper request fails", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en/menu");
+  const item = page.getByRole("article").filter({
+    has: page.getByRole("heading", { name: "Cappuccino", exact: true }),
+  });
+  const photo = item.locator("img");
+  await photo.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  const preview = await photo.evaluate(
+    (img: HTMLImageElement) => img.currentSrc,
+  );
+  let failed = false;
+  await page.route("**/_next/image?**", async (route) => {
+    const url = route.request().url();
+    if (url.includes("menu-cappuccino.webp") && url !== preview) {
+      failed = true;
+      await route.abort();
+    } else {
+      await route.continue();
+    }
+  });
+
+  await item.locator("summary").click();
+  const dialog = page.getByRole("dialog", { name: "Cappuccino" });
+  const detail = dialog.locator("[data-drink-detail]");
+  await expect.poll(() => failed).toBe(true);
+  await expect(detail).toHaveCSS("background-image", /menu-cappuccino.webp/);
+  await expect(detail).toHaveCSS("transform", "matrix(2.35, 0, 0, 2.35, 0, 0)");
+  await expect(detail.locator("img")).not.toHaveAttribute("data-ready");
+  await dialog.getByRole("button", { name: "Close drink details" }).click();
   await expect(dialog).toHaveCount(0);
 });

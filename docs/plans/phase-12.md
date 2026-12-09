@@ -40,3 +40,5 @@ Journal cards now open into article covers and fold back into the original filte
 The homepage journal previews share the article-cover transition and restore their position on return. [Desktop and mobile recordings](../qa/home-journal-photo.md)
 
 The fixture homepage adds the signature diagonal and places the preparation chapter before the collection. [Desktop and mobile recordings](../qa/signature-home.md)
+
+The catalogue uses texture close-ups with a reversible move back into the original product card. [Desktop and mobile recordings](../qa/drink-closeup.md)

@@ -73,13 +73,9 @@
 .photo {
   position: relative;
   margin: 0;
+  aspect-ratio: 1.32;
+  overflow: hidden;
   background: var(--mocha);
-
-  img {
-    width: 100%;
-    aspect-ratio: 1.32;
-    object-fit: cover;
-  }
 
   &::after {
     content: "";
@@ -89,6 +85,28 @@
     pointer-events: none;
   }
 }
+.detail {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+
+  img {
+    opacity: 0;
+    object-fit: cover;
+
+    &[data-ready] {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail img {
+    transition: opacity 180ms var(--ease);
+  }
+}
+
 .copy {
   padding: clamp(1.5rem, 4vw, 4rem);
 
@@ -133,7 +151,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .photo img {
+  .photo {
     aspect-ratio: 1.18;
   }
 }

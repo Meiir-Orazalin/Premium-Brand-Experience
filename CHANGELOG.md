@@ -1,5 +1,9 @@
 # Changelog
 
+## Drink close-ups
+
+Menu photos arrive at the detail frame and tighten to the drink texture. Dismissal unwinds the crop and returns the photograph to its card.
+
 ## Homepage brand and coffee sequence
 
 The cover uses a diagonal crop into the philosophy chapter. Grind, pour and serving reveal in sequence and lead into the coffee collection.

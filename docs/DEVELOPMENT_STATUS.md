@@ -24,6 +24,8 @@ Homepage journal previews open into article covers and return to their original 
 
 The homepage cover, philosophy and preparation chapters form a continuous sequence leading to the collection. [Desktop and mobile recordings](qa/signature-home.md)
 
+Menu cards now reveal a drink-specific close-up and return to the catalog. [Desktop and mobile recordings](qa/drink-closeup.md)
+
 ## Resume here
 
 Fetch origin and verify the latest handover checkpoint against GitHub Actions. When the approved Vercel preview and Sanity development dataset are configured, verify the hosted candidate, sign in to Studio and test publishing, signed revalidation and preview from the actual review origin. Obtain approval for production copy, brand photography and verified business details, including map pins and directions. Complete the release gate with the approved production domain and production authorization.
