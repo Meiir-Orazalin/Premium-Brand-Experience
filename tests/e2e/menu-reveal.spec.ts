@@ -54,8 +54,30 @@ test("quick Escape and reduced motion preserve access to the same menu card", as
   const trigger = page.getByLabel("Details · Espresso", { exact: true });
   const dialog = page.getByRole("dialog", { name: "Espresso" });
 
+  // Hold the opening at a known point even when the optional photo is delayed.
+  await page.evaluate(() => {
+    const observer = new MutationObserver(() => {
+      const animations = document
+        .querySelector("dialog[open]")
+        ?.getAnimations({ subtree: true });
+      if (!animations?.length) return;
+      observer.disconnect();
+      for (const animation of animations) {
+        animation.pause();
+        animation.currentTime = 160;
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
   await trigger.press("Enter");
-  await expect(page.locator("[data-drink-flight]")).toBeVisible();
+  await expect(dialog).toBeVisible();
+  expect(
+    await dialog.evaluate((node) =>
+      node
+        .getAnimations({ subtree: true })
+        .some((track) => track.playState === "paused"),
+    ),
+  ).toBe(true);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
