@@ -98,3 +98,51 @@ test("reduced motion preserves the preview position after homepage content reflo
     Math.abs((await image.boundingBox())!.y - original.y),
   ).toBeLessThanOrEqual(1);
 });
+
+test("each article keeps its original return link in browser history", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await page.getByRole("link", { name: "Window light" }).click();
+  await expect(page).toHaveURL("/en/journal/window-light");
+  await page
+    .locator("main header")
+    .getByRole("link", { name: "Return home" })
+    .click();
+  await expect(page).toHaveURL("/en");
+  await page.getByRole("link", { name: "Before the first sip" }).click();
+  await expect(page).toHaveURL("/en/journal/first-pour");
+
+  await page.goBack();
+  await expect(page).toHaveURL("/en");
+  await page.goBack();
+  await expect(page).toHaveURL("/en/journal/window-light");
+  const back = page
+    .locator("main header")
+    .getByRole("link", { name: "Return home" });
+  await expect(back).toHaveAttribute("href", "/en");
+  await back.click();
+  await expect(page).toHaveURL("/en");
+  await expect(page.getByRole("link", { name: "Window light" })).toBeFocused();
+});
+
+test("keeps the returning preview visible after the viewport shrinks", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  const image = page.locator("#home-journal-preview-window-light");
+  await image.evaluate((photo) => {
+    window.scrollBy(0, photo.getBoundingClientRect().top - 625);
+  });
+  const original = (await image.boundingBox())!;
+  expect(original.y).toBeGreaterThan(420);
+  await page.mouse.click(original.x + original.width / 2, original.y + 25);
+  await expect(page).toHaveURL("/en/journal/window-light");
+  await page.setViewportSize({ width: 1440, height: 420 });
+  await page.goBack();
+  await expect(page).toHaveURL("/en");
+  await expect(image).toBeInViewport();
+});

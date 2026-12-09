@@ -20,12 +20,14 @@ interface PhotoVisit {
   scroll: number;
   cardTop?: number;
   view?: DirectoryView;
-  preview?: PhotoShot;
+  preview?: Omit<PhotoShot, "bounds">;
 }
 
-// A visit lives for this document so both the return link and native history
-// can restore the list before measuring the card's destination.
+// The active visit is also recorded on its detail history entry so Back
+// can recover the correct origin after the user opens several cards.
+const historyKey = "mCoffeePhotoVisit";
 let visit: PhotoVisit | undefined;
+let opening = false;
 let pending: { path: string; shot: PhotoShot; started: number } | undefined;
 let returning:
   | {
@@ -61,6 +63,7 @@ export function captureRoutePhoto(
 ) {
   const photo = document.getElementById(cardId) as HTMLImageElement | null;
   const shot = photograph(photo);
+  opening = true;
   visit = {
     detailPath,
     listHref: location.pathname + location.search,
@@ -68,7 +71,7 @@ export function captureRoutePhoto(
     scroll: scrollY,
     cardTop: photo?.closest("figure")?.getBoundingClientRect().top,
     view,
-    preview: shot,
+    preview: shot && { src: shot.src, width: shot.width, height: shot.height },
   };
   pending =
     shot && visible(shot.bounds)
@@ -103,6 +106,18 @@ export function capturePhotoReturn(
   returning = { path: to, visit: previous, shot, started: performance.now() };
 }
 
+export function capturePhotoHistory(
+  from: string | undefined,
+  event: PopStateEvent,
+) {
+  const to = location.pathname + location.search;
+  capturePhotoReturn(from, to);
+  // Capture the outgoing cover before selecting the incoming entry's origin.
+  const restored = event.state?.[historyKey] as PhotoVisit | undefined;
+  visit = restored?.detailPath === to ? restored : undefined;
+  opening = false;
+}
+
 export function photoListHref(
   detailPath: string,
   fallback: string,
@@ -125,6 +140,10 @@ export function playRoutePhoto(path: string) {
   const reverse = returning?.path === path ? returning : undefined;
   pending = undefined;
   returning = undefined;
+  if (opening && visit?.detailPath === path) {
+    history.replaceState({ ...history.state, [historyKey]: visit }, "");
+  }
+  opening = false;
   if (visit && path !== visit.detailPath && path !== visit.listHref) {
     visit = undefined;
   }
@@ -162,10 +181,13 @@ function renderPhotoTransition(
     const cardPosition = card?.closest("figure")?.getBoundingClientRect();
     const savedTop = reverse.visit?.cardTop;
     // Keep the same card in view even if content above it reflows on return.
-    const top =
-      cardPosition && savedTop !== undefined
-        ? scrollY + cardPosition.top - savedTop
-        : (reverse.visit?.scroll ?? 0);
+    let top = reverse.visit?.scroll ?? 0;
+    if (cardPosition && savedTop !== undefined) {
+      const inView =
+        savedTop < innerHeight && savedTop + cardPosition.height > 0;
+      top =
+        scrollY + cardPosition.top - (inView ? savedTop : innerHeight * 0.3);
+    }
     window.scrollTo({ top, behavior: "instant" });
   }
 

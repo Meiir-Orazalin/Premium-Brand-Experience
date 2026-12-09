@@ -1,6 +1,6 @@
 "use client";
 
-import { capturePhotoReturn, playRoutePhoto } from "./route-photo-transition";
+import { capturePhotoHistory, playRoutePhoto } from "./route-photo-transition";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 
@@ -13,8 +13,8 @@ export function PageTransition() {
   const curtain = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const capture = () =>
-      capturePhotoReturn(lastPathname, location.pathname + location.search);
+    const capture = (event: PopStateEvent) =>
+      capturePhotoHistory(lastPathname, event);
     window.addEventListener("popstate", capture, { capture: true });
     return () =>
       window.removeEventListener("popstate", capture, { capture: true });
