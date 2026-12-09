@@ -276,7 +276,7 @@ function renderPhotoTransition(
     window.removeEventListener("scroll", onScroll);
   };
   const onScroll = () => {
-    if (scrollY !== initialScroll) cleanup();
+    if (Math.abs(scrollY - initialScroll) > 1) cleanup();
   };
   preference.addEventListener("change", cleanup);
   window.addEventListener("resize", cleanup);

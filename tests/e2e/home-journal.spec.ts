@@ -39,9 +39,31 @@ for (const width of [1440, 390]) {
       )
       .toBeGreaterThan(0);
 
+    // Observe insertion before Back so the test cannot miss a short flight.
+    await page.evaluate(() => {
+      const observer = new MutationObserver((records) => {
+        for (const record of records) {
+          for (const node of record.addedNodes) {
+            if (
+              !(node instanceof HTMLElement) ||
+              !node.matches(".route-photo-transition")
+            )
+              continue;
+            document.documentElement.dataset.returnFlight =
+              node.querySelector("img")?.src ?? "";
+            observer.disconnect();
+            return;
+          }
+        }
+      });
+      observer.observe(document.body, { childList: true });
+    });
     await page.goBack();
     await expect(page).toHaveURL("/en");
-    await expect(flight.locator("img")).toHaveAttribute("src", /space.webp/);
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-return-flight",
+      /space.webp/,
+    );
     await expect(flight).toHaveCount(0);
     await expect(preview).toBeFocused();
     await expect
