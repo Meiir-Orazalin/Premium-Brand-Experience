@@ -22,6 +22,8 @@ Journal photographs transition between their cards and article covers. Returning
 
 Homepage journal previews open into article covers and return to their original position. [Desktop and mobile recordings](qa/home-journal-photo.md)
 
+The homepage cover, philosophy and preparation chapters form a continuous sequence leading to the collection. [Desktop and mobile recordings](qa/signature-home.md)
+
 ## Resume here
 
 Fetch origin and verify the latest handover checkpoint against GitHub Actions. When the approved Vercel preview and Sanity development dataset are configured, verify the hosted candidate, sign in to Studio and test publishing, signed revalidation and preview from the actual review origin. Obtain approval for production copy, brand photography and verified business details, including map pins and directions. Complete the release gate with the approved production domain and production authorization.

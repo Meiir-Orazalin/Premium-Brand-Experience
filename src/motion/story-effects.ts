@@ -2,7 +2,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
-export function mountStory(root: HTMLElement) {
+export function mountStory(root: HTMLElement, coffeeMotionQuery: string) {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const media = gsap.matchMedia(root);
   media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -37,8 +37,18 @@ export function mountStory(root: HTMLElement) {
             scrub: true,
           },
         })
-        .to(backdrop, { yPercent: 15, opacity: 0.52, ease: "none" }, 0)
-        .to(endShade, { opacity: 1, ease: "none" }, 0);
+        .fromTo(
+          backdrop,
+          { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" },
+          {
+            clipPath: "polygon(0 0, 100% 0, 100% 54%, 0 92%)",
+            yPercent: -3,
+            opacity: 0.52,
+            ease: "none",
+          },
+          0,
+        )
+        .to(endShade, { opacity: 0.62, ease: "none" }, 0);
     }
     const brandFrame = root.querySelector("[data-brand-frame]");
     const brandPhoto = root.querySelector("[data-brand-photo]");
@@ -55,7 +65,7 @@ export function mountStory(root: HTMLElement) {
         })
         .fromTo(
           brandFrame,
-          { clipPath: "polygon(0 0, 100% 0, 100% 68%, 0 88%)" },
+          { clipPath: "polygon(0 0, 100% 0, 100% 57%, 0 81%)" },
           { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", ease: "none" },
           0,
         )
@@ -90,76 +100,80 @@ export function mountStory(root: HTMLElement) {
           scrub: true,
         },
       });
-    const stage = root.querySelector<HTMLElement>("[data-process-stage]");
-    if (stage) {
-      const photos = stage.querySelectorAll("[data-step-photo]");
-      const steps = root.querySelectorAll<HTMLElement>("[data-process-step]");
-      const progress = stage.querySelector("[data-process-progress]");
-      const chapter = stage.closest("[data-process]");
-      stage.dataset.motion = "";
-      if (progress && chapter) {
-        gsap.to(progress, {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: chapter,
-            start: "top 66%",
-            end: "bottom 82%",
-            scrub: true,
-          },
-        });
-      }
-      steps.forEach((step, index) => {
-        gsap.fromTo(
-          step,
-          { opacity: 0.72, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: step,
-              start: "top 91%",
-              end: "top 70%",
-              scrub: true,
-            },
-          },
-        );
-        if (index === 0 || !photos[index]) return;
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: step,
-              start: "top 86%",
-              end: "top 62%",
-              scrub: true,
-            },
-          })
-          .fromTo(
-            photos[index],
-            {
-              opacity: 0,
-              scale: 1.13,
-              yPercent: 4,
-              clipPath: "inset(13% 0 0)",
-            },
-            {
-              opacity: 1,
-              scale: 1,
-              yPercent: 0,
-              clipPath: "inset(0%)",
-              ease: "none",
-            },
-          );
-      });
-    }
     const resize = new ResizeObserver(() => ScrollTrigger.refresh(true));
     resize.observe(root);
     return () => {
       resize.disconnect();
-      if (stage) delete stage.dataset.motion;
       splits.forEach((split) => split.revert());
     };
+  });
+  media.add(coffeeMotionQuery, () => {
+    const chapter = root.querySelector<HTMLElement>("[data-process]");
+    const stage = chapter?.querySelector("[data-process-stage]");
+    if (!chapter || !stage) return;
+
+    const photos =
+      stage.querySelectorAll<HTMLImageElement>("[data-step-photo]");
+    const steps = chapter.querySelectorAll("[data-process-step]");
+    const progress = stage.querySelector("[data-process-progress]");
+
+    const preload = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        photos.forEach((photo) => {
+          photo.loading = "eager";
+        });
+        preload.disconnect();
+      },
+      { rootMargin: "360px 0px" },
+    );
+    preload.observe(stage);
+    if (progress) {
+      gsap.to(progress, {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: chapter,
+          start: "top 66%",
+          end: "bottom 82%",
+          scrub: true,
+        },
+      });
+    }
+    photos.forEach((photo, index) => {
+      if (index === 0 || !steps[index]) return;
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: steps[index],
+            start: "top 88%",
+            end: "top 61%",
+            scrub: true,
+          },
+        })
+        .fromTo(
+          photo,
+          {
+            opacity: 0,
+            scale: 1.1,
+            clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
+          },
+          {
+            opacity: 1,
+            scale: 1.04,
+            clipPath: "polygon(0 65%, 100% 22%, 100% 100%, 0 100%)",
+            duration: 0.48,
+            ease: "none",
+          },
+        )
+        .to(photo, {
+          scale: 1,
+          clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+          duration: 0.52,
+          ease: "none",
+        });
+    });
+    return () => preload.disconnect();
   });
   media.add(
     "(min-width:721px) and (pointer:fine) and (prefers-reduced-motion: no-preference)",

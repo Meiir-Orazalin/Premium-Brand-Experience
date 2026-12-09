@@ -73,7 +73,10 @@ for (const { width, height } of [
     );
 
     const stage = page.locator("[data-process-stage]");
-    await stage.scrollIntoViewIfNeeded();
+    await page
+      .getByRole("heading", { name: "The art of coffee" })
+      .scrollIntoViewIfNeeded();
+    await expect(stage).toBeVisible();
     await expect(stage).toHaveCSS("position", "sticky");
     const lastStep = page.locator("[data-process-step]").last();
     const photo = stage.locator('[data-step-photo="2"]');
@@ -89,6 +92,14 @@ for (const { width, height } of [
     await expect
       .poll(() => progress.evaluate((el) => el.getBoundingClientRect().width))
       .toBeGreaterThan(earlyProgress);
+    const secondStep = page.locator("[data-process-step]").nth(1);
+    const secondPhoto = stage.locator('[data-step-photo="1"]');
+    await secondStep.evaluate((el) =>
+      window.scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.73),
+    );
+    await expect
+      .poll(() => secondPhoto.evaluate((el) => getComputedStyle(el).clipPath))
+      .toMatch(/^polygon/);
     const previousStep = page.locator("[data-process-step]").first();
     await previousStep.evaluate((el) =>
       window.scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.7),
@@ -96,8 +107,14 @@ for (const { width, height } of [
     await expect(photo).toHaveCSS("opacity", "0");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(stage).toHaveCSS("position", "relative");
-    await expect(lastStep).toBeVisible();
+    await expect(stage).toBeHidden();
+    for (const step of await page.locator("[data-process-step]").all()) {
+      await expect(step.locator("img")).toBeVisible();
+    }
+    await expect(lastStep.getByRole("link")).toHaveAttribute(
+      "href",
+      "#signature-collection",
+    );
   });
 }
 

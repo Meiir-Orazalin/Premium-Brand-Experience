@@ -52,15 +52,19 @@ test("scrolls from the cover into a decoded story and keeps the static reading o
   await expect
     .poll(() => backdrop.evaluate((el) => Number(getComputedStyle(el).opacity)))
     .toBeLessThan(0.9);
+  await expect
+    .poll(() => backdrop.evaluate((el) => getComputedStyle(el).clipPath))
+    .toMatch(/^polygon/);
   const article = chapter.getByRole("heading", { level: 2 });
   await expect(article).toHaveText("Time for coffee");
-  for (const image of await page.locator("#chapters img").all()) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const image of await page.locator("#chapters img:visible").all()) {
     await image.scrollIntoViewIfNeeded();
     await expect
       .poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth))
       .toBeGreaterThan(0);
   }
-  await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(backdrop).toHaveCSS("opacity", "1");
+  await expect(backdrop).toHaveCSS("clip-path", "none");
   await expect(chapter.getByRole("link")).toHaveAttribute("href", "/en/about");
 });

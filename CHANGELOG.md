@@ -1,5 +1,9 @@
 # Changelog
 
+## Homepage brand and coffee sequence
+
+The cover uses a diagonal crop into the philosophy chapter. Grind, pour and serving reveal in sequence and lead into the coffee collection.
+
 ## Homepage journal preview
 
 Homepage journal photos expand into article covers and fold back into their original cards. Articles opened from the homepage link back to the same scroll position.

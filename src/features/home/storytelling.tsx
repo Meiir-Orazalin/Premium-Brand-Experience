@@ -11,6 +11,13 @@ import { Collection } from "@/features/menu/collection";
 import { EditorialLink } from "@/components/ui/editorial-link";
 import { StoryMotion } from "@/motion/story-motion";
 import styles from "./storytelling.module.scss";
+const coffeeSteps = [
+  { key: "grind", src: "/media/beans.webp" },
+  { key: "pour", src: "/media/hero-coffee.webp" },
+  { key: "serve", src: "/media/coffee.webp" },
+] as const;
+const processSizes = "(max-width: 720px) 92vw, 48vw";
+
 export async function Storytelling({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "sections" });
   const home = await getTranslations({ locale, namespace: "home" });
@@ -32,6 +39,15 @@ export async function Storytelling({ locale }: { locale: Locale }) {
           <span>{t("about")}</span>
         </p>
         <div className={styles.philosophyLayout}>
+          <div className={styles.philosophyCopy} data-brand-copy>
+            <h2 id="brand-chapter-title" lang={title.lang}>
+              {title.text}
+            </h2>
+            <p lang={body.lang}>{body.text}</p>
+            <EditorialLink href={`/${locale}/about`}>
+              {t("readStory")}
+            </EditorialLink>
+          </div>
           <figure className={styles.philosophyPhoto} data-brand-frame>
             <Image
               data-brand-photo
@@ -43,18 +59,64 @@ export async function Storytelling({ locale }: { locale: Locale }) {
             />
             <figcaption>{home("illustration")}</figcaption>
           </figure>
-          <div className={styles.philosophyCopy} data-brand-copy>
-            <h2 id="brand-chapter-title" lang={title.lang}>
-              {title.text}
-            </h2>
-            <p lang={body.lang}>{body.text}</p>
-            <EditorialLink href={`/${locale}/about`}>
-              {t("readStory")}
-            </EditorialLink>
-          </div>
         </div>
       </section>
-      <section className={styles.collection} data-editorial-gallery>
+      <section
+        id="coffee-process"
+        className={styles.process}
+        data-process
+        aria-labelledby="coffee-process-title"
+      >
+        <header className={styles.processHeading}>
+          <h2 id="coffee-process-title">{t("art")}</h2>
+          <p>{home("illustration")}</p>
+        </header>
+        <div
+          className={styles.processPhoto}
+          data-process-stage
+          aria-hidden="true"
+        >
+          {coffeeSteps.map(({ key, src }, index) => (
+            <Image
+              data-step-photo={index}
+              key={key}
+              src={src}
+              alt=""
+              fill
+              sizes={processSizes}
+            />
+          ))}
+          <div className={styles.processRail}>
+            <i data-process-progress />
+          </div>
+        </div>
+        <ol className={styles.processText} role="list">
+          {coffeeSteps.map(({ key, src }) => (
+            <li data-process-step key={key}>
+              <Image
+                className={styles.processStill}
+                src={src}
+                alt=""
+                width={1536}
+                height={1024}
+                sizes={processSizes}
+              />
+              <h3>{t(key)}</h3>
+              <p>{t(key + "Copy")}</p>
+              {key === "serve" && (
+                <a className={styles.chapterLink} href="#signature-collection">
+                  {t("signature")}
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section
+        id="signature-collection"
+        className={styles.collection}
+        data-editorial-gallery
+      >
         <div className={styles.chapterHeading}>
           <h2>{t("signature")}</h2>
           {isDemo() && <p className={styles.label}>{t("demo")}</p>}
@@ -81,44 +143,6 @@ export async function Storytelling({ locale }: { locale: Locale }) {
         <Link className={styles.chapterLink} href={`/${locale}/menu`}>
           {t("fullMenu")}
         </Link>
-      </section>
-      <section
-        className={styles.process}
-        data-process
-        aria-labelledby="coffee-process-title"
-      >
-        <div
-          className={styles.processPhoto}
-          data-process-stage
-          aria-hidden="true"
-        >
-          {[
-            "/media/beans.webp",
-            "/media/espresso-study.webp",
-            "/media/coffee.webp",
-          ].map((src, i) => (
-            <Image
-              data-step-photo={i}
-              key={src}
-              src={src}
-              alt=""
-              fill
-              sizes="(max-width:720px) 100vw, 52vw"
-            />
-          ))}
-          <div className={styles.processRail}>
-            <i data-process-progress />
-          </div>
-        </div>
-        <div className={styles.processText}>
-          <h2 id="coffee-process-title">{t("art")}</h2>
-          {["grind", "pour", "serve"].map((k) => (
-            <div data-process-step="" key={k}>
-              <h3>{t(k)}</h3>
-              <p>{t(k + "Copy")}</p>
-            </div>
-          ))}
-        </div>
       </section>
       {space && (
         <section className={styles.spaces} data-editorial-gallery>

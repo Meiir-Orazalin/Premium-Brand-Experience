@@ -1,6 +1,28 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+const coffeeMotionQuery =
+  "(min-height: 541px) and (prefers-reduced-motion: no-preference)";
+
 export function StoryMotion() {
+  const failed = useRef(false);
+  useLayoutEffect(() => {
+    const process = document.querySelector("[data-process]");
+    if (!process) return;
+    const preference = matchMedia(coffeeMotionQuery);
+    // Reserve the motion layout before route restoration measures cards below it.
+    const sync = () =>
+      process.toggleAttribute(
+        "data-motion",
+        !failed.current && preference.matches,
+      );
+    sync();
+    preference.addEventListener("change", sync);
+    return () => {
+      preference.removeEventListener("change", sync);
+      process.removeAttribute("data-motion");
+    };
+  }, []);
+
   useEffect(() => {
     const root = document.getElementById("chapters");
     if (!root) return;
@@ -15,9 +37,11 @@ export function StoryMotion() {
         observer.disconnect();
         try {
           const { mountStory } = await import("./story-effects");
-          if (!disposed && !preference.matches) cleanup = mountStory(root);
+          if (!disposed && !preference.matches)
+            cleanup = mountStory(root, coffeeMotionQuery);
         } catch {
-          /* The article remains readable when an optional asset fails. */
+          failed.current = true;
+          root.querySelector("[data-process]")?.removeAttribute("data-motion");
         } finally {
           loading = false;
         }
@@ -30,7 +54,8 @@ export function StoryMotion() {
         observer.disconnect();
         cleanup?.();
         cleanup = undefined;
-      } else if (root && !cleanup && !loading) observer.observe(root);
+      } else if (root && !failed.current && !cleanup && !loading)
+        observer.observe(root);
     }
     sync();
     preference.addEventListener("change", sync);
