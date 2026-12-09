@@ -8,7 +8,8 @@ for (const width of [1440, 390]) {
     await page.route("https://tiles.openfreemap.org/**", (route) =>
       route.abort(),
     );
-    await page.goto("/en/locations");
+    const list = width === 390 ? "/en/locations?ref=preview" : "/en/locations";
+    await page.goto(list);
     const card = page.locator("#branch-preview-window-room");
     const search = page.getByRole("searchbox");
     const map = page.getByRole("button", { name: "Close map" });
@@ -23,18 +24,18 @@ for (const width of [1440, 390]) {
 
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await expect(page).toHaveURL("/en/locations/window-room");
-    const overlay = page.locator(".branch-photo-transition");
+    const overlay = page.locator(".route-photo-transition");
     await expect(overlay).toHaveCount(0);
 
-    const lead = page.locator("[data-branch-lead]");
+    const lead = page.locator("[data-route-photo]");
     await lead.evaluate((image: HTMLImageElement) => image.decode());
     const started = page.waitForFunction(
       () =>
-        document.querySelector(".branch-photo-transition")?.getAnimations()
+        document.querySelector(".route-photo-transition")?.getAnimations()
           .length,
     );
     await page.goBack();
-    await expect(page).toHaveURL("/en/locations");
+    await expect(page).toHaveURL(list);
     await started;
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(scroll);
     await expect(search).toHaveValue("window");
@@ -48,7 +49,7 @@ for (const width of [1440, 390]) {
     await page.goForward();
     await expect(page).toHaveURL("/en/locations/window-room");
     await page.getByRole("link", { name: "Back to spaces" }).press("Enter");
-    await expect(page).toHaveURL("/en/locations");
+    await expect(page).toHaveURL(list);
     await expect(search).toHaveValue("window");
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(scroll);
     await expect(overlay).toHaveCount(0);
@@ -67,7 +68,7 @@ test("the bottom link folds back into the card and a direct visit opens the dire
   await card.evaluate((image: HTMLImageElement) => image.decode());
   await page.getByRole("link", { name: "The window room" }).click();
   await expect(page).toHaveURL("/en/locations/window-room");
-  const overlay = page.locator(".branch-photo-transition");
+  const overlay = page.locator(".route-photo-transition");
   await expect(overlay).toHaveCount(0);
   await page.getByRole("link", { name: "Back to spaces" }).click();
   await expect(page).toHaveURL("/en/locations");

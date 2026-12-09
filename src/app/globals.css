@@ -43,13 +43,13 @@
   cursor: pointer;
 }
 
-.branch-photo-transition {
+.route-photo-transition {
   position: fixed;
   inset: 0;
   z-index: 20;
   pointer-events: none;
 }
-.branch-photo-transition img {
+.route-photo-transition img {
   position: absolute;
   top: 0;
   left: 0;

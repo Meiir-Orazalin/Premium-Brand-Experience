@@ -1,5 +1,9 @@
 # Changelog
 
+## Journal photographs
+
+Journal card photos open into article covers and fold back to the card when returning. The journal restores the category and scroll position.
+
 ## Drink reveal
 
 Menu photos expand into a localized drink detail and fold back to the selected card. The catalog preserves scroll and keyboard focus.

@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  captureBranchReturn,
-  playBranchPhoto,
-} from "./branch-photo-transition";
+import { capturePhotoReturn, playRoutePhoto } from "./route-photo-transition";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 
@@ -16,7 +13,8 @@ export function PageTransition() {
   const curtain = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const capture = () => captureBranchReturn(lastPathname, location.pathname);
+    const capture = () =>
+      capturePhotoReturn(lastPathname, location.pathname + location.search);
     window.addEventListener("popstate", capture, { capture: true });
     return () =>
       window.removeEventListener("popstate", capture, { capture: true });
@@ -27,8 +25,8 @@ export function PageTransition() {
     lastPathname = pathname;
     if (!previous || previous === pathname) return;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const branchPhoto = playBranchPhoto(pathname, preference.matches);
-    if (branchPhoto) return branchPhoto;
+    const routePhoto = playRoutePhoto(pathname + location.search);
+    if (routePhoto) return routePhoto;
     if (preference.matches || !curtain.current?.animate) return;
 
     const duration = 720;

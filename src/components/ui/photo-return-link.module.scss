@@ -1,0 +1,10 @@
+.returnLink {
+  span {
+    margin-inline-end: 0.65em;
+  }
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+}

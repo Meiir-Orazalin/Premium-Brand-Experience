@@ -48,7 +48,7 @@
 
 .photograph {
   position: relative;
-  background: var(--mocha) var(--branch-preview, none) center 49% / cover;
+  background: var(--mocha) var(--route-photo-preview, none) center 49% / cover;
   img {
     width: 100%;
     aspect-ratio: 1.34;

@@ -92,7 +92,8 @@
 }
 .frame {
   position: relative;
-  background: var(--espresso) var(--branch-preview, none) center 49% / cover;
+  background: var(--espresso) var(--route-photo-preview, none) center 49% /
+    cover;
   &::after {
     content: "";
     inset: 0.75rem;

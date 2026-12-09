@@ -7,6 +7,7 @@ import { siteContent, isDemo } from "@/lib/content/repository";
 import { displayDate } from "@/features/journal/model";
 import styles from "@/features/journal/journal.module.scss";
 import Link from "next/link";
+import { StoryLink } from "@/features/journal/story-link";
 import Image from "next/image";
 export async function generateMetadata({
   params,
@@ -66,10 +67,14 @@ export default async function Journal({
       </nav>
       <div className={styles.stories}>
         {list.map((post) => (
-          <article key={post.slug}>
-            <Link href={`/${locale}/journal/${post.slug}`}>
+          <article data-photo-card key={post.slug}>
+            <StoryLink
+              cardId={`journal-preview-${post.slug}`}
+              href={`/${locale}/journal/${post.slug}`}
+            >
               <figure className={styles.frame}>
                 <Image
+                  id={`journal-preview-${post.slug}`}
                   src={post.image}
                   alt=""
                   width={900}
@@ -77,19 +82,21 @@ export default async function Journal({
                   sizes="(max-width:720px) 92vw, 52vw"
                 />
               </figure>
-              <span className={styles.meta}>
-                {
-                  postCategories.find((c) => c.slug === post.category)?.title[
-                    locale
-                  ]
-                }{" "}
-                ·{" "}
-                <time dateTime={post.date}>
-                  {displayDate(post.date, locale)}
-                </time>
-              </span>
-              <h2>{post.title[locale]}</h2>
-            </Link>
+              <div data-photo-card-copy>
+                <span className={styles.meta}>
+                  {
+                    postCategories.find((c) => c.slug === post.category)?.title[
+                      locale
+                    ]
+                  }{" "}
+                  ·{" "}
+                  <time dateTime={post.date}>
+                    {displayDate(post.date, locale)}
+                  </time>
+                </span>
+                <h2>{post.title[locale]}</h2>
+              </div>
+            </StoryLink>
           </article>
         ))}
       </div>

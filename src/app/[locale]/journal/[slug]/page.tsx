@@ -5,7 +5,7 @@ import { isLocale } from "@/i18n/locales";
 import { EditorialPage } from "@/components/layout/editorial-page";
 import { siteContent, isDemo } from "@/lib/content/repository";
 import { PortableText } from "@portabletext/react";
-import Link from "next/link";
+import { PhotoReturnLink } from "@/components/ui/photo-return-link";
 import { displayDate } from "@/features/journal/model";
 import styles from "@/features/journal/journal.module.scss";
 export async function generateStaticParams() {
@@ -43,9 +43,14 @@ export default async function Page({
       locale={locale}
       path={`/journal/${slug}`}
       title={item.title[locale]}
-      photograph={{ src: item.image }}
+      photograph={{ src: item.image, sharedCover: true }}
       context={
         <>
+          <div className={styles.articleReturn}>
+            <PhotoReturnLink href={`/${locale}/journal`}>
+              {t("journal")}
+            </PhotoReturnLink>
+          </div>
           {postCategories.find((c) => c.slug === item.category)?.title[locale]}{" "}
           · <time dateTime={item.date}>{displayDate(item.date, locale)}</time>
           {isDemo() && ` · ${j("demo")}`}
@@ -57,7 +62,7 @@ export default async function Page({
         <p>{item.body[locale]}</p>
         <PortableText value={item.blocks[locale]} />
       </article>
-      <Link href={`/${locale}/journal`}>{t("allStories")}</Link>
+      <PhotoReturnLink href={`/${locale}/journal`}>{j("back")}</PhotoReturnLink>
     </EditorialPage>
   );
 }

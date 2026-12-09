@@ -6,9 +6,9 @@ import Image from "next/image";
 import type { Locale } from "@/i18n/locales";
 import { validPoint, type Branch } from "./model";
 import {
-  captureBranchPhoto,
+  captureRoutePhoto,
   directoryView,
-} from "@/motion/branch-photo-transition";
+} from "@/motion/route-photo-transition";
 import styles from "./discovery.module.scss";
 const BranchMap = dynamic(() => import("./branch-map"), { ssr: false });
 interface Labels {
@@ -79,7 +79,11 @@ export function Discovery({
         <div>
           <ul>
             {filtered.map((b) => (
-              <li key={b.slug} data-selected={selected === b.slug}>
+              <li
+                data-photo-card
+                key={b.slug}
+                data-selected={selected === b.slug}
+              >
                 <figure className={styles.frame}>
                   <Image
                     id={`branch-preview-${b.slug}`}
@@ -90,14 +94,15 @@ export function Discovery({
                     sizes="(max-width:720px) 90vw, 45vw"
                   />
                 </figure>
-                <div data-branch-card-copy>
+                <div data-photo-card-copy>
                   {b.demo && <small>{labels.demo}</small>}
                   <h2>
                     <Link
+                      data-photo-link
                       className={styles.branchLink}
                       href={`/${locale}/locations/${b.slug}`}
                       onNavigate={() =>
-                        captureBranchPhoto(
+                        captureRoutePhoto(
                           `/${locale}/locations/${b.slug}`,
                           `branch-preview-${b.slug}`,
                           { query, open, selected },

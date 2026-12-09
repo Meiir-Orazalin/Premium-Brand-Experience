@@ -18,6 +18,8 @@ The branch-to-directory return restores the selected card position, search and m
 
 The catalog expands a drink’s photo and localized description in a dialog, then folds the photo back into its card. [Desktop and mobile recordings](qa/drink-reveal.md)
 
+Journal photographs transition between their cards and article covers. Returning restores the journal filter and scroll position. [Desktop and mobile recordings](qa/journal-photo.md)
+
 ## Resume here
 
 Fetch origin and verify the latest handover checkpoint against GitHub Actions. When the approved Vercel preview and Sanity development dataset are configured, verify the hosted candidate, sign in to Studio and test publishing, signed revalidation and preview from the actual review origin. Obtain approval for production copy, brand photography and verified business details, including map pins and directions. Complete the release gate with the approved production domain and production authorization.

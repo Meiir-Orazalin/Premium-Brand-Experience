@@ -27,6 +27,7 @@
     width: 100%;
     aspect-ratio: 1.65;
     object-fit: cover;
+    object-position: center 49%;
   }
   .meta {
     display: block;
@@ -41,6 +42,9 @@
 .meta {
   color: var(--muted);
   font-size: 0.875rem;
+}
+.articleReturn {
+  margin-bottom: 0.75rem;
 }
 .prose {
   max-width: 64ch;
@@ -70,7 +74,7 @@
 
 .frame {
   position: relative;
-  background: var(--mocha);
+  background: var(--mocha) var(--route-photo-preview, none) center 49% / cover;
   &::after {
     content: "";
     inset: 0.65rem;

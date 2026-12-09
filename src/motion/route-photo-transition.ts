@@ -13,23 +13,23 @@ interface DirectoryView {
   selected: string;
 }
 
-interface DirectoryVisit {
-  branchPath: string;
-  directoryPath: string;
+interface PhotoVisit {
+  detailPath: string;
+  listHref: string;
   cardId: string;
   scroll: number;
-  view: DirectoryView;
+  view?: DirectoryView;
   preview?: PhotoShot;
 }
 
 // A visit lives for this document so both the return link and native history
-// can restore the directory before measuring the card's destination.
-let visit: DirectoryVisit | undefined;
+// can restore the list before measuring the card's destination.
+let visit: PhotoVisit | undefined;
 let pending: { path: string; shot: PhotoShot; started: number } | undefined;
 let returning:
   | {
       path: string;
-      visit?: DirectoryVisit;
+      visit?: PhotoVisit;
       shot?: PhotoShot;
       started: number;
     }
@@ -53,16 +53,16 @@ function photograph(
 }
 
 // Next calls onNavigate only for same-document link navigation.
-export function captureBranchPhoto(
-  branchPath: string,
+export function captureRoutePhoto(
+  detailPath: string,
   cardId: string,
-  view: DirectoryView,
+  view?: DirectoryView,
 ) {
   const photo = document.getElementById(cardId) as HTMLImageElement | null;
   const shot = photograph(photo);
   visit = {
-    branchPath,
-    directoryPath: location.pathname,
+    detailPath,
+    listHref: location.pathname + location.search,
     cardId,
     scroll: scrollY,
     view,
@@ -70,23 +70,21 @@ export function captureBranchPhoto(
   };
   pending =
     shot && visible(shot.bounds)
-      ? { path: branchPath, shot, started: performance.now() }
+      ? { path: detailPath, shot, started: performance.now() }
       : undefined;
 }
 
-export function captureBranchReturn(
+export function capturePhotoReturn(
   from: string | undefined,
   to: string,
   viaLink = false,
 ) {
   const previous =
-    visit?.branchPath === from && visit?.directoryPath === to
-      ? visit
-      : undefined;
+    visit?.detailPath === from && visit?.listHref === to ? visit : undefined;
   if (!previous && !viaLink) return;
   let shot: PhotoShot | undefined;
   const lead =
-    previous && document.querySelector<HTMLImageElement>("[data-branch-lead]");
+    previous && document.querySelector<HTMLImageElement>("[data-route-photo]");
   if (lead) {
     const rect = lead.getBoundingClientRect();
     // The end-of-page link is also available after the lead has scrolled
@@ -103,43 +101,78 @@ export function captureBranchReturn(
   returning = { path: to, visit: previous, shot, started: performance.now() };
 }
 
-export function directoryView(path: string) {
-  return returning?.path === path ? returning.visit?.view : undefined;
+export function photoListHref(detailPath: string, fallback: string) {
+  return visit?.detailPath === detailPath &&
+    visit.listHref.split("?")[0] === fallback
+    ? visit.listHref
+    : fallback;
 }
 
-export function playBranchPhoto(path: string, reducedMotion: boolean) {
+export function directoryView(path: string) {
+  const list = returning?.visit;
+  return list?.listHref.split("?")[0] === path ? list.view : undefined;
+}
+
+export function playRoutePhoto(path: string) {
   const forward = pending?.path === path ? pending : undefined;
   const reverse = returning?.path === path ? returning : undefined;
   pending = undefined;
   returning = undefined;
-  if (visit && path !== visit.branchPath && path !== visit.directoryPath) {
+  if (visit && path !== visit.detailPath && path !== visit.listHref) {
     visit = undefined;
   }
 
+  if (reverse && document.querySelector("[data-photo-list-loading]")) {
+    let teardown: (() => void) | undefined;
+    const observer = new MutationObserver(() => {
+      if (document.querySelector("[data-photo-list-loading]")) return;
+      observer.disconnect();
+      if (location.pathname + location.search === reverse.path) {
+        teardown = renderPhotoTransition(forward, reverse);
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      teardown?.();
+    };
+  }
+  return renderPhotoTransition(forward, reverse);
+}
+
+function renderPhotoTransition(
+  forward: typeof pending,
+  reverse: typeof returning,
+) {
   const card = reverse?.visit
     ? (document.getElementById(reverse.visit.cardId) as HTMLImageElement | null)
     : null;
   if (reverse) {
     card
-      ?.closest("li")
-      ?.querySelector<HTMLAnchorElement>("h2 a")
+      ?.closest("[data-photo-card]")
+      ?.querySelector<HTMLAnchorElement>("[data-photo-link]")
       ?.focus({ preventScroll: true });
     window.scrollTo({ top: reverse.visit?.scroll ?? 0, behavior: "instant" });
   }
 
   const transition = reverse ?? forward;
   const shot = transition?.shot;
-  if (reducedMotion || !shot || performance.now() - transition.started > 1800)
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  if (
+    preference.matches ||
+    !shot ||
+    performance.now() - transition.started > 1800
+  )
     return;
   const target = reverse
     ? card
-    : document.querySelector<HTMLImageElement>("[data-branch-lead]");
+    : document.querySelector<HTMLImageElement>("[data-route-photo]");
   if (!target?.animate) return;
   const end = target.getBoundingClientRect();
   if (!visible(end)) return;
   const initialScroll = scrollY;
   const frame = document.createElement("div");
-  frame.className = "branch-photo-transition";
+  frame.className = "route-photo-transition";
   frame.setAttribute("aria-hidden", "true");
 
   const photo = document.createElement("img");
@@ -167,13 +200,13 @@ export function playBranchPhoto(path: string, reducedMotion: boolean) {
   const travel = photo.animate(keyframes.travel, options);
   const destination = target.closest("figure") ?? target;
   const removePreview = () => {
-    destination.style.removeProperty("--branch-preview");
+    destination.style.removeProperty("--route-photo-preview");
     target.removeEventListener("load", removePreview);
   };
   if (!target.naturalWidth) {
     // Keep the already decoded view behind the lead while its larger variant loads.
     destination.style.setProperty(
-      "--branch-preview",
+      "--route-photo-preview",
       `url(${JSON.stringify(shot.src)})`,
     );
     target.addEventListener("load", removePreview, { once: true });
@@ -184,8 +217,10 @@ export function playBranchPhoto(path: string, reducedMotion: boolean) {
     { duration, fill: "backwards" },
   );
   const copy = reverse
-    ? target.closest("li")?.querySelector("[data-branch-card-copy]")
-    : document.querySelector("[data-branch-copy]");
+    ? target
+        .closest("[data-photo-card]")
+        ?.querySelector("[data-photo-card-copy]")
+    : document.querySelector("[data-route-photo-copy]");
   const text = copy?.animate(
     [
       { opacity: 0.12, transform: "translateY(14px)" },
@@ -194,7 +229,6 @@ export function playBranchPhoto(path: string, reducedMotion: boolean) {
     ],
     { duration, easing: options.easing },
   );
-  const preference = matchMedia("(prefers-reduced-motion: reduce)");
   const cleanup = () => {
     mask.cancel();
     travel.cancel();

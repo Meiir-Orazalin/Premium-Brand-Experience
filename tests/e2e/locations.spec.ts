@@ -76,13 +76,13 @@ for (const width of [1440, 390]) {
     const box = (await photo.boundingBox())!;
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await expect(page).toHaveURL("/en/locations/window-room");
-    const flyingPhoto = page.locator(".branch-photo-transition");
+    const flyingPhoto = page.locator(".route-photo-transition");
     await expect(flyingPhoto.locator("img")).toHaveAttribute(
       "src",
       /space.webp/,
     );
     await expect(flyingPhoto).toHaveCount(0);
-    await expect(page.locator("[data-branch-lead]")).toHaveCSS("opacity", "1");
+    await expect(page.locator("[data-route-photo]")).toHaveCSS("opacity", "1");
     await page.goBack();
     await expect(link).toBeVisible();
 
@@ -91,7 +91,7 @@ for (const width of [1440, 390]) {
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL("/en/locations/window-room");
     await expect(flyingPhoto).toHaveCount(0);
-    await expect(page.locator("[data-branch-lead]")).toHaveCSS("opacity", "1");
+    await expect(page.locator("[data-route-photo]")).toHaveCSS("opacity", "1");
   });
 }
 
@@ -119,11 +119,11 @@ test("keeps the decoded card photo while the wider image loads", async ({
 
   try {
     await page.getByRole("link", { name: "The window room" }).click();
-    const lead = page.locator("[data-branch-lead]");
+    const lead = page.locator("[data-route-photo]");
     await expect(lead).toBeAttached();
     const figure = lead.locator("..");
     await expect(figure).toHaveCSS("background-image", /space.webp/);
-    await expect(page.locator(".branch-photo-transition")).toHaveCount(0);
+    await expect(page.locator(".route-photo-transition")).toHaveCount(0);
     await expect(figure).toHaveCSS("background-image", /space.webp/);
     release();
     await lead.evaluate((el: HTMLImageElement) => el.decode());

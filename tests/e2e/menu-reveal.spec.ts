@@ -10,7 +10,11 @@ for (const width of [1440, 390]) {
     });
     const source = item.locator("img");
     await source.scrollIntoViewIfNeeded();
-    await source.evaluate((image: HTMLImageElement) => image.decode());
+    await expect
+      .poll(() =>
+        source.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(0);
     const before = await page.evaluate(() => scrollY);
     const bounds = (await source.boundingBox())!;
     await page.mouse.click(

@@ -34,3 +34,5 @@ The local fixture candidate adds the directory-to-branch photo transition and ex
 The directory-to-branch photo transition now reverses on return while preserving the directory position and search. [Return recordings and checks](../qa/branch-return.md)
 
 The menu catalog adds reversible drink details. [Desktop and mobile recordings](../qa/drink-reveal.md)
+
+Journal cards now open into article covers and fold back into the original filtered list position. [Desktop and mobile recordings](../qa/journal-photo.md)

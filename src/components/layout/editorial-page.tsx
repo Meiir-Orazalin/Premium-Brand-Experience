@@ -26,7 +26,7 @@ export function EditorialPage({
     src: string;
     caption?: string;
     alt?: string;
-    branchLead?: boolean;
+    sharedCover?: boolean;
   };
   photographDetails?: ReactNode;
   paper?: boolean;
@@ -41,7 +41,7 @@ export function EditorialPage({
         <header className={styles.opening} data-photo={Boolean(photograph)}>
           <div
             className={styles.openingCopy}
-            data-branch-copy={photograph?.branchLead || undefined}
+            data-route-photo-copy={photograph?.sharedCover || undefined}
           >
             {context && <div className={styles.context}>{context}</div>}
             <h1 lang={titleLang}>{title}</h1>
@@ -51,7 +51,7 @@ export function EditorialPage({
             <div>
               <figure className={styles.photograph}>
                 <Image
-                  data-branch-lead={photograph.branchLead || undefined}
+                  data-route-photo={photograph.sharedCover || undefined}
                   src={photograph.src}
                   alt={photograph.alt ?? ""}
                   width={1536}
