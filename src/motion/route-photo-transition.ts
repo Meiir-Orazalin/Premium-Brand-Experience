@@ -18,6 +18,7 @@ interface PhotoVisit {
   listHref: string;
   cardId: string;
   scroll: number;
+  cardTop?: number;
   view?: DirectoryView;
   preview?: PhotoShot;
 }
@@ -65,6 +66,7 @@ export function captureRoutePhoto(
     listHref: location.pathname + location.search,
     cardId,
     scroll: scrollY,
+    cardTop: photo?.closest("figure")?.getBoundingClientRect().top,
     view,
     preview: shot,
   };
@@ -101,9 +103,14 @@ export function capturePhotoReturn(
   returning = { path: to, visit: previous, shot, started: performance.now() };
 }
 
-export function photoListHref(detailPath: string, fallback: string) {
-  return visit?.detailPath === detailPath &&
-    visit.listHref.split("?")[0] === fallback
+export function photoListHref(
+  detailPath: string,
+  fallback: string,
+  alternative?: string,
+) {
+  if (visit?.detailPath !== detailPath) return fallback;
+  const listPath = visit.listHref.split("?")[0];
+  return listPath === fallback || listPath === alternative
     ? visit.listHref
     : fallback;
 }
@@ -152,7 +159,14 @@ function renderPhotoTransition(
       ?.closest("[data-photo-card]")
       ?.querySelector<HTMLAnchorElement>("[data-photo-link]")
       ?.focus({ preventScroll: true });
-    window.scrollTo({ top: reverse.visit?.scroll ?? 0, behavior: "instant" });
+    const cardPosition = card?.closest("figure")?.getBoundingClientRect();
+    const savedTop = reverse.visit?.cardTop;
+    // Keep the same card in view even if content above it reflows on return.
+    const top =
+      cardPosition && savedTop !== undefined
+        ? scrollY + cardPosition.top - savedTop
+        : (reverse.visit?.scroll ?? 0);
+    window.scrollTo({ top, behavior: "instant" });
   }
 
   const transition = reverse ?? forward;

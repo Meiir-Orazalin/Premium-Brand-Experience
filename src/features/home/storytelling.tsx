@@ -6,6 +6,7 @@ import { repository } from "@/lib/content/repository";
 import { translation } from "@/lib/content/story";
 import { siteContent, isDemo } from "@/lib/content/repository";
 import { selectedRecords } from "@/lib/content/site";
+import { StoryLink } from "@/features/journal/story-link";
 import { Collection } from "@/features/menu/collection";
 import { EditorialLink } from "@/components/ui/editorial-link";
 import { StoryMotion } from "@/motion/story-motion";
@@ -143,7 +144,7 @@ export async function Storytelling({ locale }: { locale: Locale }) {
           </div>
         </section>
       )}
-      <section className={styles.journal} data-editorial-gallery>
+      <section className={styles.journal}>
         <div className={styles.chapterHeading}>
           <h2>{t("journal")}</h2>
           <Link className={styles.chapterLink} href={`/${locale}/journal`}>
@@ -152,18 +153,24 @@ export async function Storytelling({ locale }: { locale: Locale }) {
         </div>
         <div className={styles.journalGrid}>
           {articles.map((post) => (
-            <Link key={post.slug} href={`/${locale}/journal/${post.slug}`}>
-              <figure>
-                <Image
-                  src={post.image}
-                  alt=""
-                  width={750}
-                  height={500}
-                  sizes="(max-width:720px) 92vw, 45vw"
-                />
-              </figure>
-              <h3>{post.title[locale]}</h3>
-            </Link>
+            <article key={post.slug} data-photo-card>
+              <StoryLink
+                cardId={`home-journal-preview-${post.slug}`}
+                href={`/${locale}/journal/${post.slug}`}
+              >
+                <figure>
+                  <Image
+                    id={`home-journal-preview-${post.slug}`}
+                    src={post.image}
+                    alt=""
+                    width={750}
+                    height={500}
+                    sizes="(max-width:720px) 92vw, 45vw"
+                  />
+                </figure>
+                <h3 data-photo-card-copy>{post.title[locale]}</h3>
+              </StoryLink>
+            </article>
           ))}
         </div>
       </section>

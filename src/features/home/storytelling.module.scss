@@ -264,7 +264,10 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: var(--gutter);
   align-items: start;
-  > a {
+  figure {
+    background: var(--mocha) var(--route-photo-preview, none) center 49% / cover;
+  }
+  article > a {
     display: grid;
     gap: 1rem;
     border-bottom: 1px solid var(--paper-rule);
@@ -277,6 +280,7 @@
   }
   img {
     aspect-ratio: 1.65;
+    object-position: center 49%;
   }
 }
 

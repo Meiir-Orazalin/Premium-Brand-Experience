@@ -15,15 +15,17 @@ const subscribe = () => () => {};
 
 export function PhotoReturnLink({
   href,
+  alternative,
   children,
 }: {
   href: string;
+  alternative?: { href: string; label: string };
   children: ReactNode;
 }) {
   const current = usePathname();
   const destination = useSyncExternalStore(
     subscribe,
-    () => photoListHref(current, href),
+    () => photoListHref(current, href, alternative?.href),
     () => href,
   );
   return (
@@ -34,7 +36,9 @@ export function PhotoReturnLink({
       onNavigate={() => capturePhotoReturn(current, destination, true)}
     >
       <span aria-hidden="true">←</span>
-      {children}
+      {alternative && destination.split("?")[0] === alternative.href
+        ? alternative.label
+        : children}
     </Link>
   );
 }

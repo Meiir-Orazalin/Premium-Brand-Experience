@@ -36,3 +36,5 @@ The directory-to-branch photo transition now reverses on return while preserving
 The menu catalog adds reversible drink details. [Desktop and mobile recordings](../qa/drink-reveal.md)
 
 Journal cards now open into article covers and fold back into the original filtered list position. [Desktop and mobile recordings](../qa/journal-photo.md)
+
+The homepage journal previews share the article-cover transition and restore their position on return. [Desktop and mobile recordings](../qa/home-journal-photo.md)

@@ -35,6 +35,8 @@ export default async function Page({
   if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: "sections" });
   const j = await getTranslations({ locale, namespace: "journal" });
+  const states = await getTranslations({ locale, namespace: "states" });
+  const home = { href: `/${locale}`, label: states("home") };
   const { articles, postCategories } = await siteContent();
   const item = articles.find((i) => i.slug === slug);
   if (!item) notFound();
@@ -47,7 +49,7 @@ export default async function Page({
       context={
         <>
           <div className={styles.articleReturn}>
-            <PhotoReturnLink href={`/${locale}/journal`}>
+            <PhotoReturnLink href={`/${locale}/journal`} alternative={home}>
               {t("journal")}
             </PhotoReturnLink>
           </div>
@@ -62,7 +64,9 @@ export default async function Page({
         <p>{item.body[locale]}</p>
         <PortableText value={item.blocks[locale]} />
       </article>
-      <PhotoReturnLink href={`/${locale}/journal`}>{j("back")}</PhotoReturnLink>
+      <PhotoReturnLink href={`/${locale}/journal`} alternative={home}>
+        {j("back")}
+      </PhotoReturnLink>
     </EditorialPage>
   );
 }

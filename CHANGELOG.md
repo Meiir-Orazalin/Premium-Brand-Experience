@@ -1,5 +1,9 @@
 # Changelog
 
+## Homepage journal preview
+
+Homepage journal photos expand into article covers and fold back into their original cards. Articles opened from the homepage link back to the same scroll position.
+
 ## Journal photographs
 
 Journal card photos open into article covers and fold back to the card when returning. The journal restores the category and scroll position.
